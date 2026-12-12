@@ -1,0 +1,27 @@
+columns:
+    id:
+        label: jaber.warehouses::lang.models.productcategory.id
+        type: number
+    name:
+        label: jaber.warehouses::lang.models.productcategory.name
+        type: text
+        searchable: true
+    jaber-list-revision-history:
+        label: jaber.warehouses::lang.models.productcategory.old_changes
+        span: auto
+        permissions: old_changes_warehouses
+        type: jaber-list-revision-history
+        searchable: false
+        sortable: false
+    products_count:
+        label: jaber.warehouses::lang.models.productcategory.products_count
+        relation: products
+        useRelationCount: true
+        cssClass: text-count
+    created_at:
+        label: jaber.warehouses::lang.models.productcategory.created_at
+        type: datetime
+    updated_at:
+        label: jaber.warehouses::lang.models.productcategory.updated_at
+        type: datetime
+              

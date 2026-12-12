@@ -1,0 +1,37 @@
+<h1 id="budget_amount" class="text-4xl font-bold text-green-600 bg-gray-100 p-4 rounded-lg shadow-md text-center price-box">
+    <?php
+    echo "<span style='color: black;'>" . "التكلفة الإجمالية" . " :  </span>";
+    echo $formModel->total_price;
+    ?>
+</h1>
+
+<h1 id="budget_amount_spent" class="text-4xl font-bold text-green-600 bg-gray-100 p-4 rounded-lg shadow-md text-center price-box">
+    <?php
+    echo "<span style='color: black;'>" . "المدفوعات" . " :  </span>";
+    echo $formModel->total_paid;
+    ?>
+</h1>
+
+<h1 id="budget_amount_remaining" class="text-4xl font-bold text-green-600 bg-gray-100 p-4 rounded-lg shadow-md text-center price-box">
+    <?php
+    echo "<span style='color: black;'>" . "المتبقي" . " :  </span>";
+    echo $formModel->remaining_amount;
+    ?>
+</h1>
+
+
+<style>
+  .price-box {
+    font-size: 2.5rem;
+    font-weight: bold;
+    color: #28a745;
+    background: #f8f9fa;
+    padding: 15px;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.1);
+    display: inline-block;
+    width: 100%;
+    margin-bottom: 10px;
+  }
+</style>

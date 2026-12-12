@@ -1,0 +1,4 @@
+title: jaber.warehouses::lang.controllers.zones.zones
+modelClass: Jaber\Warehouses\Models\Zone
+toolbar:
+    buttons: reorder_toolbar

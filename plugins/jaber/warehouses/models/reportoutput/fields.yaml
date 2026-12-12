@@ -1,0 +1,40 @@
+fields:
+    uuid:
+        label: jaber.warehouses::lang.models.reportoutput.uuid
+        type: text
+        span: auto
+        readOnly: true
+        context: ['update' , preview]
+        comment: jaber.warehouses::lang.models.reportoutput.comment_uuid
+    name:
+        label: jaber.warehouses::lang.models.reportoutput.name
+        span: auto
+        type: text
+        comment: jaber.warehouses::lang.models.reportoutput.comment_name
+    level:
+        label: jaber.warehouses::lang.models.reportoutput.level
+        type: radio
+        span: auto
+        options:
+            damaged: [jaber.warehouses::lang.models.reportoutput.damaged,jaber.warehouses::lang.models.reportoutput.damaged_description]
+            basic: [jaber.warehouses::lang.models.reportoutput.basic, jaber.warehouses::lang.models.reportoutput.basic_description ]
+        comment: jaber.warehouses::lang.models.reportoutput.comment_level
+    warehouse_id:
+        label: 'jaber.warehouses::lang.models.reportoutput.warehouse'
+        span: auto
+        type: dropdown
+        dependsOn: level
+        placeholder: jaber.warehouses::lang.models.reportoutput.select
+        comment: jaber.warehouses::lang.models.reportoutput.comment_warehouse
+    status: 
+        label: 'jaber.warehouses::lang.models.reportoutput.status'
+        span: auto
+        type: switch
+        permissions: reportoutput_permision_status
+        context: 'update'
+    output_details_manager:
+        type: partial
+        path: output_details_manager
+        context: ['update' , preview]
+        comment: jaber.warehouses::lang.models.reportoutput.comment_output_details_manager
+

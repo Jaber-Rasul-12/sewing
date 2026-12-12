@@ -1,0 +1,58 @@
+scopes:
+    created_at:
+        label: jaber.hr::lang.model.employee.created_at
+        type: daterange
+        conditions: created_at >= ':after' AND created_at <= ':before'
+    center:
+        label: jaber.hr::lang.model.employee.center
+        modelClass: Jaber\CentersManagement\Models\Center
+        conditions: center_id in (:filtered)
+        nameFrom: nameTranslate
+    department:
+        label: 'jaber.hr::lang.model.employee.department'
+        modelClass: Jaber\Hr\Models\Department
+        conditions: department_id in (:filtered)
+        nameFrom: name
+    designation:
+        label: 'jaber.hr::lang.model.employee.designation'
+        modelClass: Jaber\Hr\Models\Designation
+        conditions: designation_id in (:filtered)
+        nameFrom: name
+    branch:
+        label: 'jaber.hr::lang.model.employee.branch'
+        modelClass: Jaber\Hr\Models\Branche
+        conditions: branch_id in (:filtered)
+        nameFrom: name
+    work_shift:
+        label: 'jaber.hr::lang.model.employee.work_shift'
+        modelClass: Jaber\Hr\Models\WorkShift
+        conditions: work_shift_id in (:filtered)
+        nameFrom: fullQualityName
+    employee_level:
+        label: 'jaber.hr::lang.model.employee.employee_level'
+        modelClass: Jaber\Hr\Models\EmployeeLevel
+        conditions: employee_level_id in (:filtered)
+        nameFrom: fullQualityName
+    gender:
+        label: 'jaber.hr::lang.model.employee.gender'
+        type: group
+        conditions: gender in (:filtered)
+        options:
+            female: jaber.hr::lang.model.employee.female
+            male: jaber.hr::lang.model.employee.male
+            other: jaber.hr::lang.model.employee.other
+    marital_status:
+        label: 'jaber.hr::lang.model.employee.marital_status'
+        type: group
+        conditions: marital_status in (:filtered)
+        options:
+            single: jaber.hr::lang.model.employee.single
+            married: jaber.hr::lang.model.employee.married
+            other: jaber.hr::lang.model.employee.other
+
+
+
+            
+
+
+

@@ -1,0 +1,38 @@
+columns:
+    id:
+        label: 'jaber.hr::lang.model.vacation.id'
+        type: number
+    center[nameTranslate]:
+        label: 'jaber.hr::lang.model.employee.center'
+
+    year:
+        label: 'jaber.hr::lang.plugin.years'
+        relation: year
+        select:  name
+        searchable: true
+    month:
+        label: 'jaber.hr::lang.plugin.months'
+        relation: month
+        select:  name
+        searchable: true
+    employee[fullQualityName]:
+        label: 'jaber.hr::lang.model.vacation.employee'
+    type_vacation:
+        label: 'jaber.hr::lang.model.vacation.type_vacation'
+        relation: type_vacation
+        select: name
+    number_of_day:
+        label: 'jaber.hr::lang.model.vacation.number_of_day'
+        type: number
+    discount_amount:
+        label: 'jaber.hr::lang.model.vacation.discount_amount'
+        type: text
+    notes:
+        label: 'jaber.hr::lang.model.vacation.notes'
+        type: text
+    created_at:
+        label: 'jaber.hr::lang.model.vacation.created_at'
+        type: datetime
+    updated_at:
+        label: 'jaber.hr::lang.model.vacation.updated_at'
+        type: datetime

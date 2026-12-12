@@ -1,0 +1,10 @@
+name: jaber.centersmanagement::lang.controllers.centers.centers
+modelClass: Jaber\CentersManagement\Models\Center
+form: $/jaber/centersmanagement/models/center/fields.yaml
+defaultRedirect: jaber/centersmanagement/centers
+create:
+    redirect: 'jaber/centersmanagement/centers/update/:id'
+    redirectClose: jaber/centersmanagement/centers
+update:
+    redirect: jaber/centersmanagement/centers
+    redirectClose: jaber/centersmanagement/centers

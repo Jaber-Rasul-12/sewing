@@ -1,0 +1,22 @@
+<?php if (empty($products)): ?>
+    <div class="inv-empty"><i class="icon-box-open"></i><p>No products found</p></div>
+<?php else: ?>
+    <div class="inv-table-wrap">
+        <table class="inv-table">
+            <thead>
+                <tr>
+                    <th>Product</th>
+                    <th>Category</th>
+                    <th>Warehouse</th>
+                    <th>Units</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                <?php foreach ($products as $product): ?>
+                    <?= $this->makePartial('product_row', ['product' => $product, 'mode' => 'table']) ?>
+                <?php endforeach; ?>
+            </tbody>
+        </table>
+    </div>
+<?php endif; ?>

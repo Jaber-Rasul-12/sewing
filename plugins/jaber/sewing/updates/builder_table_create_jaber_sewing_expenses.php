@@ -12,7 +12,7 @@ class BuilderTableCreateJaberSewingExpenses extends Migration
             $table->engine = 'InnoDB';
             $table->increments('id')->unsigned();
             $table->integer('type_expense_id')->unsigned();
-            $table->double('amount', 10, 0);
+            $table->double('amount', 15, 2);
             $table->date('expense_date');
             $table->string('notes');
             $table->timestamp('created_at')->nullable();

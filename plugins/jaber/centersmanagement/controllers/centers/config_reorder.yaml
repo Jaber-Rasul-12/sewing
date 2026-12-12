@@ -1,0 +1,4 @@
+title: jaber.centersmanagement::lang.controllers.centers.centers
+modelClass: Jaber\CentersManagement\Models\Center
+toolbar:
+    buttons: reorder_toolbar

@@ -1,0 +1,10 @@
+name: 'jaber.hr::lang.controller.experiences.experiences'
+form: $/jaber/hr/models/experience/fields.yaml
+modelClass: Jaber\Hr\Models\Experience
+defaultRedirect: jaber/hr/experiences
+create:
+    redirect: 'jaber/hr/experiences/update/:id'
+    redirectClose: jaber/hr/experiences
+update:
+    redirect: jaber/hr/experiences
+    redirectClose: jaber/hr/experiences

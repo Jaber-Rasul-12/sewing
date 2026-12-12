@@ -1,0 +1,55 @@
+<button type="button" class="close" data-dismiss="popup">×</button>
+
+<div class="row">
+    <?php if (isset($record) && !empty($record)) { ?>
+        <br>
+        <div class="col-md-12 col-xl-12" style="padding: 20px!important;">
+            <h1 class="text-center color-card" style="font-size:large;"><?php echo trans('jaber.warehouses::lang.controllers.transfares.transfares') ?></h1>
+
+            <div class="card bg-card order-card">
+                <div class="card-block text-center">
+                    <h6 class="m-b-20" style="margin-top: 1px;">
+                        <?php echo trans('jaber.warehouses::lang.controllers.transfares.preview_transfare'); ?>
+                    </h6>
+                    <h4 class="text-center" style="margin-top: 20px!important;">
+                        <?php $url_report_output = Backend::url() . '/jaber/warehouses/transfares/preview/' . $record->id; ?>
+                        <a href="<?php echo $url_report_output; ?>" class="btn btn-primary"><?php echo trans('jaber.warehouses::lang.controllers.transfares.preview') ?></a>
+                    </h4>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-xl-6" style="padding: 20px!important;">
+            <h1 class="text-center color-card" style="font-size:large;"><?php echo trans('jaber.warehouses::lang.controllers.transfares.input') ?></h1>
+
+            <div class="card bg-card order-card">
+
+                <div class="card-block">
+                    <h6 class="m-b-20" style="margin-top: 1px;">
+                        <?php echo $record->report_input->name; ?>
+                    </h6>
+                    <h4 class="text-center" style="margin-top: 20px!important;">
+                        <?php $url_report_input = Backend::url() . '/jaber/warehouses/reportinputs/preview/' . $record->report_input->id; ?>
+                        <a href="<?php echo $url_report_input; ?>" class="btn btn-primary"><?php echo trans('jaber.warehouses::lang.controllers.transfares.preview') ?></a>
+                    </h4>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-xl-6" style="padding: 20px!important;">
+            <h1 class="text-center color-card" style="font-size:large;"><?php echo trans('jaber.warehouses::lang.controllers.transfares.output') ?></h1>
+
+            <div class="card bg-card order-card">
+                <div class="card-block">
+                    <h6 class="m-b-20" style="margin-top: 1px;">
+                        <?php echo $record->report_output->name; ?>
+                    </h6>
+                    <h4 class="text-center" style="margin-top: 20px!important;">
+                        <?php $url_report_output = Backend::url() . '/jaber/warehouses/reportoutputs/preview/' . $record->report_output->id; ?>
+                        <a href="<?php echo $url_report_output; ?>" class="btn btn-primary"><?php echo trans('jaber.warehouses::lang.controllers.transfares.preview') ?></a>
+                    </h4>
+                </div>
+            </div>
+        </div>
+</div>
+<?php } ?>

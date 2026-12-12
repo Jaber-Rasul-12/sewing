@@ -1,0 +1,31 @@
+fields:
+    unit_id:
+        label: 'jaber.warehouses::lang.models.unitscardproduct.unit'
+        span: auto
+        type: dropdown
+        placeholder: jaber.warehouses::lang.plugin.select
+        context: create
+        comment: jaber.warehouses::lang.models.unitscardproduct.comment_unit
+    level:
+        label: jaber.warehouses::lang.models.unitscardproduct.level
+        span: auto
+        context: create
+        type: balloon-selector
+        comment: jaber.warehouses::lang.models.unitscardproduct.comment_level
+    quantity:
+        label: jaber.warehouses::lang.models.unitscardproduct.quantity
+        span: auto
+        context: create
+        type: number
+        comment: jaber.warehouses::lang.models.unitscardproduct.comment_quantity
+    minimum_risk:
+        label: jaber.warehouses::lang.models.unitscardproduct.minimum_risk
+        span: auto
+        type: number
+        comment: jaber.warehouses::lang.models.unitscardproduct.comment_minimum_risk
+    price:
+        label: jaber.warehouses::lang.models.unitscardproduct.price
+        type: number
+        span: auto
+        context: create
+        comment: jaber.warehouses::lang.models.unitscardproduct.comment_price

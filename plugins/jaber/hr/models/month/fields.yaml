@@ -1,0 +1,29 @@
+fields:
+    year:
+        label: 'jaber.hr::lang.model.month.year'
+        span: auto
+        type: relation
+        select: name
+        placeholder: jaber.hr::lang.plugin.select
+    name:
+        label: 'jaber.hr::lang.model.month.name'
+        span: auto
+        type: dropdown
+        placeholder: jaber.hr::lang.plugin.select
+        options:
+            1: 1
+            2: 2
+            3: 3
+            4: 4
+            5: 5
+            6: 6
+            7: 7
+            8: 8
+            9: 9
+            10: 10
+            11: 11
+            12: 12
+    status:
+        label: 'jaber.hr::lang.model.month.status'
+        span: auto
+        type: switch

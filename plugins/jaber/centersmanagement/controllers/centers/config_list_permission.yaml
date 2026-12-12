@@ -1,0 +1,16 @@
+title: jaber.centersmanagement::lang.controllers.centers.centers
+modelClass: Jaber\CentersManagement\Models\Center
+list: $/jaber/centersmanagement/models/center/columns.yaml
+recordUrl: 'jaber/centersmanagement/centers/update/:id'
+noRecordsMessage: 'backend::lang.list.no_records'
+recordsPerPage: 20
+showSetup: true
+showCheckboxes: true
+toolbar:
+    buttons: list_toolbar
+    search:
+        prompt: 'backend::lang.list.search_prompt'
+showTree: 0
+treeExpanded: 1
+filter: config_filter.yaml
+

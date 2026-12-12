@@ -1,0 +1,50 @@
+1.0.1:
+    - 'Initialize plugin.'
+1.0.2:
+    - 'Created table jaber_warehouses_warehouses'
+    - builder_table_create_jaber_warehouses_warehouses.php
+1.0.3:
+    - 'Created table jaber_warehouses_product_categories'
+    - builder_table_create_jaber_warehouses_product_categories.php
+1.0.4:
+    - 'Created table jaber_warehouses_products'
+    - builder_table_create_jaber_warehouses_products.php
+1.0.5:
+    - 'Created table jaber_warehouses_units'
+    - builder_table_create_jaber_warehouses_units.php
+1.0.6:
+    - 'Created table jaber_warehouses_zones'
+    - builder_table_create_jaber_warehouses_zones.php
+1.0.7:
+    - 'Created table jaber_warehouses_suppliers'
+    - builder_table_create_jaber_warehouses_suppliers.php
+1.0.8:
+    - 'Created table jaber_warehouses_card_products'
+    - builder_table_create_jaber_warehouses_card_products.php
+1.0.9:
+    - 'Created table jaber_warehouses_units_card_products'
+    - builder_table_create_jaber_warehouses_units_card_products.php
+1.0.10:
+    - 'Created table jaber_warehouses_report_inputs'
+    - builder_table_create_jaber_warehouses_report_inputs.php
+1.0.11:
+    - 'Created table jaber_warehouses_report_outputs'
+    - builder_table_create_jaber_warehouses_report_outputs.php
+1.0.12:
+    - 'Created table jaber_warehouses_input_details'
+    - builder_table_create_jaber_warehouses_input_details.php
+1.0.13:
+    - 'Created table jaber_warehouses_output_details'
+    - builder_table_create_jaber_warehouses_output_details.php
+1.0.14:
+    - 'Created table jaber_warehouses_transfares'
+    - builder_table_create_jaber_warehouses_transfares.php
+1.0.15:
+    - createTriggerJaberWarehousesInputOutputUuid
+    - triggers/create_trigger_jaber_warehouses_input_output_uuid.php
+1.0.16:
+    - CreateTransfareTrigger
+    - triggers/builder_table_update_jaber_warehouses_create_transfare_trigger.php
+1.0.17:
+    - 'seed table'
+    - seed_table.php

@@ -1,0 +1,34 @@
+columns:
+    id:
+        label: jaber.warehouses::lang.models.reportoutput.id
+        type: number
+    name:
+        label: jaber.warehouses::lang.models.reportoutput.name
+        type: text
+        searchable: true
+    status:
+        label: jaber.warehouses::lang.models.reportoutput.status
+        type: jaber-list-switch
+        icon: false
+        text-color: true
+        font-size: 25
+        textTrue: jaber.warehouses::lang.models.reportoutput.open
+        textFalse: jaber.warehouses::lang.models.reportoutput.closed
+        request: none
+    uuid:
+        label: jaber.warehouses::lang.models.reportoutput.uuid
+        type: text
+        searchable: true
+    warehouse:
+        label: jaber.warehouses::lang.models.reportoutput.warehouse
+        relation: warehouse
+        select: name
+    user[fullName]:
+        label: jaber.warehouses::lang.models.reportoutput.user
+        permissions: reportoutput_permision_user
+    created_at:
+        label: jaber.warehouses::lang.models.reportoutput.created_at
+        type: datetime
+    updated_at:
+        label: jaber.warehouses::lang.models.reportoutput.updated_at
+        type: datetime

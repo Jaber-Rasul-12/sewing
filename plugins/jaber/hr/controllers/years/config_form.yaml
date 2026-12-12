@@ -1,0 +1,10 @@
+name: 'jaber.hr::lang.controller.years.years'
+form: $/jaber/hr/models/year/fields.yaml
+modelClass: Jaber\Hr\Models\Year
+defaultRedirect: jaber/hr/years
+create:
+    redirect: 'jaber/hr/years/update/:id'
+    redirectClose: jaber/hr/years
+update:
+    redirect: jaber/hr/years
+    redirectClose: jaber/hr/years

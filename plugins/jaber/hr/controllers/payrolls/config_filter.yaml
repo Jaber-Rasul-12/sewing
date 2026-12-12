@@ -1,0 +1,33 @@
+scopes:
+    created_at:
+        label: jaber.hr::lang.model.employee.created_at
+        type: daterange
+        conditions: created_at >= ':after' AND created_at <= ':before'
+    center:
+        label: jaber.hr::lang.model.employee.center
+        modelClass: Jaber\CentersManagement\Models\Center
+        conditions: center_id in (:filtered)
+        nameFrom: nameTranslate
+   
+    year:
+        label: jaber.hr::lang.plugin.years
+        modelClass: Jaber\Hr\Models\Year
+        conditions: year_id in (:filtered)
+        nameFrom: year
+    month:
+        label: jaber.hr::lang.plugin.months
+        type: group
+        conditions: month_id in (:filtered)
+        modelClass: Jaber\Hr\Models\Payroll
+        options: getMonthOptions
+        dependsOn: year
+    FilterByCodeEmployee:
+        label: jaber.hr::lang.plugin.code
+        type: text
+        mode: contains
+        scope: FilterByCodeEmployee
+
+            
+
+
+

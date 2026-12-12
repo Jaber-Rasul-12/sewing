@@ -1,0 +1,5 @@
+fields:
+    name:
+        label: 'jaber.hr::lang.model.branche.name'
+        span: auto
+        type: text

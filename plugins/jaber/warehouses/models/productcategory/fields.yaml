@@ -1,0 +1,10 @@
+tabs:
+    icons:
+      jaber.warehouses::lang.models.productcategory.general: icon-info
+    fields:
+        name:
+            label: jaber.warehouses::lang.models.productcategory.name
+            span: auto
+            type: text
+            tab: jaber.warehouses::lang.models.productcategory.general
+            comment: jaber.warehouses::lang.models.productcategory.comment_name

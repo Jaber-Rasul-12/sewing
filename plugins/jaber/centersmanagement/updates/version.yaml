@@ -1,0 +1,10 @@
+1.0.1:
+    - 'Initialize plugin.'
+1.0.2:
+    - 'Created table jaber_centersmanagement_centers'
+    - builder_table_create_jaber_centersmanagement_centers.php
+1.0.3:
+    - 'seed table'
+    - seed_table.php
+
+

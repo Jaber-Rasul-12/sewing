@@ -1,0 +1,32 @@
+<div class="row">
+    <div class="col-sm-2 col-md-2">
+        <div class="float-right">
+            <p><?= e(trans('jaber.warehouses::lang.controllers.reports.from_date')) ?></p>
+            <input value="<?php echo $from_date ?>" disabled>
+        </div>
+    </div>
+    <div class="col-sm-2 col-md-2">
+        <div class="float-right">
+            <p><?= e(trans('jaber.warehouses::lang.controllers.reports.to_date')) ?></p>
+            <input value="<?php echo $to_date ?>" disabled>
+        </div>
+    </div>
+
+    <div class="scoreboard col-sm-4 col-md-4 text-center" style="margin-top: 10px;">
+        <div data-control="toolbar">
+            <?php if (isset($inputs_reports_count) && isset($outputs_reports_count)) { ?>
+                <div class="scoreboard-item control-chart" data-control="chart-pie">
+                    <ul>
+                        <li data-color="#95b753"><?= e(trans('jaber.warehouses::lang.controllers.reports.inputs_reports')) ?><span><?php echo  $inputs_reports_count; ?></span></li>
+                        <li data-color="#e5a91a"><?= e(trans('jaber.warehouses::lang.controllers.reports.outputs_reports')) ?> <span><?php echo  $outputs_reports_count; ?></span></li>
+                    </ul>
+                </div>
+            <?php } ?>
+
+            <div class="scoreboard-item title-value">
+                <h4><?= e(trans('jaber.warehouses::lang.controllers.reports.user')) ?></h4>
+                <p class="wn-icon-star"><?php echo $full_name_user; ?></p>
+            </div>
+        </div>
+    </div>
+</div>

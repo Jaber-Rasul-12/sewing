@@ -1,0 +1,10 @@
+name: 'jaber.hr::lang.controller.typvacations.typvacations'
+form: $/jaber/hr/models/typevacation/fields.yaml
+modelClass: Jaber\Hr\Models\TypeVacation
+defaultRedirect: jaber/hr/typvacations
+create:
+    redirect: 'jaber/hr/typvacations/update/:id'
+    redirectClose: jaber/hr/typvacations
+update:
+    redirect: jaber/hr/typvacations
+    redirectClose: jaber/hr/typvacations

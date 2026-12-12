@@ -1,0 +1,20 @@
+fields:
+    name:
+        label: 'jaber.hr::lang.model.currency.name'
+        span: auto
+        type: text
+
+    contry:
+        label: 'jaber.hr::lang.model.currency.contry'
+        span: auto
+        type: text
+
+    suffix:
+        label: 'jaber.hr::lang.model.currency.suffix'
+        span: auto
+        type: text
+
+    status:
+        label: 'jaber.hr::lang.model.currency.status'
+        span: auto
+        type: switch

@@ -1,0 +1,35 @@
+<header class="inv-topbar">
+    <div class="inv-topbar__brand">
+        <div class="inv-logo"><i class="icon-cubes-stacked"></i></div>
+        <div>
+            <h1 class="inv-brand-title">لوحة المخزون</h1>
+            <p class="inv-brand-sub">نظرة شاملة على المستودعات</p>
+        </div>
+    </div>
+
+    <div class="inv-topbar__center">
+        <div class="inv-selector">
+            <i class="icon-warehouse"></i>
+            <select id="invWarehouseSelect"
+                data-request="onSelectWarehouse"
+                data-request-data="warehouse_id: this.value"
+                data-stripe-load-indicator>
+                <option value="">— كل المستودعات —</option>
+                <?php foreach ($warehouseOptions as $w): ?>
+                    <option value="<?= $w['id'] ?>">
+                        <?= e($w['name']) ?> (<?= e($w['level'] === 'basic' ? 'أساسي' : 'تالف') ?>)
+                    </option>
+                <?php endforeach; ?>
+            </select>
+        </div>
+    </div>
+
+    <div class="inv-topbar__actions">
+        <button class="inv-icon-btn" id="invPrintBtn" title="طباعة">
+            <i class="icon-print"></i>
+        </button>
+        <button class="inv-icon-btn" title="تحديث" onclick="location.reload()">
+            <i class="icon-rotate"></i>
+        </button>
+    </div>
+</header>

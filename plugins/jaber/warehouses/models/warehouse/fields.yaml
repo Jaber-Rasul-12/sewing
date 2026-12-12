@@ -1,0 +1,59 @@
+tabs:
+    icons:
+      jaber.warehouses::lang.models.warehouse.contact: icon-envelope
+      jaber.warehouses::lang.models.warehouse.status: icon-check
+      jaber.warehouses::lang.models.warehouse.general: icon-info
+    fields:
+        center_id:
+            label: jaber.warehouses::lang.models.warehouse.center
+            span: auto
+            type: dropdown
+            tab: jaber.warehouses::lang.models.warehouse.general
+            comment: jaber.warehouses::lang.models.warehouse.comment_center
+        name:
+            label: jaber.warehouses::lang.models.warehouse.name
+            span: auto
+            type: text
+            tab: jaber.warehouses::lang.models.warehouse.general
+            comment: jaber.warehouses::lang.models.warehouse.comment_name
+        
+        code:
+            label: jaber.warehouses::lang.models.warehouse.code
+            span: auto
+            type: text
+            readOnly: true
+            context: update
+            tab: jaber.warehouses::lang.models.warehouse.general
+            comment: jaber.warehouses::lang.models.warehouse.comment_code
+        
+        level:
+            label: jaber.warehouses::lang.models.warehouse.level
+            type: radio
+            span: auto
+            options:
+                damaged: [jaber.warehouses::lang.models.warehouse.damaged,jaber.warehouses::lang.models.warehouse.damaged_description]
+                basic: [jaber.warehouses::lang.models.warehouse.basic, jaber.warehouses::lang.models.warehouse.basic_description ]
+            tab: jaber.warehouses::lang.models.warehouse.general
+            comment: jaber.warehouses::lang.models.warehouse.comment_level
+        status:
+            label: jaber.warehouses::lang.models.warehouse.status
+            span: auto
+            type: switch
+            tab: jaber.warehouses::lang.models.warehouse.general
+            comment: jaber.warehouses::lang.models.warehouse.comment_status
+        address:
+            label: jaber.warehouses::lang.models.warehouse.address
+            span: auto
+            type: text
+            tab: jaber.warehouses::lang.models.warehouse.contact
+            comment: jaber.warehouses::lang.models.warehouse.comment_address
+        
+        phone:
+            label: jaber.warehouses::lang.models.warehouse.phone
+            span: auto
+            type: text
+            tab: jaber.warehouses::lang.models.warehouse.contact
+            comment: jaber.warehouses::lang.models.warehouse.comment_phone
+        
+
+

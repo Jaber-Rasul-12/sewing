@@ -1,0 +1,13 @@
+list: $/jaber/warehouses/models/reportinput/columns.yaml
+modelClass: Jaber\Warehouses\Models\ReportInput
+title: jaber.warehouses::lang.controllers.reportinputs.reportinputs
+noRecordsMessage: 'backend::lang.list.no_records'
+showSetup: true
+showCheckboxes: true
+recordsPerPage: 20
+toolbar:
+    buttons: list_toolbar
+    search:
+        prompt: 'backend::lang.list.search_prompt'
+recordUrl: 'jaber/warehouses/reportinputs/update/:id'
+filter: config_filter.yaml

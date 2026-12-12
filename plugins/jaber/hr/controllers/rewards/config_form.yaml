@@ -1,0 +1,10 @@
+name: 'jaber.hr::lang.controller.rewards.rewards'
+form: $/jaber/hr/models/reward/fields.yaml
+modelClass: Jaber\Hr\Models\Reward
+defaultRedirect: jaber/hr/rewards
+create:
+    redirect: 'jaber/hr/rewards/update/:id'
+    redirectClose: jaber/hr/rewards
+update:
+    redirect: jaber/hr/rewards
+    redirectClose: jaber/hr/rewards

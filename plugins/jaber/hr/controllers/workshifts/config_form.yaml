@@ -1,0 +1,10 @@
+name: 'jaber.hr::lang.controller.workshifts.workshifts'
+form: $/jaber/hr/models/workshift/fields.yaml
+modelClass: Jaber\Hr\Models\WorkShift
+defaultRedirect: jaber/hr/workshifts
+create:
+    redirect: 'jaber/hr/workshifts/update/:id'
+    redirectClose: jaber/hr/workshifts
+update:
+    redirect: jaber/hr/workshifts
+    redirectClose: jaber/hr/workshifts

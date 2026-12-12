@@ -1,0 +1,75 @@
+tabs:
+    icons:
+        jaber.hr::lang.tabs.general: icon-folder
+        jaber.hr::lang.tabs.details: icon-info
+        jaber.hr::lang.tabs.experience: icon-briefcase
+        jaber.centersmanagement::lang.models.center.log_changes: icon-edit
+
+    fields:
+        employee:
+            label: 'jaber.hr::lang.model.experience.employee'
+            span: auto
+            type: relation
+            nameFrom: fullQualityName
+            placeholder: jaber.hr::lang.plugin.select
+            tab: 'jaber.hr::lang.tabs.general'
+            comment: 'jaber.hr::lang.model.experience.comments_employee'
+    
+        organization_name:
+            label: 'jaber.hr::lang.model.experience.organization_name'
+            span: auto
+            type: text
+            tab: 'jaber.hr::lang.tabs.general'
+            comment: 'jaber.hr::lang.model.experience.comments_organization_name'
+    
+        designation:
+            label: 'jaber.hr::lang.model.experience.designation'
+            span: auto
+            type: text
+            tab: 'jaber.hr::lang.tabs.general'
+            comment: 'jaber.hr::lang.model.experience.comments_designation'
+    
+        from_date:
+            label: 'jaber.hr::lang.model.experience.from_date'
+            span: auto
+            type: datepicker
+            mode: date
+            tab: 'jaber.hr::lang.tabs.experience'
+            comment: 'jaber.hr::lang.model.experience.comments_from_date'
+    
+        to_date:
+            label: 'jaber.hr::lang.model.experience.to_date'
+            span: auto
+            type: datepicker
+            mode: date
+            tab: 'jaber.hr::lang.tabs.experience'
+            comment: 'jaber.hr::lang.model.experience.comments_to_date'
+    
+        skill:
+            label: 'jaber.hr::lang.model.experience.skill'
+            span: auto
+            type: text
+            tab: 'jaber.hr::lang.tabs.details'
+            comment: 'jaber.hr::lang.model.experience.comments_skill'
+    
+        responsibility:
+            label: 'jaber.hr::lang.model.experience.responsibility'
+            span: auto
+            type: text
+            tab: 'jaber.hr::lang.tabs.details'
+            comment: 'jaber.hr::lang.model.experience.comments_responsibility'
+    
+        notes:
+            label: 'jaber.hr::lang.model.experience.notes'
+            span: auto
+            type: textarea
+            tab: 'jaber.hr::lang.tabs.details'
+            comment: 'jaber.hr::lang.model.experience.comments_notes'
+        _logbook@update:
+            type: jacob_logbook_log
+            limitPerPage: 10 
+            startPage: 1 
+            permissions: log_changes
+            tab: jaber.centersmanagement::lang.models.center.log_changes
+            showUndoChangesButton: true 
+            refreshFormAfterUndo: true 

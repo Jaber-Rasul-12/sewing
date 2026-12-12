@@ -13,10 +13,10 @@ class Material extends Model
     
    
     use LogChanges;
-  public $logBookModelName = 'jaber.sewing::lang.plugin.categories';
+  public $logBookModelName = 'jaber.sewing::lang.plugin.materials';
   public static function changeLogBookDisplayColumn($column)
   {
-    return 'jaber.sewing::lang.model.category.' . $column;
+    return 'jaber.sewing::lang.model.material.' . $column;
   }
 
     /**
@@ -45,6 +45,12 @@ class Material extends Model
             \Jaber\Sewing\Models\Purchase::class,
             'key' => 'material_id',
         ],
+                'orderItems' => [
+            \Jaber\Sewing\Models\OrderItem::class,
+            'key' => 'material_id',
+        ],
     ];
+
+
 
 }

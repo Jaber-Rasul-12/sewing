@@ -1,0 +1,10 @@
+name: jaber.warehouses::lang.controllers.transfares.transfares
+form: $/jaber/warehouses/models/transfare/fields.yaml
+modelClass: Jaber\Warehouses\Models\Transfare
+defaultRedirect: jaber/warehouses/transfares
+create:
+    redirect: 'jaber/warehouses/transfares/update/:id'
+    redirectClose: jaber/warehouses/transfares
+update:
+    redirect: jaber/warehouses/transfares
+    redirectClose: jaber/warehouses/transfares

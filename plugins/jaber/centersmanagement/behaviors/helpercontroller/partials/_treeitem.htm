@@ -1,0 +1,26 @@
+<a id="main_tree_name" data-control="popup" data-handler="onPreviewTree" data-request-data="id: <?= e($node->id) ?>" data-ajax="poppinformation.htm" href="javascript:;">
+    <code style="color: <?= $node->status ? '' :  'red' ?>;">
+        <i class="icon-home"></i> <?php echo $node->NameTranslate ?></code>
+</a>
+<?php if ($node->children) : ?>
+    <ul>
+        <?php foreach ($node->children as $childNode) : ?>
+            <li style="display: none;">
+                <?= $this->makePartial('$/jaber/centersmanagement/behaviors/helpercontroller/partials/_treeitem.htm', ['node' => $childNode]) ?>
+            </li>
+        <?php endforeach ?>
+    </ul>
+<?php endif ?>
+
+<script>
+    $(document).ready(function() {
+        // Loop through each 'li' element within the '.tree' class
+        $('.tree li').each(function(index) {
+            // Apply a delay to each 'li' based on its index
+            // Use index * 200 milliseconds delay for a staggered effect
+            $(this).delay(200 * index)
+                // Use slideDown to gradually reveal each 'li' with a duration of 3000 milliseconds (3 seconds)
+                .slideDown(3000);
+        });
+    });
+</script>

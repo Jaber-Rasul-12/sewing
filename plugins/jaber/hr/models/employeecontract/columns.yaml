@@ -1,0 +1,49 @@
+columns:
+    id:
+        label: 'jaber.hr::lang.model.employeecontract.id'
+        type: number
+    employee[FullQualityName]:
+        label: 'jaber.hr::lang.model.employeecontract.employee'
+    employee_level:
+        label: 'jaber.hr::lang.model.employeecontract.employee_level'
+        relation: employee_level
+        select: amount
+    currency:
+        label: 'jaber.hr::lang.model.employeecontract.currency'
+        relation: currency
+        select: name
+    center[nameTranslate]:
+        label: 'jaber.hr::lang.model.employee.center'
+    start_date:
+        label: 'jaber.hr::lang.model.employeecontract.start_date'
+        type: text
+    end_date:
+        label: 'jaber.hr::lang.model.employeecontract.end_date'
+        type: text
+    probation_end_date:
+        label: 'jaber.hr::lang.model.employeecontract.probation_end_date'
+        type: text
+    terms:
+        label: 'jaber.hr::lang.model.employeecontract.terms'
+        type: text
+    notes:
+        label: 'jaber.hr::lang.model.employeecontract.notes'
+        type: text
+    status:
+        label: 'jaber.hr::lang.model.employeecontract.status'
+        type: jaber-list-switch
+        icon: true
+        text-color: true
+        font-size: 20
+    termination_date:
+        label: 'jaber.hr::lang.model.employeecontract.termination_date'
+        type: text
+    termination_reason:
+        label: 'jaber.hr::lang.model.employeecontract.termination_reason'
+        type: text
+    created_at:
+        label: 'jaber.hr::lang.model.employeecontract.created_at'
+        type: datetime
+    updated_at:
+        label: 'jaber.hr::lang.model.employeecontract.updated_at'
+        type: datetime

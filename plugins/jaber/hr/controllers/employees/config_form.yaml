@@ -1,0 +1,10 @@
+name: 'jaber.hr::lang.controller.employees.employees'
+form: $/jaber/hr/models/employee/fields.yaml
+modelClass: Jaber\Hr\Models\Employee
+defaultRedirect: jaber/hr/employees
+create:
+    redirect: 'jaber/hr/employees/update/:id'
+    redirectClose: jaber/hr/employees
+update:
+    redirect: jaber/hr/employees
+    redirectClose: jaber/hr/employees

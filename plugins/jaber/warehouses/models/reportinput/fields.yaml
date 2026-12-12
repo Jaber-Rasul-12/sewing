@@ -1,0 +1,52 @@
+fields:
+    uuid:
+        label: jaber.warehouses::lang.models.reportinput.uuid
+        type: text
+        span: auto
+        readOnly: true
+        context: ['update' , preview]
+        comment: jaber.warehouses::lang.models.reportinput.comment_uuid
+        # commentHtml: true
+        # commentAbove: '<i class="icon-copy" style="font-size: 30px" id="input:uuid"></i>'
+    name:
+        label: jaber.warehouses::lang.models.reportinput.name
+        span: auto
+        type: text
+        comment: jaber.warehouses::lang.models.reportinput.comment_name
+    QrCode: 
+        label: jaber.warehouses::lang.models.card_product.qrcode 
+        type: QrCode
+        span: auto
+        modelName: ReportInput
+        size: 100
+        context: ['update', 'preview']
+        background: [255, 255 ,255]
+        color: [255,255,255]
+        style: square
+        comment: jaber.warehouses::lang.models.reportinput.comment_qrcode
+    level:
+        label: jaber.warehouses::lang.models.reportinput.level
+        type: radio
+        span: auto
+        options:
+            damaged: [jaber.warehouses::lang.models.reportinput.damaged,jaber.warehouses::lang.models.reportinput.damaged_description]
+            basic: [jaber.warehouses::lang.models.reportinput.basic, jaber.warehouses::lang.models.reportinput.basic_description ]
+        comment: jaber.warehouses::lang.models.reportinput.comment_level
+    warehouse_id:
+        label: 'jaber.warehouses::lang.models.reportinput.warehouse'
+        span: auto
+        type: dropdown
+        dependsOn: level
+        placeholder: jaber.warehouses::lang.models.reportinput.select
+        comment: jaber.warehouses::lang.models.reportinput.comment_warehouse
+    status: 
+        label: 'jaber.warehouses::lang.models.reportinput.status'
+        span: auto
+        type: switch
+        permissions: reportinput_permision_status
+        context: 'update'
+    input_details_manager:
+        type: partial
+        path: input_details_manager
+        context: ['update', 'preview']
+        comment: jaber.warehouses::lang.models.reportinput.comment_input_details_manager

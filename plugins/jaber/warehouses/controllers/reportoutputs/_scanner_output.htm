@@ -1,0 +1,98 @@
+<?php
+$this->addCss('/plugins/jaber/warehouses/assets/css/scanner_outputs.css', 'Jaber.Warehouses');
+$this->addJs('/plugins/jaber/warehouses/assets/js/html5-qrcode.min.js', 'Jaber.Warehouses');
+?>
+<div id="body_scanner">
+    <div class="container">
+        <h1><?= e(trans('jaber.warehouses::lang.controllers.reportinputs.scan_qr_codes')) ?></h1>
+        <div class="section">
+            <div id="my-qr-reader">
+            </div>
+        </div>
+    </div>
+</div>
+<a href="javascript:;" onclick="window.location.reload()"
+    class="btn btn-primary wn-icon-refresh">
+    <?= e(trans('jaber.centersmanagement::lang.controllers.centers.reload')) ?>
+</a>
+
+<script>
+    function domReady(fn) {
+        if (
+            document.readyState === "complete" ||
+            document.readyState === "interactive"
+        ) {
+            setTimeout(fn, 1000);
+        } else {
+            document.addEventListener("DOMContentLoaded", fn);
+        }
+    }
+
+    domReady(function() {
+        function onScanSuccess(decodeText, decodeResult) {
+            // ===== استخراج الـ ID من الرابط (يدعم صيغتين) =====
+            var input_details_id = null;
+
+            if (decodeText.indexOf("#") !== -1) {
+                // الصيغة الأولى: ...anything#123
+                input_details_id = decodeText.substring(decodeText.indexOf("#") + 1);
+            } else if (decodeText.indexOf("/") !== -1) {
+                // الصيغة الثانية: http://.../preview/123
+                var parts = decodeText.split("/");
+                input_details_id = parts[parts.length - 1];
+            }
+
+            if (!input_details_id) {
+                return;
+            }
+
+            input_details_id = input_details_id.trim();
+
+            // ===== استدعاء السيرفر لجلب zone_id و card_product_id =====
+            $.request("onGetInputData", {
+                data: {
+                    input_details_id: input_details_id
+                },
+                success: function(data) {
+
+                    // الخطوة 1: تغيير الـ zone
+                    changeOptions(
+                        "#Form-relationOutputDetailsManageForm-field-OutputDetail-zone_id",
+                        data.zone_id
+                    );
+
+                    // الخطوة 2: انتظر تحميل خيارات card_product ثم اخترها
+                    setTimeout(function() {
+                        changeOptions(
+                            "#Form-relationOutputDetailsManageForm-field-OutputDetail-card_product_id",
+                            data.card_product_id
+                        );
+                    }, 2000);
+                }
+            });
+        }
+
+        let htmlscanner = new Html5QrcodeScanner("my-qr-reader", {
+            fps: 10,
+            qrbos: 250,
+        });
+        htmlscanner.render(onScanSuccess);
+    });
+
+    // ===== دالة تغيير قيمة الـ Select =====
+    function changeOptions(select, option) {
+        var $select = $(select);
+
+        if (!$select.length) {
+            return;
+        }
+        if (!$select.find("option[value='" + option + "']").length) {
+            return;
+        }
+
+        $select.val(option);
+        $select.find("option[value='" + option + "']").prop("selected", true);
+        $select.trigger("change");
+        $select.trigger("change.select2");
+    }
+</script>

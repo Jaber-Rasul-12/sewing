@@ -1,0 +1,58 @@
+<?php
+$cp = $product['card_product'];
+$units = $product['units'];
+$hasDanger = false;
+foreach ($units as $u) { if (!empty($u['is_danger'])) { $hasDanger = true; break; } }
+
+$productName = $cp->product->name ?? '—';
+$categoryName = $cp->product_category->name ?? '—';
+$initial = mb_substr($productName, 0, 1);
+?>
+
+<article class="inv-pcard <?= $hasDanger ? 'is-danger' : '' ?>" data-name="<?= e(mb_strtolower($productName)) ?>">
+
+    <header class="inv-pcard__head">
+        <div class="inv-avatar"><?= e($initial) ?></div>
+        <div class="inv-pcard__titles">
+            <h3><?= e($productName) ?></h3>
+            <p><?= e($categoryName) ?></p>
+        </div>
+        <?php if ($hasDanger): ?>
+            <span class="inv-flag" title="مخزون منخفض"><i class="icon-triangle-exclamation"></i></span>
+        <?php endif; ?>
+    </header>
+
+    <ul class="inv-pcard__units">
+        <?php foreach ($units as $u):
+            $danger = !empty($u['is_danger']);
+            $pct = 100;
+            if ($u['minimum_risk'] !== null && $u['minimum_risk'] > 0) {
+                $pct = min(100, round(((float)$u['quantity'] / (float)$u['minimum_risk']) * 100));
+            }
+            if ($danger) $pct = max(8, round(((float)$u['quantity'] / max((float)$u['minimum_risk'], 0.01)) * 100));
+        ?>
+            <li class="inv-unit <?= $danger ? 'is-danger' : '' ?>">
+                <div class="inv-unit__line">
+                    <span class="inv-unit__name"><?= e($u['name']) ?></span>
+                    <span class="inv-unit__qty">
+                        <?= number_format($u['quantity'], 2) ?> <?= e($u['short_name']) ?>
+                    </span>
+                </div>
+                <div class="inv-unit__bar"><span style="width: <?= $pct ?>%"></span></div>
+                <?php if ($u['minimum_risk'] !== null): ?>
+                    <div class="inv-unit__meta">
+                        <?php if ($danger): ?>
+                            <span class="inv-pill inv-pill--danger">
+                                الحد الأدنى: <?= number_format($u['minimum_risk'], 2) ?>
+                            </span>
+                        <?php else: ?>
+                            <span class="inv-pill inv-pill--ok">
+                                متبقٍ: <?= number_format($u['quantity'] - $u['minimum_risk'], 2) ?>
+                            </span>
+                        <?php endif; ?>
+                    </div>
+                <?php endif; ?>
+            </li>
+        <?php endforeach; ?>
+    </ul>
+</article>

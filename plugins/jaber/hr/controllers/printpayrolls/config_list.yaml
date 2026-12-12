@@ -1,0 +1,4 @@
+title: كشوف الرواتب
+list: $/jaber/hr/models/payroll/columns.yaml
+modelClass: Jaber\Hr\Models\Payroll
+recordUrl: jaber/hr/printpayrolls/update/:id

@@ -15,9 +15,9 @@ class BuilderTableCreateJaberSewingPurchases extends Migration
             $table->integer('unit_id')->unsigned();
             $table->integer('supplier_id')->unsigned();
             $table->date('purchase_date');
-            $table->double('unit_price', 10, 0);
-            $table->double('quantity', 10, 0);
-            $table->double('total_price', 10, 0);
+            $table->double('unit_price', 15, 2);
+            $table->double('quantity', 15, 2);
+            $table->double('total_price', 15, 2);
             $table->text('uuid');
             $table->timestamp('created_at')->nullable();
             $table->timestamp('updated_at')->nullable();

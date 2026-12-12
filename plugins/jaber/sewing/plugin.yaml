@@ -7,7 +7,6 @@ permissions:
     sewing:
         tab: 'jaber.sewing::lang.plugin.sewing'
         label: 'jaber.sewing::lang.plugin.sewing'
-
     customers:
         tab: 'jaber.sewing::lang.plugin.sewing'
         label: 'jaber.sewing::lang.plugin.customers'
@@ -44,6 +43,12 @@ permissions:
     log_changes_sewing:
         tab: 'jaber.sewing::lang.plugin.sewing'
         label: 'jaber.sewing::lang.plugin.log_changes_sewing'
+    paids:
+        tab: 'jaber.sewing::lang.plugin.sewing'
+        label: 'jaber.sewing::lang.plugin.paids'
+    reports:
+        tab: 'jaber.sewing::lang.plugin.printer'
+        label: 'jaber.sewing::lang.plugin.reports'
 navigation:
     sewing:
         label: 'jaber.sewing::lang.plugin.sewing'
@@ -112,11 +117,9 @@ navigation:
                 icon: icon-file-text-o
                 permissions:
                     - orders
-            # order_items:
-            #     label: 'jaber.sewing::lang.plugin.order_items'
-            #     url: jaber/sewing/orderitems
-            #     icon: icon-list-ul
-            #     permissions:
-            #         - order_items
-
-
+            reports:
+                label: 'jaber.sewing::lang.plugin.reports'
+                url: jaber/sewing/reports
+                icon: icon-chart-pie
+                permissions:
+                    - reports

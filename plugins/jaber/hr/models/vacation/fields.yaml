@@ -1,0 +1,77 @@
+tabs:
+    icons:
+        jaber.hr::lang.tabs.general: icon-folder
+        jaber.hr::lang.tabs.details: icon-info
+        jaber.hr::lang.tabs.amount: icon-dollar-sign
+        jaber.centersmanagement::lang.models.center.log_changes: icon-edit
+
+    fields:
+        year:
+            label: 'jaber.hr::lang.plugin.years'
+            span: auto
+            type: relation 
+            select: name
+            placeholder: jaber.hr::lang.plugin.select
+            tab: 'jaber.hr::lang.tabs.general'
+        month_id:
+            label: 'jaber.hr::lang.plugin.months'
+            span: auto
+            type: dropdown
+            placeholder: jaber.hr::lang.plugin.select
+            dependsOn: year
+            tab: 'jaber.hr::lang.tabs.general'
+        center_id:
+            label: 'jaber.hr::lang.model.employee.center'
+            span: auto
+            type: dropdown
+            placeholder: jaber.hr::lang.plugin.select
+            tab: 'jaber.hr::lang.tabs.general'
+            comment: 'jaber.hr::lang.model.employee.comments_center'
+
+        employee_id:
+            label: 'jaber.hr::lang.model.vacation.employee'
+            span: auto
+            type: dropdown
+            dependsOn: center_id
+            placeholder: jaber.hr::lang.plugin.select
+            tab: 'jaber.hr::lang.tabs.general'
+            comment: 'jaber.hr::lang.model.vacation.comments_employee'
+    
+        type_vacation:
+            label: 'jaber.hr::lang.model.vacation.type_vacation'
+            span: auto
+            type: relation
+            select: name
+            placeholder: jaber.hr::lang.plugin.select
+            tab: 'jaber.hr::lang.tabs.general'
+            comment: 'jaber.hr::lang.model.vacation.comments_type_vacation'
+    
+        number_of_day:
+            label: 'jaber.hr::lang.model.vacation.number_of_day'
+            span: auto
+            type: number
+            tab: 'jaber.hr::lang.tabs.details'
+            comment: 'jaber.hr::lang.model.vacation.comments_number_of_day'
+    
+        discount_amount:
+            label: 'jaber.hr::lang.model.vacation.discount_amount'
+            span: auto
+            type: number
+            tab: 'jaber.hr::lang.tabs.amount'
+            comment: 'jaber.hr::lang.model.vacation.comments_discount_amount'
+    
+        notes:
+            label: 'jaber.hr::lang.model.vacation.notes'
+            span: auto
+            type: textarea
+            tab: 'jaber.hr::lang.tabs.details'
+            comment: 'jaber.hr::lang.model.vacation.comments_notes'
+        _logbook@update:
+            type: jacob_logbook_log
+            limitPerPage: 10 
+            startPage: 1 
+            permissions: log_changes
+            tab: jaber.centersmanagement::lang.models.center.log_changes
+            showUndoChangesButton: true 
+            refreshFormAfterUndo: true 
+        

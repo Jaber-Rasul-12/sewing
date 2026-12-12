@@ -1,0 +1,389 @@
+/* ============================================================
+   الشاشة (Screen) — التصميم العادي
+   ============================================================ */
+.contract-page {
+    font-family: "Segoe UI", "Tahoma", "Arial", sans-serif;
+    color: #2b2b2b;
+    font-size: 12.5px;
+    line-height: 1.75;
+    background: #fff;
+    max-width: 850px;
+    margin: 0 auto;
+    padding: 35px 45px;
+    direction: rtl;
+}
+
+.contract-error {
+    padding: 20px;
+    background: #fdecea;
+    color: #a93226;
+    border: 1px solid #e74c3c;
+    border-radius: 6px;
+    text-align: center;
+}
+
+/* الترويسة */
+.contract-header {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 20px;
+    padding-bottom: 18px;
+}
+.header-right { text-align: right; }
+.header-left  { text-align: left; }
+.company-name { font-size: 15px; font-weight: 700; color: #1f2d3d; }
+.company-sub  { font-size: 11px; color: #7a7a7a; margin-top: 2px; }
+.header-center { text-align: center; }
+.logo-circle {
+    width: 78px; height: 78px;
+    margin: 0 auto 8px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #f7e7b4, #d4af37);
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 4px 12px rgba(212,175,55,.35);
+    overflow: hidden;
+}
+.logo-circle img { width: 100%; height: 100%; object-fit: cover; }
+.doc-title { font-size: 24px; margin: 0; color: #1f2d3d; letter-spacing: 3px; font-weight: 800; }
+.doc-subtitle { font-size: 10px; letter-spacing: 4px; color: #b8860b; margin-top: 2px; }
+.meta-row {
+    display: flex; justify-content: space-between; gap: 12px;
+    font-size: 11px; padding: 3px 0;
+    border-bottom: 1px dashed #e0d6b8;
+}
+.meta-row span   { color: #7a7a7a; }
+.meta-row strong { color: #1f2d3d; }
+.gold-divider {
+    height: 3px;
+    background: linear-gradient(90deg, transparent, #d4af37, #b8860b, #d4af37, transparent);
+    border-radius: 3px;
+    margin: 6px 0 22px;
+}
+
+/* الأطراف */
+.parties {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: 14px;
+    align-items: stretch;
+    margin-bottom: 22px;
+}
+.party-card {
+    border: 1px solid #e5e0d0;
+    border-radius: 10px;
+    padding: 14px 16px;
+    background: #fdfcf8;
+}
+.party-label {
+    display: inline-block; font-size: 10px;
+    background: #1f2d3d; color: #fff;
+    padding: 2px 10px; border-radius: 20px;
+    letter-spacing: 1px;
+}
+.party-title { font-size: 14px; font-weight: 700; color: #b8860b; margin: 6px 0 10px; }
+.party-list { list-style: none; padding: 0; margin: 0; }
+.party-list li {
+    display: flex; justify-content: space-between;
+    font-size: 11.5px; padding: 4px 0;
+    border-bottom: 1px dotted #e5e0d0;
+}
+.party-list li:last-child { border-bottom: none; }
+.party-list span   { color: #7a7a7a; }
+.party-list strong { color: #1f2d3d; font-weight: 600; }
+.party-divider {
+    align-self: center;
+    width: 34px; height: 34px;
+    border-radius: 50%;
+    background: #1f2d3d; color: #fff;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: 13px;
+}
+
+/* العناوين */
+.section-heading {
+    font-size: 13px; color: #1f2d3d;
+    margin: 22px 0 12px;
+    position: relative; padding-right: 14px;
+}
+.section-heading::before {
+    content: "";
+    position: absolute; right: 0; top: 3px; bottom: 3px;
+    width: 4px;
+    background: linear-gradient(180deg, #d4af37, #b8860b);
+    border-radius: 2px;
+}
+.section-heading span { padding-right: 4px; }
+
+/* شبكة المعلومات */
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+}
+.info-item {
+    background: #fdfcf8;
+    border: 1px solid #e5e0d0;
+    border-radius: 8px;
+    padding: 10px 12px;
+    display: flex; flex-direction: column; gap: 3px;
+}
+.info-item span   { font-size: 10.5px; color: #7a7a7a; }
+.info-item strong { font-size: 12.5px; color: #1f2d3d; }
+.info-item.highlight {
+    background: linear-gradient(135deg, #fff8e1, #fdf1c4);
+    border-color: #d4af37;
+}
+.info-item.highlight strong { color: #6b4e00; font-size: 14px; }
+
+/* البنود */
+.terms .clause {
+    display: grid;
+    grid-template-columns: 42px 1fr;
+    gap: 14px;
+    padding: 12px 0;
+    border-bottom: 1px dashed #ece6d6;
+}
+.terms .clause:last-of-type { border-bottom: none; }
+.clause-num {
+    width: 42px; height: 42px;
+    border-radius: 50%;
+    background: #fdfcf8;
+    border: 2px solid #d4af37;
+    color: #b8860b;
+    font-weight: 800; font-size: 13px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+}
+.clause-body h3 { font-size: 12.5px; color: #1f2d3d; margin: 0 0 4px; font-weight: 700; }
+.clause-body p { margin: 0 0 6px; text-align: justify; font-size: 12px; color: #3a3a3a; }
+.clause-body ul { margin: 4px 18px 0 0; padding: 0; font-size: 11.8px; color: #3a3a3a; }
+.clause-body ul li { margin-bottom: 4px; text-align: justify; }
+.clause-body strong { color: #6b4e00; }
+
+.extra-terms {
+    margin-top: 14px; padding: 12px 16px;
+    background: #fdfcf8;
+    border: 1px dashed #d4af37;
+    border-radius: 8px;
+    font-size: 12px;
+}
+.extra-terms h3 { margin: 0 0 6px; color: #b8860b; font-size: 12.5px; }
+
+.termination-box {
+    margin-top: 14px; padding: 12px 16px;
+    background: #fdf2f0;
+    border-right: 4px solid #c0392b;
+    border-radius: 6px;
+    color: #7b241c; font-size: 12px;
+}
+
+.acknowledgement {
+    margin-top: 18px; padding: 12px 16px;
+    background: linear-gradient(135deg, #fff8e1, #fdf1c4);
+    border-radius: 8px;
+    font-size: 12px; text-align: justify;
+    color: #5a4500;
+    border: 1px solid #e8d48b;
+}
+
+/* التوقيعات */
+.signatures {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    margin-top: 28px;
+}
+.sig-card {
+    border: 1px solid #e5e0d0;
+    border-radius: 10px;
+    padding: 14px;
+    text-align: center;
+    background: #fff;
+}
+.sig-role {
+    display: inline-block;
+    font-size: 10.5px;
+    background: #1f2d3d; color: #fff;
+    padding: 2px 12px; border-radius: 20px;
+    letter-spacing: 1px;
+}
+.sig-name { font-size: 12px; color: #1f2d3d; margin: 8px 0 24px; min-height: 16px; }
+.sig-line { height: 1px; background: #b8860b; margin: 0 10px 4px; }
+.sig-caption { font-size: 10px; color: #7a7a7a; margin-bottom: 8px; }
+.sig-date    { font-size: 10.5px; color: #3a3a3a; }
+
+.contract-footer {
+    display: flex; justify-content: space-between;
+    font-size: 10px; color: #9a9a9a;
+    border-top: 1px solid #ece6d6;
+    margin-top: 26px; padding-top: 8px;
+}
+
+/* شريط الأدوات (شاشة فقط) */
+.contract-preview-container {
+    padding: 20px;
+    background: #eef2f7;
+    min-height: 80vh;
+}
+.preview-toolbar {
+    max-width: 1100px;
+    margin: 0 auto 20px;
+    display: flex; justify-content: space-between; align-items: center;
+    background: #fff; padding: 12px 25px;
+    border-radius: 8px;
+    box-shadow: 0 2px 6px rgba(0,0,0,.1);
+}
+.contract-no { margin-right: 20px; color: #7f8c8d; font-size: 14px; }
+.toolbar-actions { display: flex; gap: 8px; }
+.toolbar-actions .btn {
+    padding: 8px 20px; border-radius: 6px;
+    border: none; cursor: pointer; font-size: 14px;
+    text-decoration: none;
+}
+.toolbar-actions .btn-primary { background: #2980b9; color: #fff; }
+.toolbar-actions .btn-success { background: #27ae60; color: #fff; }
+.toolbar-actions .btn-default { background: #ecf0f1; color: #2c3e50; }
+
+.contract-wrapper { max-width: 1100px; margin: 0 auto; position: relative; }
+.contract-content {
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 4px 16px rgba(0,0,0,.08);
+    padding: 30px;
+    position: relative;
+    z-index: 1;
+}
+.contract-background-image { display: none; }
+
+
+/* ============================================================
+   الطباعة (Print) — نسخة آمنة
+   ============================================================ */
+@media print {
+
+    /* 1) إخفاء عناصر الواجهة فقط (بدون * global) */
+    #layout-mainmenu,
+    #layout-sidenav,
+    #layout-topmenu,
+    .layout-topmenu,
+    .sidemenu,
+    .control-breadcrumb,
+    .breadcrumb,
+    footer,
+    .hint-field,
+    .preview-toolbar,
+    .no-print,
+    .flash-message,
+    .control-toolbar,
+    .list-toolbar {
+        display: none !important;
+    }
+
+    /* 2) الصفحة */
+    @page {
+        size: A4;
+        margin: 8mm 10mm;
+    }
+    html, body {
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #fff !important;
+        height: auto !important;
+        min-height: 0 !important;
+    }
+
+    /* 3) الحاويات الوسيطة */
+    .contract-preview-container {
+        padding: 0 !important;
+        margin: 0 !important;
+        background: #fff !important;
+        min-height: 0 !important;
+    }
+    .contract-wrapper {
+        margin: 0 !important;
+        padding: 0 !important;
+        max-width: none !important;
+    }
+    .contract-content {
+        margin: 0 !important;
+        padding: 0 !important;
+        background: transparent !important;
+        box-shadow: none !important;
+        border-radius: 0 !important;
+    }
+
+    /* 4) العقد نفسه */
+    .contract-page {
+        margin: 0 !important;
+        padding: 0 !important;
+        max-width: none !important;
+        width: 100% !important;
+        font-size: 9.5px !important;
+        line-height: 1.45 !important;
+    }
+
+    /* 5) تصغير العناصر لتناسب صفحة واحدة */
+    .contract-header { padding-bottom: 6px !important; gap: 8px !important; }
+    .logo-circle { width: 42px !important; height: 42px !important; margin-bottom: 2px !important; box-shadow: none !important; }
+    .doc-title { font-size: 15px !important; letter-spacing: 1px !important; }
+    .company-name { font-size: 11px !important; }
+    .company-sub  { font-size: 8px !important; }
+    .meta-row { font-size: 8px !important; padding: 1px 0 !important; }
+    .gold-divider { margin: 3px 0 6px !important; height: 1.5px !important; }
+
+    .parties { gap: 5px !important; margin-bottom: 6px !important; }
+    .party-card { padding: 5px 7px !important; border-radius: 5px !important; }
+    .party-label { font-size: 7.5px !important; padding: 1px 6px !important; }
+    .party-title { font-size: 10px !important; margin: 2px 0 3px !important; }
+    .party-list li { font-size: 8.5px !important; padding: 1px 0 !important; }
+    .party-divider { width: 20px !important; height: 20px !important; font-size: 9px !important; }
+
+    .section-heading { font-size: 10px !important; margin: 6px 0 3px !important; padding-right: 8px !important; }
+    .section-heading::before { width: 3px !important; }
+
+    .info-grid { gap: 3px !important; }
+    .info-item { padding: 3px 5px !important; border-radius: 4px !important; gap: 0 !important; }
+    .info-item span   { font-size: 7.5px !important; }
+    .info-item strong { font-size: 9px !important; }
+    .info-item.highlight strong { font-size: 10.5px !important; }
+
+    .terms .clause {
+        grid-template-columns: 22px 1fr !important;
+        gap: 6px !important;
+        padding: 3px 0 !important;
+        border-bottom: none !important;
+    }
+    .clause-num { width: 22px !important; height: 22px !important; font-size: 8px !important; border-width: 1px !important; }
+    .clause-body h3 { font-size: 9.5px !important; margin: 0 0 1px !important; }
+    .clause-body p { font-size: 8.5px !important; margin: 0 0 2px !important; line-height: 1.4 !important; }
+    .clause-body ul { margin: 1px 12px 0 0 !important; font-size: 8.5px !important; }
+    .clause-body ul li { margin-bottom: 0 !important; }
+
+    .extra-terms { padding: 4px 7px !important; margin-top: 4px !important; font-size: 8.5px !important; }
+    .extra-terms h3 { font-size: 9px !important; margin-bottom: 2px !important; }
+    .termination-box { padding: 4px 7px !important; margin-top: 4px !important; font-size: 8.5px !important; }
+    .acknowledgement { padding: 4px 7px !important; margin-top: 5px !important; font-size: 8.5px !important; }
+
+    .signatures { gap: 5px !important; margin-top: 6px !important; }
+    .sig-card { padding: 5px !important; border-radius: 5px !important; }
+    .sig-role { font-size: 7.5px !important; padding: 1px 8px !important; }
+    .sig-name { font-size: 8.5px !important; margin: 2px 0 12px !important; min-height: 10px !important; }
+    .sig-caption { font-size: 7px !important; margin-bottom: 2px !important; }
+    .sig-date { font-size: 7.5px !important; }
+
+    .contract-footer { margin-top: 5px !important; padding-top: 3px !important; font-size: 7px !important; }
+
+    /* 6) منع كسر العناصر */
+    .clause, .signatures, .parties, .info-grid,
+    .extra-terms, .termination-box, .acknowledgement {
+        page-break-inside: avoid !important;
+    }
+
+    /* 7) الألوان */
+    .logo-circle, .party-label, .sig-role, .info-item.highlight,
+    .acknowledgement, .gold-divider, .clause-num, .party-divider {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+}

@@ -16,7 +16,11 @@ class BuilderTableCreateJaberSewingOrders extends Migration
             $table->date('order_date');
             $table->date('due_date');
             $table->string('status');
-            $table->integer('total');
+            $table->double('total' , 15, 2);
+            $table->double('total_price' , 15, 2);
+            $table->double('selling_price' , 15, 2);
+            
+            
             $table->timestamp('created_at')->nullable();
             $table->timestamp('updated_at')->nullable();
             $table->foreign('customer_id')

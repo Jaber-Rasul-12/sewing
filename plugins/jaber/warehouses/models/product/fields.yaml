@@ -1,0 +1,19 @@
+tabs:
+    icons:
+      jaber.warehouses::lang.models.product.general: icon-info
+    fields: 
+        product_category:
+            label: 'jaber.warehouses::lang.models.product.product_category'
+            span: auto
+            type: relation
+            select: name
+            placeholder: jaber.warehouses::lang.plugin.select
+            tab: jaber.warehouses::lang.models.product.general
+            comment:  jaber.warehouses::lang.models.product.comment_product_category
+        name:
+            label: jaber.warehouses::lang.models.product.name
+            span: auto
+            type: text
+            tab: jaber.warehouses::lang.models.product.general
+            comment:  jaber.warehouses::lang.models.product.comment_name
+

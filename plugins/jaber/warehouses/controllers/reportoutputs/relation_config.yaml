@@ -1,0 +1,15 @@
+# ===================================
+#  Relation Behavior Config
+# ===================================
+output_details:
+    label: jaber.warehouses::lang.controllers.reportoutputs.output_details
+    view:
+        list: $/jaber/warehouses/models/outputdetail/columns.yaml
+        toolbarButtons:
+            create: jaber.warehouses::lang.controllers.reportoutputs.add_outputs
+            delete: jaber.warehouses::lang.controllers.reportoutputs.remove_outputs
+        recordOnClick: nolink
+        
+    manage:
+        form: $/jaber/warehouses/models/outputdetail/fields.yaml
+        recordsPerPage: 10

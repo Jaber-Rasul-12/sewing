@@ -1,0 +1,10 @@
+name: 'jaber.hr::lang.controller.branches.branches'
+form: $/jaber/hr/models/branche/fields.yaml
+modelClass: Jaber\Hr\Models\Branche
+defaultRedirect: jaber/hr/branches
+create:
+    redirect: 'jaber/hr/branches/update/:id'
+    redirectClose: jaber/hr/branches
+update:
+    redirect: jaber/hr/branches
+    redirectClose: jaber/hr/branches

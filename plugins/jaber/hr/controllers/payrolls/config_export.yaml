@@ -1,0 +1,12 @@
+export:
+    title: jaber.hr::lang.plugin.export
+    modelClass: Jaber\Hr\Models\ModelExportData
+    list:  $/jaber/hr/models/payroll/columns_export.yaml
+    redirect: jaber/hr/payrolls
+    fileName: payroll_reports.csv
+    defaultFormatOptions:
+      delimiter: ';'
+      enclosure: '"'
+      escape: '\'
+      encoding: 'utf-8'
+    form: $/jaber/hr/models/payroll/fields_export.yaml

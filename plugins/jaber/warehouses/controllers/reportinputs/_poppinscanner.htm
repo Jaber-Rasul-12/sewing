@@ -1,0 +1,48 @@
+<div class="modal-dialog">
+    <div class="modal-content">
+        <div class="modal-body">
+            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+            <?php if (!$this->fatalError): ?>
+                <div id="body_scanner">
+                    <div class="container">
+                        <h1><?= e(trans('jaber.warehouses::lang.controllers.reportinputs.scan_qr_codes')) ?></h1>
+                        <div class="section">
+                            <div id="my-qr-reader">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            <?php else: ?>
+                <p class="flash-message static error"><?= e($this->fatalError) ?></p>
+            <?php endif ?>
+        </div>
+    </div>
+</div>
+
+<script>
+    function domReady(fn) {
+        if (
+            document.readyState === "complete" ||
+            document.readyState === "interactive"
+        ) {
+            setTimeout(fn, 1000);
+        } else {
+            document.addEventListener("DOMContentLoaded", fn);
+        }
+    }
+
+    domReady(function() {
+
+        function onScanSuccess(decodeText, decodeResult) {
+            window.location.href = decodeText;
+        }
+
+        let htmlscanner = new Html5QrcodeScanner(
+            "my-qr-reader", {
+                fps: 10,
+                qrbos: 250
+            }
+        );
+        htmlscanner.render(onScanSuccess);
+    });
+</script>

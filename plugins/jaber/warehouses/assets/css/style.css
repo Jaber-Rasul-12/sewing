@@ -1,0 +1,6 @@
+.text-count{
+    color: rgb(245, 245, 245)!important;
+    font-size: 20px!important;
+    background-image: linear-gradient(#34495e , rgb(185, 181, 181));
+    text-align: center;
+}

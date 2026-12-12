@@ -1,0 +1,12 @@
+list: $/jaber/hr/models/department/columns.yaml
+modelClass: Jaber\Hr\Models\Department
+title: 'jaber.hr::lang.controller.departments.departments'
+noRecordsMessage: 'backend::lang.list.no_records'
+showSetup: true
+showCheckboxes: true
+recordsPerPage: 20
+toolbar:
+    buttons: list_toolbar
+    search:
+        prompt: 'backend::lang.list.search_prompt'
+recordUrl: 'jaber/hr/departments/update/:id'

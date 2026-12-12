@@ -1,0 +1,10 @@
+name: 'jaber.hr::lang.controller.payrolls.payrolls'
+form: $/jaber/hr/models/payroll/fields.yaml
+modelClass: Jaber\Hr\Models\Payroll
+defaultRedirect: jaber/hr/payrolls
+create:
+    redirect: 'jaber/hr/payrolls/update/:id'
+    redirectClose: jaber/hr/payrolls
+update:
+    redirect: jaber/hr/payrolls
+    redirectClose: jaber/hr/payrolls

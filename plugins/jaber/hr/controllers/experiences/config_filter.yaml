@@ -1,0 +1,17 @@
+scopes:
+    created_at:
+        label: jaber.hr::lang.model.experience.created_at
+        type: daterange
+        conditions: created_at >= ':after' AND created_at <= ':before'
+    employee:
+        label: jaber.hr::lang.model.employee.code
+        modelClass: Jaber\Hr\Models\Employee
+        conditions: employee_id in (:filtered)
+        nameFrom: code
+   
+
+
+            
+
+
+

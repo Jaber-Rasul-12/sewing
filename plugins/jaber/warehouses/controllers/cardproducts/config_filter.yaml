@@ -1,0 +1,34 @@
+scopes:
+    created_at:
+        label: 'jaber.warehouses::lang.controllers.card_products.specify_range'
+        type: daterange
+        conditions: created_at >= ':after' AND created_at <= ':before'
+    level:
+        label: jaber.warehouses::lang.controllers.card_products.level
+        type: group
+        conditions: level in (:filtered)
+        options:
+            damaged: jaber.warehouses::lang.controllers.card_products.damaged
+            basic: jaber.warehouses::lang.controllers.card_products.basic
+    warehouse:
+        label: jaber.warehouses::lang.controllers.card_products.warehouse
+        type: group
+        conditions: warehouse_id in (:filtered)
+        modelClass: Jaber\Warehouses\Models\CardProduct
+        options: getWarhousesOptions
+        dependsOn: level
+    product_category:
+        label: jaber.warehouses::lang.controllers.card_products.product_category
+        type: group
+        conditions: product_category_id in (:filtered)
+        modelClass: Jaber\Warehouses\Models\CardProduct
+        options: getProductCategoriesOptions
+    product:
+        label: jaber.warehouses::lang.controllers.card_products.product
+        type: group
+        conditions: product_id in (:filtered)
+        modelClass: Jaber\Warehouses\Models\CardProduct
+        options: getProductsOptions
+        dependsOn: product_category
+
+

@@ -1,0 +1,41 @@
+columns:
+    id:
+        label: jaber.warehouses::lang.models.supplier.id
+        type: number
+    name:
+        label: jaber.warehouses::lang.models.supplier.name
+        type: text
+        searchable: true
+    phone:
+        label: jaber.warehouses::lang.models.supplier.phone
+        type: text
+    email:
+        label: jaber.warehouses::lang.models.supplier.email
+        type: text
+    country:
+        label: jaber.warehouses::lang.models.supplier.country
+        relation: country
+        sortable: false
+        select: name
+    state:
+        label: jaber.warehouses::lang.models.supplier.state
+        relation: state
+        sortable: false
+        select: name
+    address:
+        label: jaber.warehouses::lang.models.supplier.address
+        type: text
+    poster:
+        label: jaber.warehouses::lang.models.supplier.image
+        type: image
+        sortable: false
+        width: 50
+        height: 50
+        options:
+            quality: 80
+    created_at:
+        label: jaber.warehouses::lang.models.supplier.created_at
+        type: datetime
+    updated_at:
+        label: jaber.warehouses::lang.models.supplier.updated_at
+        type: datetime

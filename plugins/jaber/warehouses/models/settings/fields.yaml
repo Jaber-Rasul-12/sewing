@@ -1,0 +1,9 @@
+# ===================================
+#  Form Field Definitions
+# ===================================
+
+fields:
+    price:
+        label: jaber.warehouses::lang.models.settings.price
+        type: switch
+        comment: jaber.warehouses::lang.models.settings.price_comment

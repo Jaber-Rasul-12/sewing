@@ -1,0 +1,47 @@
+columns:
+    id:
+        label: 'jaber.hr::lang.model.reward.id'
+        type: number
+    center[nameTranslate]:
+        label: 'jaber.hr::lang.model.employee.center'
+
+    year:
+        label: 'jaber.hr::lang.plugin.years'
+        relation: year
+        select:  name
+        searchable: true
+    month:
+        label: 'jaber.hr::lang.plugin.months'
+        relation: month
+        select:  name
+        searchable: true
+    employees:
+        label: 'jaber.hr::lang.plugin.code'
+        relation: employees
+        select: code
+        searchable: true
+    user[fullName]:
+        label: jaber.centersmanagement::lang.models.center.user
+        permissions: center_permision_user
+    name:
+        label: 'jaber.hr::lang.model.reward.name'
+        type: text
+    jaber-list-revision-history:
+        label: jaber.hr::lang.plugin.old_changes
+        span: auto
+        permissions: old_changes_hr
+        type: jaber-list-revision-history
+        searchable: false
+        sortable: false
+    reason:
+        label: 'jaber.hr::lang.model.reward.reason'
+        type: text
+    amount:
+        label: 'jaber.hr::lang.model.reward.amount'
+        type: text
+    created_at:
+        label: 'jaber.hr::lang.model.reward.created_at'
+        type: datetime
+    updated_at:
+        label: 'jaber.hr::lang.model.reward.updated_at'
+        type: datetime

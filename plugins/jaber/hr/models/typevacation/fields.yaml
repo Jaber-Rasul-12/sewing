@@ -1,0 +1,9 @@
+fields:
+    name:
+        label: 'jaber.hr::lang.model.typevacation.name'
+        span: auto
+        type: text
+    notes:
+        label: 'jaber.hr::lang.model.typevacation.notes'
+        span: auto
+        type: textarea

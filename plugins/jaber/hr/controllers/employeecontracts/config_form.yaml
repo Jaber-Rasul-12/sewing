@@ -1,0 +1,10 @@
+name: 'jaber.hr::lang.controller.employeecontracts.employeecontracts'
+form: $/jaber/hr/models/employeecontract/fields.yaml
+modelClass: Jaber\Hr\Models\EmployeeContract
+defaultRedirect: jaber/hr/employeecontracts
+create:
+    redirect: 'jaber/hr/employeecontracts/update/:id'
+    redirectClose: jaber/hr/employeecontracts
+update:
+    redirect: jaber/hr/employeecontracts
+    redirectClose: jaber/hr/employeecontracts

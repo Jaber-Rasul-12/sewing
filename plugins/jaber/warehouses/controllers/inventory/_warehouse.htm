@@ -1,0 +1,136 @@
+<?php if (empty($data)): ?>
+    <div class="inv-empty">
+        <i class="icon-box-open"></i>
+        <p>لا توجد بيانات لعرضها</p>
+    </div>
+<?php else: ?>
+
+    <?php foreach ($data as $item): ?>
+        <?php
+        $warehouse = $item['warehouse'];
+        $productsByZone = $item['productsByZone'];
+
+        /* إحصاءات المستودع */
+        $totalProducts = 0;
+        $totalUnits = 0;
+        $dangerUnits = 0;
+        foreach ($productsByZone as $z) {
+            $totalProducts += count($z['products']);
+            foreach ($z['products'] as $p) {
+                $totalUnits += count($p['units']);
+                foreach ($p['units'] as $u) {
+                    if (!empty($u['is_danger'])) $dangerUnits++;
+                }
+            }
+        }
+        ?>
+
+        <section class="inv-wh" data-warehouse-id="<?= $warehouse->id ?>">
+
+            <!-- ========= رأس المستودع ========= -->
+            <header class="inv-wh__head">
+                <div class="inv-wh__icon"><i class="icon-warehouse"></i></div>
+                <div class="inv-wh__info">
+                    <h2><?= e($warehouse->name) ?></h2>
+                    <p>
+                        <span><i class="icon-barcode"></i> <?= e($warehouse->code ?? '—') ?></span>
+                        <span><i class="icon-layer-group"></i>
+                            <?= e($warehouse->level === 'basic' ? 'أساسي' : 'تالف') ?>
+                        </span>
+                        <span><i class="icon-location-dot"></i> <?= count($warehouse->zones) ?> منطقة</span>
+                    </p>
+                </div>
+
+                <div class="inv-wh__stats">
+                    <div class="inv-stat-mini">
+                        <span class="inv-stat-mini__value"><?= $totalProducts ?></span>
+                        <span class="inv-stat-mini__label">منتج</span>
+                    </div>
+                    <div class="inv-stat-mini">
+                        <span class="inv-stat-mini__value"><?= $totalUnits ?></span>
+                        <span class="inv-stat-mini__label">وحدة</span>
+                    </div>
+                    <div class="inv-stat-mini <?= $dangerUnits > 0 ? 'is-danger' : '' ?>">
+                        <span class="inv-stat-mini__value"><?= $dangerUnits ?></span>
+                        <span class="inv-stat-mini__label">تنبيه</span>
+                    </div>
+                </div>
+
+                <button class="inv-wh__print" onclick="invPrintSingle(<?= $warehouse->id ?>)" title="طباعة">
+                    <i class="icon-print"></i>
+                </button>
+            </header>
+
+            <!-- ========= مناطق المستودع ========= -->
+            <div class="inv-zones">
+
+                <?php if (empty($productsByZone)): ?>
+                    <div class="inv-zones__empty">
+                        <i class="icon-map-pin"></i>
+                        <p>لا توجد مناطق مسجّلة في هذا المستودع</p>
+                    </div>
+                <?php else: ?>
+
+                    <?php foreach ($productsByZone as $zoneId => $zoneData): ?>
+                        <?php
+                        $zone = $zoneData['zone'];
+                        $zoneProducts = $zoneData['products'];
+
+                        $zoneProductCount = count($zoneProducts);
+                        $zoneUnitCount = 0;
+                        $zoneDangerCount = 0;
+                        foreach ($zoneProducts as $p) {
+                            $zoneUnitCount += count($p['units']);
+                            foreach ($p['units'] as $u) {
+                                if (!empty($u['is_danger'])) $zoneDangerCount++;
+                            }
+                        }
+                        ?>
+
+                        <article class="inv-zone <?= $zoneDangerCount > 0 ? 'is-danger' : '' ?>">
+
+                            <!-- رأس المنطقة -->
+                            <header class="inv-zone__head">
+                                <div class="inv-zone__icon">
+                                    <i class="<?= e($zone->icons ?? 'icon-map-pin') ?>"></i>
+                                </div>
+                                <div class="inv-zone__info">
+                                    <h3><?= $zone ? e($zone->name) : 'بدون منطقة' ?></h3>
+                                    <?php if ($zone && $zone->description): ?>
+                                        <p><?= e($zone->description) ?></p>
+                                    <?php endif; ?>
+                                </div>
+                                <div class="inv-zone__meta">
+                                    <span class="inv-chip-sm"><?= $zoneProductCount ?> منتج</span>
+                                    <span class="inv-chip-sm"><?= $zoneUnitCount ?> وحدة</span>
+                                    <?php if ($zoneDangerCount > 0): ?>
+                                        <span class="inv-chip-sm inv-chip-sm--danger">
+                                            <?= $zoneDangerCount ?> تنبيه
+                                        </span>
+                                    <?php endif; ?>
+                                </div>
+                            </header>
+
+                            <!-- منتجات المنطقة -->
+                            <?php if (empty($zoneProducts)): ?>
+                                <div class="inv-zone__empty">
+                                    <i class="icon-box-open"></i>
+                                    <span>لا توجد منتجات في هذه المنطقة</span>
+                                </div>
+                            <?php else: ?>
+                                <div class="inv-grid">
+                                    <?php foreach ($zoneProducts as $product): ?>
+                                        <?= $this->makePartial('product_row', ['product' => $product]) ?>
+                                    <?php endforeach; ?>
+                                </div>
+                            <?php endif; ?>
+
+                        </article>
+                    <?php endforeach; ?>
+
+                <?php endif; ?>
+            </div>
+        </section>
+    <?php endforeach; ?>
+
+<?php endif; ?>

@@ -25,4 +25,11 @@ class Category extends Model
         'name' => 'required|string|min:2|max:150|unique:jaber_sewing_categories,name',
     ];
 
+
+        public $hasMany = [
+        'sewing_models' => [
+            \Jaber\Sewing\Models\SewingModel::class,
+            'key' => 'category_id',
+        ],
+    ];
 }

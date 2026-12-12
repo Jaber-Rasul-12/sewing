@@ -1,0 +1,6 @@
+plugin:
+    name: 'jaber.backendlocalization::lang.plugin.name'
+    description: 'jaber.backendlocalization::lang.plugin.description'
+    author: jaber
+    icon: oc-icon-adjust
+    homepage: ''

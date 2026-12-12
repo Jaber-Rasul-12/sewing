@@ -1,0 +1,44 @@
+tabs:
+    icons:
+        jaber.hr::lang.tabs.general: icon-folder
+        jaber.hr::lang.tabs.details: icon-info
+        jaber.hr::lang.tabs.amount: icon-dollar-sign
+        jaber.hr::lang.tabs.notes: icon-info
+
+    fields:
+        currency:
+            label: 'jaber.hr::lang.model.employeelevel.currency'
+            span: auto
+            type: relation
+            select: name
+            placeholder: jaber.hr::lang.plugin.select
+            tab: 'jaber.hr::lang.tabs.general'
+            comment: 'jaber.hr::lang.model.employeelevel.comments_currency'
+    
+        name:
+            label: 'jaber.hr::lang.model.employeelevel.name'
+            span: auto
+            type: text
+            tab: 'jaber.hr::lang.tabs.general'
+            comment: 'jaber.hr::lang.model.employeelevel.comments_name'
+    
+        years_of_work:
+            label: 'jaber.hr::lang.model.employeelevel.years_of_work'
+            span: auto
+            type: number
+            tab: 'jaber.hr::lang.tabs.details'
+            comment: 'jaber.hr::lang.model.employeelevel.comments_years_of_work'
+    
+        amount:
+            label: 'jaber.hr::lang.model.employeelevel.amount'
+            span: auto
+            type: number
+            tab: 'jaber.hr::lang.tabs.amount'
+            comment: 'jaber.hr::lang.model.employeelevel.comments_amount'
+    
+        notes:
+            label: 'jaber.hr::lang.model.employeelevel.notes'
+            span: auto
+            type: textarea
+            tab: 'jaber.hr::lang.tabs.notes'
+            comment: 'jaber.hr::lang.model.employeelevel.comments_notes'

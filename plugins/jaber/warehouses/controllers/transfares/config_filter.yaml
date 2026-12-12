@@ -1,0 +1,30 @@
+scopes:
+    created_at:
+        label: 'jaber.warehouses::lang.controllers.transfares.specify_range'
+        type: daterange
+        conditions: created_at >= ':after' AND created_at <= ':before'
+    from_warehouse:
+        label: jaber.warehouses::lang.controllers.transfares.from_warehouse
+        modelClass: Jaber\Warehouses\Models\Warehouse
+        conditions: from_warehouse_id in (:filtered)
+        nameFrom: name
+    from_zone:
+        label: jaber.warehouses::lang.controllers.transfares.from_zone
+        type: group
+        conditions: from_zone_id in (:filtered)
+        modelClass: Jaber\Warehouses\Models\Transfare
+        options: getFromZonesOptions
+        dependsOn: from_warehouse
+    to_warehouse:
+        label: jaber.warehouses::lang.controllers.transfares.to_warehouse
+        modelClass: Jaber\Warehouses\Models\Warehouse
+        conditions: to_warehouse_id in (:filtered)
+        nameFrom: name
+    to_zone:
+        label: jaber.warehouses::lang.controllers.transfares.to_zone
+        type: group
+        conditions: to_zone_id in (:filtered)
+        modelClass: Jaber\Warehouses\Models\Transfare
+        options: getToZonesOptions
+        dependsOn: to_warehouse
+    

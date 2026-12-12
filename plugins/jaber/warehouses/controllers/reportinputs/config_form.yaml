@@ -1,0 +1,10 @@
+name: jaber.warehouses::lang.controllers.reportinputs.reportinputs
+form: $/jaber/warehouses/models/reportinput/fields.yaml
+modelClass: Jaber\Warehouses\Models\ReportInput
+defaultRedirect: jaber/warehouses/reportinputs
+create:
+    redirect: 'jaber/warehouses/reportinputs/update/:id'
+    redirectClose: jaber/warehouses/reportinputs
+update:
+    redirect: jaber/warehouses/reportinputs
+    redirectClose: jaber/warehouses/reportinputs

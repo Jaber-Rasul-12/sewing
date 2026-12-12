@@ -1,0 +1,245 @@
+tabs:
+    icons:
+        jaber.hr::lang.tabs.general: icon-folder
+        jaber.hr::lang.tabs.details: icon-info
+        jaber.hr::lang.tabs.address: icon-map-pin
+        jaber.hr::lang.tabs.contact: icon-phone
+        jaber.hr::lang.tabs.personal_info: icon-user
+        jaber.hr::lang.tabs.folders: icon-file
+        jaber.hr::lang.tabs.job_details: icon-briefcase
+        jaber.hr::lang.tabs.other_info: icon-file
+        jaber.centersmanagement::lang.models.center.log_changes: icon-edit
+
+    fields:
+        # General Tab
+        department:
+            label: 'jaber.hr::lang.model.employee.department'
+            span: auto
+            type: relation
+            select: name
+            placeholder: jaber.hr::lang.plugin.select
+            tab: 'jaber.hr::lang.tabs.general'
+            comment: 'jaber.hr::lang.model.employee.comments_department'
+        
+        designation:
+            label: 'jaber.hr::lang.model.employee.designation'
+            span: auto
+            type: relation
+            select: name
+            placeholder: jaber.hr::lang.plugin.select
+            tab: 'jaber.hr::lang.tabs.general'
+            comment: 'jaber.hr::lang.model.employee.comments_designation'
+        
+        branch:
+            label: 'jaber.hr::lang.model.employee.branch'
+            span: auto
+            type: relation
+            select: name
+            placeholder: jaber.hr::lang.plugin.select
+            tab: 'jaber.hr::lang.tabs.general'
+            comment: 'jaber.hr::lang.model.employee.comments_branch'
+        
+        work_shift:
+            label: 'jaber.hr::lang.model.employee.work_shift'
+            span: auto
+            type: relation
+            nameFrom: fullQualityName
+            placeholder: jaber.hr::lang.plugin.select
+            tab: 'jaber.hr::lang.tabs.general'
+            comment: 'jaber.hr::lang.model.employee.comments_work_shift'
+        
+        # Personal Info Tab
+        first_name:
+            label: 'jaber.hr::lang.model.employee.first_name'
+            span: auto
+            type: text
+            tab: 'jaber.hr::lang.tabs.personal_info'
+            comment: 'jaber.hr::lang.model.employee.comments_first_name'
+        
+        last_name:
+            label: 'jaber.hr::lang.model.employee.last_name'
+            span: auto
+            type: text
+            tab: 'jaber.hr::lang.tabs.personal_info'
+            comment: 'jaber.hr::lang.model.employee.comments_last_name'
+        
+        mother_name:
+            label: 'jaber.hr::lang.model.employee.mother_name'
+            span: auto
+            type: text
+            tab: 'jaber.hr::lang.tabs.personal_info'
+            comment: 'jaber.hr::lang.model.employee.comments_mother_name'
+        
+        gender:
+            label: 'jaber.hr::lang.model.employee.gender'
+            span: auto
+            type: dropdown
+            tab: 'jaber.hr::lang.tabs.personal_info'
+            placeholder: jaber.hr::lang.plugin.select
+            comment: 'jaber.hr::lang.model.employee.comments_gender'
+            options: 
+                female: 'jaber.hr::lang.model.employee.female'
+                male: 'jaber.hr::lang.model.employee.male'
+                other: 'jaber.hr::lang.model.employee.other'
+        
+        marital_status:
+            label: 'jaber.hr::lang.model.employee.marital_status'
+            span: auto
+            type: dropdown
+            placeholder: jaber.hr::lang.plugin.select
+            tab: 'jaber.hr::lang.tabs.personal_info'
+            comment: 'jaber.hr::lang.model.employee.comments_marital_status'
+            options: 
+                single: 'jaber.hr::lang.model.employee.single'
+                married: 'jaber.hr::lang.model.employee.married'
+                other: 'jaber.hr::lang.model.employee.other'
+        date_of_birth:
+            label: 'jaber.hr::lang.model.employee.date_of_birth'
+            span: auto
+            type: datepicker
+            mode: date
+            tab: 'jaber.hr::lang.tabs.personal_info'
+                
+        
+        center_id:
+            label: 'jaber.hr::lang.model.employee.center'
+            span: auto
+            type: dropdown
+            
+            placeholder: jaber.hr::lang.plugin.select
+            tab: 'jaber.hr::lang.tabs.job_details'
+            comment: 'jaber.hr::lang.model.employee.comments_center'
+        
+
+        employee_level:
+            label: 'jaber.hr::lang.model.employee.employee_level'
+            span: auto
+            type: relation
+            select: name
+            placeholder: jaber.hr::lang.plugin.select
+            tab: 'jaber.hr::lang.tabs.job_details'
+            comment: 'jaber.hr::lang.model.employee.comments_employee_level'
+        date_of_joining:
+            label: 'jaber.hr::lang.model.employee.date_of_joining'
+            span: auto
+            type: datepicker
+            mode: date
+            tab: 'jaber.hr::lang.tabs.job_details'
+            comment: 'jaber.hr::lang.model.employee.comments_date_of_joining'
+        
+        date_of_leaving:
+            label: 'jaber.hr::lang.model.employee.date_of_leaving'
+            span: auto
+            mode: date
+            type: datepicker
+            tab: 'jaber.hr::lang.tabs.job_details'
+            comment: 'jaber.hr::lang.model.employee.comments_date_of_leaving'
+
+        # Folder Tabs
+        poster:
+            label: jaber.hr::lang.model.employee.self_image
+            type: fileupload
+            span: auto
+            mode: image
+            imageHeight: 260
+            imageWidth: 260
+            tab: 'jaber.hr::lang.tabs.folders'
+            useCaption: true
+            thumbOptions:
+                mode: crop
+                extension: auto
+        sv_poster:
+            label: jaber.hr::lang.model.employee.sv
+            span: auto
+            type: fileupload
+            mode: file
+            imageHeight: 260
+            imageWidth: 260
+            tab: 'jaber.hr::lang.tabs.folders'
+            thumbOptions:
+                mode: crop
+                offset:
+                    - 0
+                    - 0
+                quality: 90
+                sharpen: 0
+                interlace: false
+                extension: auto
+        
+        # Contact Tab
+        email:
+            label: 'jaber.hr::lang.model.employee.email'
+            span: auto
+            type: text
+            tab: 'jaber.hr::lang.tabs.contact'
+            comment: 'jaber.hr::lang.model.employee.comments_email'
+        phone:
+            label: 'jaber.hr::lang.model.employee.phone'
+            span: auto
+            type: text
+            tab: 'jaber.hr::lang.tabs.contact'
+        
+        emergency_contacts:
+            label: 'jaber.hr::lang.model.employee.emergency_contacts'
+            span: auto
+            type: text
+            tab: 'jaber.hr::lang.tabs.contact'
+            comment: 'jaber.hr::lang.model.employee.comments_emergency_contacts'
+        
+        status:
+            label: 'jaber.hr::lang.model.employee.status'
+            span: auto
+            type: switch
+            tab: 'jaber.hr::lang.tabs.general'
+            comment: 'jaber.hr::lang.model.employee.comments_status'
+        
+        # Address Tab
+        address:
+            label: 'jaber.hr::lang.model.employee.address'
+            span: auto
+            type: text
+            tab: 'jaber.hr::lang.tabs.address'
+            comment: 'jaber.hr::lang.model.employee.comments_address'
+        # Other Info Tab
+        code:
+            label: 'jaber.hr::lang.model.employee.code'
+            span: auto
+            type: text
+            readOnly: true
+            context: ['update' , 'preview']
+            tab: 'jaber.hr::lang.tabs.other_info'
+            comment: 'jaber.hr::lang.model.employee.comments_code'
+        
+        finger_id:
+            label: 'jaber.hr::lang.model.employee.finger'
+            span: auto
+            type: text
+            context: ['update' , 'preview']
+            tab: 'jaber.hr::lang.tabs.other_info'
+            comment: 'jaber.hr::lang.model.employee.comments_finger_id'
+        information:
+            label: 'jaber.hr::lang.model.employee.information'
+            prompt: 'jaber.hr::lang.model.employee.add_new_item'
+            style: default
+            span: auto
+            type: repeater
+            comment: 'jaber.hr::lang.model.employee.comments_information'
+            tab: 'jaber.hr::lang.tabs.other_info'
+            form:
+                fields:
+                    key:
+                        label: 'jaber.hr::lang.model.employee.key'
+                        span: auto
+                        type: text
+                    value:
+                        label: 'jaber.hr::lang.model.employee.value'
+                        span: auto
+                        type: text
+        _logbook@update:
+            type: jacob_logbook_log
+            limitPerPage: 10 
+            startPage: 1 
+            permissions: log_changes
+            tab: jaber.centersmanagement::lang.models.center.log_changes
+            showUndoChangesButton: true 
+            refreshFormAfterUndo: true 

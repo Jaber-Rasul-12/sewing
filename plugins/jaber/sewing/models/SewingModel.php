@@ -14,10 +14,10 @@ class SewingModel extends Model
     
     
         use LogChanges;
-  public $logBookModelName = 'jaber.sewing::lang.plugin.categories';
+  public $logBookModelName = 'jaber.sewing::lang.plugin.models';
   public static function changeLogBookDisplayColumn($column)
   {
-    return 'jaber.sewing::lang.model.category.' . $column;
+    return 'jaber.sewing::lang.model.sewingmodel.' . $column;
   }
 
 
@@ -53,16 +53,18 @@ class SewingModel extends Model
     ];
 
     public $hasMany = [
-        'materials' => [
-            \Jaber\Sewing\Models\Material::class,
-            'key' => 'model_id',
-        ],
-        
+
+            'orders' => [
+        \Jaber\Sewing\Models\Order::class,
+        'key' => 'model_id',
+    ],
         'orderItems' => [
             \Jaber\Sewing\Models\OrderItem::class,
             'key' => 'model_id',
         ],
     ];
+
+
 
             public $attachMany = [
         'photos' => 'System\Models\File'

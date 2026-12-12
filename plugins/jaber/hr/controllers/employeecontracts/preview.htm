@@ -1,0 +1,39 @@
+<?php Block::put('breadcrumb') ?>
+    <ul>
+        <li><a href="<?= Backend::url('jaber/hr/employeecontracts') ?>"><?= e(trans('jaber.hr::lang.controller.employeecontracts.employeecontracts')) ?></a></li>
+        <li><?= e($this->pageTitle) ?></li>
+    </ul>
+<?php Block::endPut() ?>
+
+<?php if (!$this->fatalError): ?>
+    <div class="contract-preview-container">
+        <div class="preview-toolbar no-print">
+            <div>
+                <strong>عقد عمل</strong>
+                <span class="contract-no">رقم العقد: #<?= str_pad($formModel->id, 6, '0', STR_PAD_LEFT) ?></span>
+            </div>
+            <div class="toolbar-actions">
+                <button onclick="window.print()" class="btn btn-primary">
+                    <i class="icon-print"></i> طباعة العقد
+                </button>
+                <a href="<?= Backend::url('jaber/hr/employeecontracts/printall') ?>"
+                   target="_blank" class="btn btn-success">
+                    <i class="icon-print"></i> طباعة كل العقود
+                </a>
+                <a href="<?= Backend::url('jaber/hr/employeecontracts') ?>" class="btn btn-default">
+                    <i class="icon-chevron-left"></i> الرجوع
+                </a>
+            </div>
+        </div>
+
+        <div class="contract-wrapper">
+            <div class="contract-content">
+                <?= $this->makePartial('contract_body', ['model' => $formModel]) ?>
+            </div>
+        </div>
+    </div>
+
+    <link rel="stylesheet" href="<?= Url::asset('/plugins/jaber/hr/controllers/employeecontracts/assets/css/contract.css') ?>">
+<?php else: ?>
+    <p class="flash-message static error"><?= e($this->fatalError) ?></p>
+<?php endif ?>

@@ -1,0 +1,14 @@
+<?php if (isset($record->units_card_products) && $record->units_card_products->count() > 0) { ?>
+    <?php foreach ($record->units_card_products as $unit_card_product) { ?>
+        <button type="button" style="background-image: linear-gradient(#34495e, rgb(185, 181, 181));margin: 0; width: 70%; color: white;" class="btn btn-default btn-xs">
+            <?php echo trans('jaber.warehouses::lang.models.card_product.'.$unit_card_product->level) ." (".$unit_card_product->unit->name.")"; ?>
+        </button>
+       
+        <button type="button" style="width: 20%; background-image:  linear-gradient(#34495e, rgb(185, 181, 181));margin-top: 2px; color: white;" class="btn btn-default btn-xs">
+            <?php echo $unit_card_product->quantity; ?>
+        </button>
+        <br>
+    <?php } ?>
+<?php }else{ ?>
+     <a href="<?= Backend::url('jaber/warehouses/cardproducts/update/'.$record->id.'#primarytab-jaberwarehouseslangmodelscard-productunit') ?>" class="btn btn-danger wn-icon-mail-reply-all"><?= e(trans('jaber.warehouses::lang.models.card_product.please_update_units')) ?></a>
+<?php } ?>

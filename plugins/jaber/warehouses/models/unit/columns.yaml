@@ -1,0 +1,25 @@
+columns:
+    id:
+        label: jaber.warehouses::lang.models.unit.id
+        type: number
+    name:
+        label: jaber.warehouses::lang.models.unit.name
+        type: text
+        searchable: true
+    jaber-list-revision-history:
+        label: jaber.warehouses::lang.models.unit.old_changes
+        span: auto
+        permissions: old_changes_warehouses
+        type: jaber-list-revision-history
+        searchable: false
+        sortable: false
+    short_name:
+        label: jaber.warehouses::lang.models.unit.short_name
+        type: text
+        searchable: true
+    created_at:
+        label: jaber.warehouses::lang.models.unit.created_at
+        type: datetime
+    updated_at:
+        label: jaber.warehouses::lang.models.unit.updated_at
+        type: datetime

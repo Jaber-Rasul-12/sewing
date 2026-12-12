@@ -1,0 +1,10 @@
+name: jaber.warehouses::lang.controllers.card_products.card_products
+form: $/jaber/warehouses/models/cardproduct/fields.yaml
+modelClass: Jaber\Warehouses\Models\CardProduct
+defaultRedirect: jaber/warehouses/cardproducts
+create:
+    redirect: 'jaber/warehouses/cardproducts/update/:id'
+    redirectClose: jaber/warehouses/cardproducts
+update:
+    redirect: jaber/warehouses/cardproducts
+    redirectClose: jaber/warehouses/cardproducts

@@ -1,0 +1,87 @@
+tabs:
+    icons:
+      jaber.warehouses::lang.models.card_product.status: icon-check
+    
+      jaber.warehouses::lang.models.card_product.general: icon-info
+      jaber.warehouses::lang.models.card_product.unit: icon-cube
+      jaber.warehouses::lang.models.card_product.information: icon-info
+      
+    fields:
+        level:
+            label: jaber.warehouses::lang.models.card_product.level
+            type: radio
+            span: left
+            options:
+                damaged: [jaber.warehouses::lang.models.card_product.damaged,jaber.warehouses::lang.models.card_product.damaged_description]
+                basic: [jaber.warehouses::lang.models.card_product.basic, jaber.warehouses::lang.models.card_product.basic_description ]
+            tab: jaber.warehouses::lang.models.card_product.general
+            comment: 'jaber.warehouses::lang.models.card_product.comment_level'
+        warehouse_id:
+            label: 'jaber.warehouses::lang.models.card_product.warehouse'
+            span: auto
+            type: dropdown
+            dependsOn: level
+            placeholder: jaber.warehouses::lang.models.card_product.select
+            tab: jaber.warehouses::lang.models.card_product.general
+            comment: 'jaber.warehouses::lang.models.card_product.comment_warehouse'
+        product_category:
+            label: 'jaber.warehouses::lang.models.card_product.product_category'
+            span: auto
+            type: relation
+            select: name
+            placeholder: jaber.warehouses::lang.models.card_product.select
+            tab: jaber.warehouses::lang.models.card_product.general
+            comment: 'jaber.warehouses::lang.models.card_product.comment_product_category'
+        product_id:
+            label: 'jaber.warehouses::lang.models.card_product.product'
+            span: auto
+            type: dropdown
+            dependsOn: product_category
+            placeholder: jaber.warehouses::lang.models.card_product.select
+            tab: jaber.warehouses::lang.models.card_product.general
+            comment: 'jaber.warehouses::lang.models.card_product.comment_product'
+        QrCode: 
+            label: jaber.warehouses::lang.models.card_product.qrcode 
+            type: QrCode
+            span: auto
+            modelName: CardProduct
+            size: 200
+            context: ['update', 'preview']
+            background: [255, 255 ,255]
+            color: [255,255,255]
+            style: square
+            tab: jaber.warehouses::lang.models.card_product.general
+            comment: 'jaber.warehouses::lang.models.card_product.comment_qrcode'   
+        focuse_units: 
+            type: text
+            cssClass: 'hidden'
+            tab: jaber.warehouses::lang.models.card_product.unit 
+        units_manager:
+            type: partial
+            path: units_manager
+            context: ['update', 'preview']
+            tab: jaber.warehouses::lang.models.card_product.unit
+        status:
+            label: jaber.warehouses::lang.models.card_product.status
+            span: auto
+            type: switch
+            tab: jaber.warehouses::lang.models.card_product.status
+            comment: 'jaber.warehouses::lang.models.card_product.comment_status'
+        information:
+            label: jaber.warehouses::lang.models.card_product.information
+            prompt: 'jaber.warehouses::lang.models.card_product.add_new_item'
+            style: default
+            span: auto
+            type: repeater
+            form:
+                fields:
+                    key:
+                        label: jaber.warehouses::lang.models.card_product.key
+                        span: auto
+                        type: text
+                    value:
+                        label: jaber.warehouses::lang.models.card_product.value
+                        span: auto
+                        type: text
+            tab: jaber.warehouses::lang.models.card_product.information
+            comment: 'jaber.warehouses::lang.models.card_product.comment_information'

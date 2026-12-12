@@ -6,11 +6,13 @@ use Jaber\Sewing\Models\SewingModel;
 
 class Orders extends Controller
 {
-    public $implement = [        'Backend\Behaviors\ListController',        'Backend\Behaviors\FormController' , \Backend\Behaviors\RelationController::class,   ];
+    public $implement = [        'Backend\Behaviors\ListController',        'Backend\Behaviors\FormController'  , \Backend\Behaviors\RelationController::class  ];
     
     public $listConfig = 'config_list.yaml';
     public $formConfig = 'config_form.yaml';
+
     public $relationConfig = 'relation_config.yaml';
+   
 
     public $requiredPermissions = [
         'orders' 
@@ -39,19 +41,31 @@ class Orders extends Controller
         }
     }
 
-        /**
-     * Extend the manage widget for relations.
-     *
-     * @param \Backend\Widgets\Form $widget The form widget instance.
-     * @param string $field The field name being processed.
-     * @param \Model $model The model instance associated with the form.
-     * @return void
-     */
-    public function relationExtendManageWidget($widget, $field, $order)
+    public function relationExtendRefreshResults($field)
     {
-        if ($field == 'orderItems') {
-            // $widget->fields['model_id']['options'] = SewingModel::where('id', $order->model->id)->get()->lists('name', 'id');
 
+
+        if ($field == 'paids') {
+            $model = $this->formGetModel();
+            $model->reloadRelations('paids');
+
+            $totalPaid = $model->total_paid;
+            $remaining = $model->remaining_amount;
+
+            $paidHtml = "<span style='color: black;'>" . "المدفوعات" . " : </span>"
+                . $totalPaid;
+
+            $remainingHtml = "<span style='color: black;'>" . "المتبقي" . " : </span>"
+                . $remaining;
+
+            return [
+                '#budget_amount_spent'     => $paidHtml,
+                '#budget_amount_remaining' => $remainingHtml,
+            ];
         }
+
+        return [];
     }
+
+   
 }

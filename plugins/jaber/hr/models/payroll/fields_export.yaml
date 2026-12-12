@@ -1,0 +1,22 @@
+fields:
+    class_name:
+        type: text
+        default: 'Payroll'
+        readOnly: true    
+    year_id:
+        label: 'jaber.hr::lang.plugin.years'
+        span: auto
+        type: dropdown 
+        placeholder: jaber.hr::lang.plugin.select
+    month_id:
+        label: 'jaber.hr::lang.plugin.months'
+        span: auto
+        type: dropdown
+        placeholder: jaber.hr::lang.plugin.select
+        dependsOn: year_id
+    center_id:
+        label: 'jaber.hr::lang.model.employee.center'
+        span: auto
+        type: dropdown
+        placeholder: jaber.hr::lang.plugin.select
+        comment: 'jaber.hr::lang.model.employee.comments_center'

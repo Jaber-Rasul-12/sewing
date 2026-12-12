@@ -1,0 +1,4 @@
+name: طباعة كشف الرواتب
+form: $/jaber/hr/models/payroll/fields.yaml
+modelClass: Jaber\Hr\Models\Payroll
+defaultRedirect: jaber/hr/printpayrolls

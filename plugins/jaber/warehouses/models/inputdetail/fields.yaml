@@ -1,0 +1,77 @@
+fields:
+    QrCode: 
+        label: jaber.warehouses::lang.models.card_product.qrcode 
+        type: QrCode
+        modelName: Jaber\Warehouses\Models\InputDetail
+        ModelRealtion: ReportInput
+        nameRelation: report_input
+        size: 200
+        context: ['update', 'preview']
+        background: [255, 255 ,255]
+        color: [255,255,255]
+        style: square
+        tab: jaber.warehouses::lang.models.card_product.general
+        comment: jaber.warehouses::lang.models.inputdetail.comment_qrcode
+    status_qrcode:
+        label: jaber.warehouses::lang.models.inputdetail.qr_scanner
+        span: full
+        type: partial
+        context: 'create'
+        path: scanner_output.htm
+        searchable: false
+        sortable: false
+        comment: jaber.warehouses::lang.models.inputdetail.comment_qr_scanner
+    warehouse_id:
+        label: 'jaber.warehouses::lang.models.inputdetail.warehouse'
+        span: auto
+        context: 'create'
+        type: dropdown
+        readOnly: true
+        comment: jaber.warehouses::lang.models.inputdetail.comment_warehouse
+    supplier: 
+        label: 'jaber.warehouses::lang.models.inputdetail.supplier'
+        span: auto
+        type: relation
+        context: 'create'
+        nameFrom: name
+        placeholder: jaber.warehouses::lang.models.inputdetail.select
+        comment: jaber.warehouses::lang.models.inputdetail.comment_supplier
+    zone_id:
+        label: 'jaber.warehouses::lang.models.inputdetail.zone'
+        span: auto
+        type: dropdown
+        context: 'create'
+        placeholder: jaber.warehouses::lang.models.inputdetail.select
+        comment: jaber.warehouses::lang.models.inputdetail.comment_zone
+    card_product_id:
+        label: 'jaber.warehouses::lang.models.inputdetail.card_product'
+        span: auto
+        context: 'create'
+        type: dropdown
+        placeholder: jaber.warehouses::lang.models.inputdetail.select
+        comment: jaber.warehouses::lang.models.inputdetail.comment_card_product
+    unit_id:
+        label: 'jaber.warehouses::lang.models.inputdetail.unit'
+        span: auto
+        context: 'create'
+        type: dropdown
+        commentHtml: true
+        dependsOn: card_product_id
+        placeholder: jaber.warehouses::lang.models.inputdetail.select
+        comment: jaber.warehouses::lang.models.inputdetail.comment_unit
+    quantity:
+        label: jaber.warehouses::lang.models.inputdetail.quantity
+        span: auto
+        context: 'create'
+        type: number
+        comment: jaber.warehouses::lang.models.inputdetail.comment_quantity
+    price:
+        label: jaber.warehouses::lang.models.inputdetail.price
+        type: number
+        span: auto
+        readOnly: true
+        dependsOn:
+               - quantity
+               - unit_id
+               - card_product_id
+        comment: jaber.warehouses::lang.models.inputdetail.comment_price

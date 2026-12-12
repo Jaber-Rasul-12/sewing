@@ -1,0 +1,57 @@
+<div class="layout-row">
+    <div class="layout-cell">
+        <div class="control-toolbar">
+            <div class="toolbar-item toolbar-primary">
+                <span class="title">طباعة كشف الرواتب</span>
+            </div>
+        </div>
+
+        <div class="callout callout-info">
+            <div class="callout-content">
+                <p>اختر السنة والشهر (والمركز إن أردت) ثم اضغط "طباعة التقرير". سيتم فتح صفحة تقرير احترافية قابلة للطباعة.</p>
+            </div>
+        </div>
+
+        <form id="print-form" method="POST"
+              action="<?= Backend::url('jaber/hr/printpayrolls/print') ?>"
+              target="_blank">
+            <?= csrf_field() ?>
+
+            <div class="form-group">
+                <label>السنة <span class="required">*</span></label>
+                <select name="year_id" class="form-control" required>
+                    <option value="">— اختر السنة —</option>
+                    <?php foreach ($years as $year): ?>
+                        <option value="<?= $year->id ?>"><?= e($year->name) ?></option>
+                    <?php endforeach; ?>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>الشهر <span class="required">*</span></label>
+                <select name="month_id" class="form-control" required>
+                    <option value="">— اختر الشهر —</option>
+                    <?php foreach ($months as $month): ?>
+                        <option value="<?= $month->id ?>"><?= e($month->name) ?></option>
+                    <?php endforeach; ?>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>المركز (اختياري)</label>
+                <select name="center_id" class="form-control">
+                    <option value="">— جميع المراكز —</option>
+                    <?php foreach ($centers as $id => $name): ?>
+                        <option value="<?= $id ?>"><?= e($name) ?></option>
+                    <?php endforeach; ?>
+                </select>
+            </div>
+
+            <div class="form-buttons">
+                <button type="submit" class="btn btn-primary">
+                    🖨️ طباعة التقرير
+                </button>
+            </div>
+        </form>
+    </div>
+</div>

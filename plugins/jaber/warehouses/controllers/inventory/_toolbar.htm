@@ -1,0 +1,48 @@
+<div class="wd-toolbar">
+
+    <button class="wd-btn wd-btn--green oc-icon-tree"
+        data-request="onRenderTreeList"
+        data-request-success="$('#Filter-listFilter,.control-pagination,.oc-icon-tree,.oc-icon-adn,#selectDashboard').hide();$('.wn-icon-refresh,#selectTree').show();"
+        data-stripe-load-indicator>
+        <?= e(trans('jaber.centersmanagement::lang.controllers.centers.show_tree')); ?>
+    </button>
+
+    <a href="javascript:;" onclick="window.location.reload()"
+        class="wd-btn wd-btn--indigo wn-icon-refresh" style="display: none;">
+        <?= e(trans('jaber.centersmanagement::lang.controllers.centers.reload')); ?>
+    </a>
+
+    <div class="wd-select-wrap" id="selectDashboard">
+        <i class="icon-filter"></i>
+        <select class="form-control select-no-search"
+            data-handler="onGetOptions"
+            data-ajax-delay="300"
+            data-request="<?= $dataRequest ?>"
+            name="warhousesid"
+            data-request-success="$('.control-pagination').hide();$('.wn-icon-refresh').show();"
+            data-stripe-load-indicator>
+        </select>
+    </div>
+
+    <div class="wd-select-wrap" id="selectTree" style="display: none;">
+        <i class="icon-sitemap"></i>
+        <select class="form-control select-no-search"
+            data-handler="onGetOptions"
+            data-ajax-delay="300"
+            data-request="onUpdateTreeList"
+            name="warhousesid"
+            data-request-success="$('.control-pagination').hide();$('.wn-icon-refresh').show();"
+            data-stripe-load-indicator>
+        </select>
+    </div>
+
+    <!-- أزرار الطباعة -->
+    <div class="wd-toolbar__actions">
+        <button class="wd-btn wd-btn--outline"
+            data-toggle="modal" data-target="#wdPrintModal">
+            <i class="icon-print"></i>
+            <?= e(trans('jaber.warehouses::lang.controllers.dashboards.print')); ?>
+        </button>
+    </div>
+
+</div>

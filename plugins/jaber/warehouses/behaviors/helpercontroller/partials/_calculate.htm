@@ -1,0 +1,22 @@
+<div >
+    <div class="calculate_counter_design">
+        <i class="icon-arrow-up"></i>
+        <p style="display: inline-block; color: red!important;"><?php echo $node->output_details->count() ?></p>
+    </div>
+    <div class="calculate_counter_design">
+        <i class="icon-arrow-down"></i>
+        <p style="display: inline-block; color: green!important;"><?php echo $node->input_details->count() ?></p>
+    </div>
+
+
+    <div class="calculate_counter_design">
+    <i class="icon-tent-arrow-turn-left"></i>
+    <p style="display: inline-block; color: red!important;"><?php echo $node->from_transfares->count() ?></p>
+    </div>
+
+    <div class="calculate_counter_design">
+    <i class="icon-hand-holding-heart"></i>
+    <p style="display: inline-block; color: green!important;"><?php echo $node->to_transfares->count() ?></p>
+    </div>
+
+</div>

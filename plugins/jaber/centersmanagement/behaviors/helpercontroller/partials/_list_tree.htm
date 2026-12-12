@@ -1,0 +1,15 @@
+<div class="layout-row">
+    <div class="toolbar-widget list-header" id="Toolbar-listToolbar">
+        <figure>
+            <figcaption class="text-center font-italic font-weight-bold" style="font-size: large; color: #1681ba;"><i class="icon-tree"></i><?= e(trans('jaber.centersmanagement::lang.behaviors.helpercontroller.onrendertreelist.tree')) ?></figcaption>
+            <ul class="tree">
+                <?php foreach ($nestedTree as $node) : ?>
+                    <li>
+                        <?= $this->makePartial('$/jaber/centersmanagement/behaviors/helpercontroller/partials/_treeitem.htm', ['node' => $node]) ?>
+                    </li>
+                <?php endforeach ?>
+            </ul>
+        </figure>
+
+    </div>
+</div>

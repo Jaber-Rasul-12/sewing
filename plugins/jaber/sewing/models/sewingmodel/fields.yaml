@@ -36,6 +36,16 @@ fields:
             sharpen: 0
             interlace: false
             extension: auto
+    total_amount:
+        type: partial
+        span: full
+        path: total_amount
+        context: ['update', 'preview']
+    orderItems:
+        label: 'jaber.sewing::lang.plugin.order_items'
+        type: relationmanager
+        context: ['update', 'preview']
+    
     _logbook@update:
             type: jacob_logbook_log
             limitPerPage: 10 

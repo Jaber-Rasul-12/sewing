@@ -1,0 +1,10 @@
+name: 'jaber.hr::lang.controller.months.months'
+form: $/jaber/hr/models/month/fields.yaml
+modelClass: Jaber\Hr\Models\Month
+defaultRedirect: jaber/hr/months
+create:
+    redirect: 'jaber/hr/months/update/:id'
+    redirectClose: jaber/hr/months
+update:
+    redirect: jaber/hr/months
+    redirectClose: jaber/hr/months

@@ -1,0 +1,199 @@
+body {
+    font-family: Calibri, Segoe, "Segoe UI", "Gill Sans", "Gill Sans MT", sans-serif;
+}
+
+
+#main_tree_name {
+    box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px;
+}
+
+/* It's supposed to look like a tree diagram */
+.tree,
+.tree ul,
+.tree li {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    position: relative;
+}
+
+.tree {
+    margin: 0 0 1em;
+    text-align: center;
+    width: 100%;
+}
+
+.tree,
+.tree ul {
+    display: table;
+
+}
+
+.tree ul {
+    width: 100%;
+
+}
+
+.tree li {
+    display: table-cell;
+    padding: .5em 0;
+    vertical-align: top;
+    /* background-color: rgba(182, 173, 173, 0.486); */
+}
+
+/* _________ */
+.tree li:before {
+    outline: solid 1px #666;
+    content: "";
+    left: 0;
+    position: absolute;
+    right: 0;
+    top: 0;
+}
+
+.tree li:first-child:before {
+    left: 50%;
+}
+
+.tree li:last-child:before {
+    right: 50%;
+}
+
+.tree code,
+.tree span {
+    border: solid .2em #ffffff;
+    background-color: #ffffff;
+    border-radius: .2em;
+    color: rgb(0, 0, 0);
+    width: 50%;
+    display: inline-block;
+    margin: 0 .2em .5em;
+    padding: .2em .5em;
+    position: relative;
+    box-shadow: rgba(50, 50, 93, 0.25) 0px 13px 27px -5px, rgba(0, 0, 0, 0.3) 0px 8px 16px -8px;
+}
+
+/* If the tree represents DOM structure */
+.tree code {
+    font-family: monaco, Consolas, 'Lucida Console', monospace;
+
+}
+
+.tree code:hover {
+    transition: background-color 0.5s, color 0.5s, padding 0.5s;
+    cursor: pointer;
+    background-color: rgba(255, 255, 255, 0.596);
+    color: #34495e;
+
+}
+
+/* | */
+.tree ul:before,
+.tree code:before,
+.tree span:before {
+    outline: solid 1px #666;
+    content: "";
+    height: .5em;
+    left: 50%;
+    position: absolute;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.main_tree {
+    display: flex;
+    justify-content: space-between;
+}
+
+.tree .budget,
+.tree span {
+    border: solid .1em #ffffff;
+    background-color: #345e34;
+    border-radius: 10px;
+    color: rgb(3, 10, 3);
+    width: 48%;
+    display: inline-block;
+    overflow-y: hidden;
+    overflow-x: scroll;
+    scrollbar-width: thin;
+    scrollbar-color: #345e34 #eee;
+
+    padding: .2em .5em;
+    position: relative;
+    box-shadow: rgba(50, 50, 93, 0.25) 0px 13px 27px -5px, rgba(0, 0, 0, 0.3) 0px 8px 16px -8px;
+}
+
+.tree .budget:hover {
+    transition: background-color 0.5s, color 0.5s, padding 0.5s;
+    cursor: pointer;
+    background-color: white;
+    color: #1f7edd;
+
+}
+
+.tree .warehouses,
+.tree span {
+    border: solid .1em #ffffff;
+    background-color: #c75a12;
+    border-radius: 10px;
+    color: rgb(3, 10, 3);
+    width: 48%;
+    overflow-y: hidden;
+    overflow-x: scroll;
+    scrollbar-width: thin;
+    scrollbar-color: #c75a12 #eee;
+    display: inline-block;
+    /* margin: 0 .2em .5em; */
+    padding: .2em .5em;
+    position: relative;
+    box-shadow: rgba(50, 50, 93, 0.25) 0px 13px 27px -5px, rgba(0, 0, 0, 0.3) 0px 8px 16px -8px;
+}
+
+.tree .warehouses:hover {
+    transition: background-color 0.5s, color 0.5s, padding 0.5s;
+    cursor: pointer;
+    background-color: white;
+    color: #1f7edd;
+
+}
+
+.tree ul:before {
+    top: -.5em;
+}
+
+.tree code:before,
+.tree span:before {
+    top: -.55em;
+}
+
+/* The root node doesn't connect upwards */
+.tree>li {
+    margin-top: 0;
+}
+
+.tree>li:before,
+.tree>li:after,
+.tree>li>code:before,
+.tree>li>span:before {
+    outline: none;
+}
+
+.calculate_counter_design {
+    display: inline-block;
+    color: #34495e;
+    border: 1px solid black;
+    padding: 2px;
+    margin: 0;
+}

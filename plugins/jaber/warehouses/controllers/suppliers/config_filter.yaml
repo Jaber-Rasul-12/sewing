@@ -1,0 +1,23 @@
+scopes:
+    created_at:
+        label: jaber.warehouses::lang.controllers.suppliers.specify_range
+        type: daterange
+        conditions: created_at >= ':after' AND created_at <= ':before'
+    country:
+        label: jaber.warehouses::lang.controllers.suppliers.country
+        modelClass: Winter\Location\Models\Country
+        conditions: country_id in (:filtered)
+        nameFrom: name
+        scope: isEnabled
+
+    state:
+        label: jaber.warehouses::lang.controllers.suppliers.state
+        type: group
+        modelClass: Jaber\CentersManagement\Models\Center
+        options: getStatesOptions
+        dependsOn: country
+        scope: IsState
+
+        
+
+

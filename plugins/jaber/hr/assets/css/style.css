@@ -1,0 +1,8 @@
+.text-green{
+    color: rgb(255, 255, 255)!important;
+    font-size: 20px!important;
+    background-image: linear-gradient(#2dbb21 , rgb(185, 181, 181));
+    text-align: center;
+}
+
+

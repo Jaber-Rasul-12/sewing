@@ -1,0 +1,115 @@
+columns:
+    id:
+        label: 'jaber.hr::lang.model.employee.id'
+        type: number
+    department:
+        label: 'jaber.hr::lang.model.employee.department'
+        relation: department
+        select: name
+    designation:
+        label: 'jaber.hr::lang.model.employee.designation'
+        relation: designation
+        select: name
+    branch:
+        label: 'jaber.hr::lang.model.employee.branch'
+        relation: branch
+        select: name
+    status:
+        label: jaber.hr::lang.model.employee.status
+        type: jaber-list-switch
+        icon: true
+        text-color: true
+        font-size: 20
+    work_shift[FullQualityName]:
+        label: 'jaber.hr::lang.model.employee.work_shift'
+    employee_level[FullQualityName]:
+        label: 'jaber.hr::lang.model.employee.employee_level'
+    center[nameTranslate]:
+        label: 'jaber.hr::lang.model.employee.center'
+
+    code:
+        label: 'jaber.hr::lang.model.employee.code'
+        type: text
+    first_name:
+        label: 'jaber.hr::lang.model.employee.first_name'
+        type: text
+        searchable: true
+    last_name:
+        label: 'jaber.hr::lang.model.employee.last_name'
+        type: text
+        searchable: true
+    mother_name:
+        label: 'jaber.hr::lang.model.employee.mother_name'
+        type: text
+        searchable: true
+    finger_id:
+        label: 'jaber.hr::lang.model.employee.finger'
+        type: text
+    email:
+        label: 'jaber.hr::lang.model.employee.email'
+        type: text
+    date_of_birth:
+        label: 'jaber.hr::lang.model.employee.date_of_birth'
+        type: text
+    date_of_joining:
+        label: 'jaber.hr::lang.model.employee.date_of_joining'
+        type: text
+    date_of_leaving:
+        label: 'jaber.hr::lang.model.employee.date_of_leaving'
+        type: text
+    gender:
+        label: 'jaber.hr::lang.model.employee.gender'
+        type: text
+        invisible: true
+    partial:
+        label: jaber.hr::lang.model.employee.gender
+        span: auto
+        type: partial
+        clickable: false
+        path: ~/plugins/jaber/hr/models/employee/_status_partial.htm
+        searchable: false
+        sortable: false
+    marital_status:
+        label: 'jaber.hr::lang.model.employee.marital_status'
+        type: text
+        invisible: true
+    partial_new:
+        label: jaber.hr::lang.model.employee.marital_status
+        span: auto
+        type: partial
+        clickable: false
+        path: ~/plugins/jaber/hr/models/employee/_status_partial_new.htm
+        searchable: false
+        sortable: false
+    address:
+        label: 'jaber.hr::lang.model.employee.address'
+        type: text
+    emergency_contacts:
+        label: 'jaber.hr::lang.model.employee.emergency_contacts'
+        type: text
+    phone:
+        label: 'jaber.hr::lang.model.employee.phone'
+        type: text
+    poster:
+        label: jaber.hr::lang.model.employee.self_image
+        type: image
+        sortable: false
+        width: 60
+        height: 60
+        options:
+            quality: 80
+    information:
+        label: 'jaber.hr::lang.model.employee.information'
+        type: text
+        invisible: true
+    information_key_value:
+        label: jaber.hr::lang.model.employee.information
+        type: text
+        searchable: false
+        sortable: false
+    created_at:
+        label: 'jaber.hr::lang.model.employee.created_at'
+        type: datetime
+    updated_at:
+        label: 'jaber.hr::lang.model.employee.updated_at'
+        type: datetime

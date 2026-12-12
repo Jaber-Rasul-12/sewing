@@ -1,0 +1,66 @@
+<?php
+
+use Jaber\Warehouses\Classes\UnitConversionHelper; ?>
+<div id="main">
+    <?php
+    if (isset($warhouses) && !empty($warhouses)) {
+        foreach ($warhouses as $warhouse) {
+    ?>
+            <h1 class="text-center color-card" style="font-size:large;"><?php echo $zone->name ?></h1>
+            <br>
+            <div class="row">
+                <?php
+                $productSums = [];
+                foreach ($warhouse->input_details as $input_detail) {
+                    if ($input_detail->zone_id == $zone->id) {
+
+                        $cardProductId = $input_detail->card_product->id;
+                        $helperClass = new UnitConversionHelper();
+                        $units = null;
+                        if (!isset($productSums[$cardProductId])) {
+                            $productSums[$cardProductId] = [
+                                'card_product' => $input_detail->card_product,
+                                'units' => []
+                            ];
+                            $units = $helperClass->calculateUnitQuantities($input_detail, true , $zone->id);
+                        } else {
+                            $units = $helperClass->calculateUnitQuantities($input_detail,  false , $zone->id);
+                        }
+                        foreach ($units as $unit) {
+                            if (!isset($productSums[$cardProductId]['units'][$unit['name']])) {
+                                $productSums[$cardProductId]['units'][$unit['name']] = [
+                                    'name' => $unit['name'],
+                                    'short_name' => $unit['short_name'],
+                                    'quantity' => 0
+                                ];
+                            }
+                            $productSums[$cardProductId]['units'][$unit['name']]['quantity'] += (float)$unit['quantity'];
+                        }
+                    }
+                }
+                foreach ($productSums as $productSum) { ?>
+                    <div class="col-md-3 col-xl-3">
+                        <div class="card bg-card order-card">
+                            <div class="card-block">
+                                <h6 class="m-b-20" style="margin-top: 1px;">
+                                    <?php echo $productSum['card_product']->product_category->name . '(' . $productSum['card_product']->product->name . ')'; ?>
+                                </h6>
+                                <br>
+                                <h4 class="text-right">
+                                    <i class="icon-credit-card f-left"></i>
+                                    <span style="font-size: large;"><?php echo number_format($productSum['units'][array_key_first($productSum['units'])]['quantity'], 2) . ' ' . $productSum['units'][array_key_first($productSum['units'])]['short_name']; ?></span>
+                                </h4>
+                                <?php foreach ($productSum['units'] as $unit) { ?>
+                                    <p class="m-b-0" style="margin-top: 15px;">
+                                        <?php echo $unit['name']; ?>
+                                        <span class="f-right"><?php echo number_format($unit['quantity'], 2) . ' ' . $unit['short_name']; ?></span>
+                                    </p>
+                                <?php } ?>
+                            </div>
+                        </div>
+                    </div>
+                <?php } ?>
+            </div>
+    <?php }
+    } ?>
+</div>

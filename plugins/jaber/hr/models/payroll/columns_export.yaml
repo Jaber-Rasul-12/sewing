@@ -1,0 +1,54 @@
+columns:
+    id:
+        label: 'jaber.hr::lang.model.payroll.id'
+        type: number
+    employee:
+        label: 'jaber.hr::lang.model.payroll.employee'
+        relation: employee
+        select: first_name
+    basic_salary:
+        label: 'jaber.hr::lang.model.payroll.basic_salary'
+        type: text
+    total_deduction:
+        label: 'jaber.hr::lang.model.payroll.total_deduction'
+        type: text
+    total_reward:
+        label: 'jaber.hr::lang.model.payroll.total_reward'
+        type: text
+    status:
+        label: jaber.hr::lang.model.payroll.status
+        type: jaber-list-switch
+        icon: false
+        text-color: true
+        font-size: 20
+        textTrue: 'jaber.hr::lang.model.payroll.paid'
+        textFalse: 'jaber.hr::lang.model.payroll.unpaid'
+    net_salary:
+        label: 'jaber.hr::lang.model.payroll.net_salary'
+        type: text
+        cssClass: text-green
+    center:
+        label: 'jaber.hr::lang.model.employee.center'
+
+    year:
+        label: 'jaber.hr::lang.plugin.years'
+        relation: year
+        select:  name
+        searchable: true
+    month:
+        label: 'jaber.hr::lang.plugin.months'
+        relation: month
+        select:  name
+        searchable: true
+    notes:
+        label: 'jaber.hr::lang.model.payroll.notes'
+        type: text
+    created_at:
+        label: 'jaber.hr::lang.model.payroll.created_at'
+        type: datetime
+    updated_at:
+        label: 'jaber.hr::lang.model.payroll.updated_at'
+        type: datetime
+    total:
+        label: 'jaber.hr::lang.plugin.total'
+        type: text

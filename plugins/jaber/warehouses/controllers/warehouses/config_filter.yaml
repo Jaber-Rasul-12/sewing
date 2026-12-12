@@ -1,0 +1,20 @@
+scopes:
+    created_at:
+        label: 'jaber.warehouses::lang.controllers.warehouses.specify_range'
+        type: daterange
+        conditions: created_at >= ':after' AND created_at <= ':before'
+    center:
+        label: jaber.warehouses::lang.controllers.warehouses.center
+        modelClass: Jaber\CentersManagement\Models\Center
+        conditions: center_id in (:filtered)
+        nameFrom: name
+    level:
+        label: jaber.warehouses::lang.controllers.warehouses.level
+        type: group
+        conditions: level in (:filtered)
+        options:
+            damaged: jaber.warehouses::lang.controllers.warehouses.damaged
+            basic: jaber.warehouses::lang.controllers.warehouses.basic
+    
+
+

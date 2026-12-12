@@ -1,0 +1,61 @@
+<div data-control="toolbar">
+        <a href="<?= Backend::url('jaber/hr/employeecontracts/create') ?>" class="btn btn-primary wn-icon-plus"><?= e(trans('backend::lang.form.create')) ?></a>
+            <button
+        class="btn btn-default wn-icon-trash-o"
+        disabled="disabled"
+        onclick="$(this).data('request-data', {
+            checked: $('.control-list').listWidget('getChecked')
+        })"
+        data-request="onDelete"
+        data-request-confirm="<?= e(trans('backend::lang.list.delete_selected_confirm')) ?>"
+        data-trigger-action="enable"
+        data-trigger=".control-list input[type=checkbox]"
+        data-trigger-condition="checked"
+        data-request-success="$(this).prop('disabled', true)"
+        data-stripe-load-indicator>
+        <?= e(trans('backend::lang.list.delete_selected')) ?>
+    </button>
+
+        <a href="<?= Backend::url('jaber/hr/employeecontracts/printall') ?>"
+           target="_blank"
+           class="btn btn-success oc-icon-print">
+            طباعة كل العقود
+        </a>
+
+</div>
+
+<style>
+.hr-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 12px 20px;
+    background: #fff;
+    border-bottom: 1px solid #e5e7eb;
+    flex-wrap: wrap;
+}
+.hr-toolbar__left,
+.hr-toolbar__right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.hr-toolbar__search {
+    display: flex;
+    gap: 0;
+}
+.hr-toolbar__search .form-control {
+    border-radius: 6px 0 0 6px;
+    min-width: 220px;
+}
+.hr-toolbar__search .btn {
+    border-radius: 0 6px 6px 0;
+    border-right: none;
+}
+.hr-toolbar .btn {
+    padding: 8px 16px;
+    font-size: 13px;
+    border-radius: 6px;
+}
+</style>

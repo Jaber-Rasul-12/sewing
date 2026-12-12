@@ -1,0 +1,63 @@
+tabs:
+    icons:
+        jaber.hr::lang.tabs.general: icon-folder
+        jaber.hr::lang.tabs.details: icon-info
+        jaber.hr::lang.tabs.amount: icon-dollar-sign
+
+    fields:
+        name:
+            label: 'jaber.hr::lang.model.discount.name'
+            span: auto
+            type: text
+            tab: 'jaber.hr::lang.tabs.general'
+            comment: 'jaber.hr::lang.model.discount.comments_name'
+        year:
+            label: 'jaber.hr::lang.plugin.years'
+            span: auto
+            type: relation 
+            select: name
+            placeholder: jaber.hr::lang.plugin.select
+            tab: 'jaber.hr::lang.tabs.general'
+        month_id:
+            label: 'jaber.hr::lang.plugin.months'
+            span: auto
+            type: dropdown
+            placeholder: jaber.hr::lang.plugin.select
+            dependsOn: year
+            tab: 'jaber.hr::lang.tabs.general'
+        center_id:
+            label: 'jaber.hr::lang.model.employee.center'
+            span: auto
+            type: dropdown
+            placeholder: jaber.hr::lang.plugin.select
+            tab: 'jaber.hr::lang.tabs.general'
+            comment: 'jaber.hr::lang.model.employee.comments_center'
+       
+        employees:
+            label: 'jaber.hr::lang.model.reward.employee'
+            span: auto
+            required: 1
+            dependsOn: center_id
+            tab: 'jaber.hr::lang.tabs.general'
+            type: checkboxlist
+    
+        reason:
+            label: 'jaber.hr::lang.model.discount.reason'
+            span: auto
+            type: text
+            tab: 'jaber.hr::lang.tabs.details'
+            comment: 'jaber.hr::lang.model.discount.comments_reason'
+    
+        amount:
+            label: 'jaber.hr::lang.model.discount.amount'
+            span: auto
+            type: number
+            tab: 'jaber.hr::lang.tabs.amount'
+            comment: 'jaber.hr::lang.model.discount.comments_amount'
+    
+        notes:
+            label: 'jaber.hr::lang.model.discount.notes'
+            span: auto
+            type: textarea
+            tab: 'jaber.hr::lang.tabs.details'
+            comment: 'jaber.hr::lang.model.discount.comments_notes'

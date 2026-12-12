@@ -1,0 +1,42 @@
+columns:
+    id:
+        label: jaber.warehouses::lang.models.reportinput.id
+        type: number
+    name:
+        label: jaber.warehouses::lang.models.reportinput.name
+        type: text
+        searchable: true
+    qr_image: 
+        label: jaber.warehouses::lang.models.reportinput.qrcode 
+        type: qrcode
+        modelName: ReportInput
+        size: 75
+        background: [255, 255 ,255]
+        style: square
+        sortable: false
+    status:
+        label: jaber.warehouses::lang.models.reportinput.status
+        type: jaber-list-switch
+        icon: false
+        text-color: true
+        font-size: 25
+        textTrue: jaber.warehouses::lang.models.reportinput.open
+        textFalse: jaber.warehouses::lang.models.reportinput.closed
+        request: none
+    uuid:
+        label: jaber.warehouses::lang.models.reportinput.uuid
+        type: text
+        searchable: true
+    user[fullName]:
+        label: jaber.warehouses::lang.models.reportinput.user
+        permissions: reportinput_permision_user
+    warehouse:
+        label: jaber.warehouses::lang.models.reportinput.warehouse
+        relation: warehouse
+        select: name
+    created_at:
+        label: jaber.warehouses::lang.models.reportinput.created_at
+        type: datetime
+    updated_at:
+        label: jaber.warehouses::lang.models.reportinput.updated_at
+        type: datetime

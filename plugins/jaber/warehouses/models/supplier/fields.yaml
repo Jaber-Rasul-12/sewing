@@ -1,0 +1,66 @@
+tabs:
+    icons:
+      jaber.warehouses::lang.models.supplier.contact: icon-envelope
+      jaber.warehouses::lang.models.supplier.location: icon-map-marker
+      jaber.warehouses::lang.models.supplier.media: icon-camera
+      jaber.warehouses::lang.models.supplier.general: icon-info
+    fields:
+        name:
+            label: jaber.warehouses::lang.models.supplier.name
+            span: auto
+            type: text
+            tab: jaber.warehouses::lang.models.warehouse.general
+            comment: jaber.warehouses::lang.models.supplier.comment_name
+        phone:
+            label: jaber.warehouses::lang.models.supplier.phone
+            span: auto
+            type: text
+            tab: jaber.warehouses::lang.models.warehouse.general
+            comment: jaber.warehouses::lang.models.supplier.comment_phone
+
+        email:
+            label: jaber.warehouses::lang.models.supplier.email
+            span: auto
+            type: text
+            tab: jaber.warehouses::lang.models.warehouse.general
+            comment: jaber.warehouses::lang.models.supplier.comment_email
+
+        country:
+            label: jaber.warehouses::lang.models.supplier.country
+            type: dropdown
+            span: left
+            placeholder: jaber.warehouses::lang.models.supplier.select
+            tab: jaber.warehouses::lang.models.supplier.location
+            comment: jaber.warehouses::lang.models.supplier.comment_country
+
+        state:
+            label: jaber.warehouses::lang.models.supplier.state
+            type: dropdown
+            span: right
+            dependsOn: country
+            placeholder: jaber.warehouses::lang.models.supplier.select
+            tab: jaber.warehouses::lang.models.supplier.location
+            comment: jaber.warehouses::lang.models.supplier.comment_state
+
+        address:
+            label: jaber.warehouses::lang.models.supplier.address
+            span: auto
+            type: text
+            tab: jaber.warehouses::lang.models.supplier.location
+            comment: jaber.warehouses::lang.models.supplier.comment_address
+
+        poster:
+            label: jaber.warehouses::lang.models.supplier.image
+            mode: image
+            useCaption: true
+            thumbOptions:
+                mode: crop
+                extension: auto
+            span: auto
+            required: 1
+            type: fileupload
+            tab: jaber.warehouses::lang.models.supplier.media
+            comment: jaber.warehouses::lang.models.supplier.comment_image
+
+
+

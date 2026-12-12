@@ -1,0 +1,15 @@
+title: jaber.warehouses::lang.controllers.zones.zones
+modelClass: Jaber\Warehouses\Models\Zone
+list: $/jaber/warehouses/models/zone/columns.yaml
+recordUrl: 'jaber/warehouses/zones/update/:id'
+noRecordsMessage: 'backend::lang.list.no_records'
+recordsPerPage: 20
+showSetup: true
+showCheckboxes: true
+toolbar:
+    buttons: list_toolbar
+    search:
+        prompt: 'backend::lang.list.search_prompt'
+showTree: 1
+treeExpanded: 1
+filter: config_filter.yaml

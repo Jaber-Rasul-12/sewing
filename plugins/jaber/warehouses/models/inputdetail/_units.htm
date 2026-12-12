@@ -1,0 +1,14 @@
+<?php
+
+use Jaber\Warehouses\Classes\UnitConversionHelper;
+
+$helperClass = new UnitConversionHelper();
+$units = $helperClass->calculateUnitQuantities($record, withOutput: false ); ?>
+<?php
+foreach ($units as $unit) { ?>
+    <button style="background-image: linear-gradient(#34495e, rgb(185, 181, 181));margin: 2px; color: white; " class="btn btn-default btn-xs">
+    <?php echo $unit['name']; ?> <span class="f-right"><?php echo $unit['quantity'] . ' ' . $unit['short_name']; ?>
+    </button>
+    
+<?php } ?>
+

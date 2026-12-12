@@ -1,0 +1,12 @@
+list: $/jaber/warehouses/models/productcategory/columns.yaml
+modelClass: Jaber\Warehouses\Models\ProductCategory
+title: jaber.warehouses::lang.controllers.product_categories.product_categories
+noRecordsMessage: 'backend::lang.list.no_records'
+showSetup: true
+showCheckboxes: true
+recordsPerPage: 20
+toolbar:
+    buttons: list_toolbar
+    search:
+        prompt: 'backend::lang.list.search_prompt'
+recordUrl: 'jaber/warehouses/productcategories/update/:id'

@@ -1,0 +1,50 @@
+  :root {
+      --bgc: #4ea5e0;
+  }
+
+  .circle {
+      background-color: var(--bgc) !important;
+      color: white!important;
+  }
+
+
+  .a-pulse {
+      --animdur: 1s;
+      --animn: pulse;
+      will-change: transform;
+  }
+
+  [data-animation] {
+      animation: var(--animn, none) var(--animdur, 0s) var(--animtf, linear) var(--animdel, 0s) var(--animic, 2) var(--animdir, alternate) var(--animfm, none) var(--animps, running);
+  }
+
+  /* STATE */
+
+  @keyframes pulse {
+      0% {
+          background-color: var(--bgc) !important;
+          transform: scale(1);
+      }
+
+      25% {
+          background-color: #4ea5e06c !important;
+          transform: scale(.9);
+      }
+
+      50% {
+          background-color: var(--bgc) !important;
+          transform: scale(1);
+      }
+
+      75% {
+          background-color: #4ea5e06c !important;
+          transform: scale(1.1);
+      }
+
+      100% {
+          transform: scale(1);
+          color: white!important;
+          background-color: var(--bgc) !important;
+
+      }
+  }

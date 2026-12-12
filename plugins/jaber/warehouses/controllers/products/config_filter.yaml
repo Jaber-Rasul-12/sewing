@@ -1,0 +1,13 @@
+scopes:
+    created_at:
+        label: 'jaber.warehouses::lang.controllers.products.specify_range'
+        type: daterange
+        conditions: created_at >= ':after' AND created_at <= ':before'
+    product_category:
+        label: jaber.warehouses::lang.controllers.products.products
+        modelClass: Jaber\Warehouses\Models\ProductCategory
+        conditions: product_category_id in (:filtered)
+        nameFrom: name
+    
+    
+    

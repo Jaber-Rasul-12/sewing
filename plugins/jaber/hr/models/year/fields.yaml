@@ -1,0 +1,9 @@
+fields:
+    name:
+        label: 'jaber.hr::lang.model.year.name'
+        span: auto
+        type: text
+    status:
+        label: 'jaber.hr::lang.model.year.status'
+        span: auto
+        type: switch

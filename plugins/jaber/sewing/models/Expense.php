@@ -12,10 +12,10 @@ class Expense extends Model
     use \Winter\Storm\Database\Traits\Validation;
     
        use LogChanges;
-  public $logBookModelName = 'jaber.sewing::lang.plugin.categories';
+  public $logBookModelName = 'jaber.sewing::lang.plugin.expenses';
   public static function changeLogBookDisplayColumn($column)
   {
-    return 'jaber.sewing::lang.model.category.' . $column;
+    return 'jaber.sewing::lang.model.expense.' . $column;
   }
 
     

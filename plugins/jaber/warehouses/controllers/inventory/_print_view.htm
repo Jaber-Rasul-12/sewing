@@ -1,0 +1,76 @@
+<div class="inv-doc">
+    <header class="inv-doc__head">
+        <div>
+            <h1>تقرير المخزون</h1>
+            <p><?= e($printedAt) ?> — بواسطة <?= e($printedBy) ?></p>
+        </div>
+        <div class="inv-doc__logo"><i class="icon-cubes-stacked"></i></div>
+    </header>
+
+    <div class="inv-doc__summary">
+        <span><strong><?= $summary['warehouses'] ?></strong> مستودع</span>
+        <span><strong><?= $summary['products'] ?></strong> منتج</span>
+        <span><strong><?= $summary['units'] ?></strong> وحدة</span>
+        <span class="is-danger"><strong><?= $summary['low'] ?></strong> تنبيه</span>
+    </div>
+
+    <?php foreach ($data as $item): ?>
+        <?php $warehouse = $item['warehouse']; ?>
+
+        <section class="inv-doc__section">
+            <h2 class="inv-doc__section-title">
+                <i class="icon-warehouse"></i>
+                <?= e($warehouse->name) ?>
+                <span class="inv-doc__code"><?= e($warehouse->code ?? '') ?></span>
+            </h2>
+
+            <?php foreach ($item['productsByZone'] as $zoneId => $zoneData): ?>
+                <?php
+                $zone = $zoneData['zone'];
+                if (empty($zoneData['products'])) continue;
+                ?>
+
+                <h3 class="inv-doc__zone-title">
+                    <i class="<?= e($zone->icons ?? 'icon-map-pin') ?>"></i>
+                    <?= $zone ? e($zone->name) : 'بدون منطقة' ?>
+                </h3>
+
+                <table class="inv-doc__table">
+                    <thead>
+                        <tr>
+                            <th>المنتج</th>
+                            <th>الفئة</th>
+                            <th>الوحدة</th>
+                            <th>الكمية</th>
+                            <th>الحد الأدنى</th>
+                            <th>الحالة</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                    <?php foreach ($zoneData['products'] as $p):
+                        $rowCount = count($p['units']); $i = 0;
+                    ?>
+                        <?php foreach ($p['units'] as $u): ?>
+                            <tr class="<?= !empty($u['is_danger']) ? 'is-danger' : '' ?>">
+                                <?php if ($i === 0): ?>
+                                    <td rowspan="<?= $rowCount ?>"><strong><?= e($p['card_product']->product->name) ?></strong></td>
+                                    <td rowspan="<?= $rowCount ?>"><?= e($p['card_product']->product_category->name) ?></td>
+                                <?php endif; ?>
+                                <td><?= e($u['name']) ?></td>
+                                <td class="is-bold"><?= number_format($u['quantity'], 2) ?> <?= e($u['short_name']) ?></td>
+                                <td><?= $u['minimum_risk'] !== null ? number_format($u['minimum_risk'], 2) : '—' ?></td>
+                                <td><?= !empty($u['is_danger']) ? '⚠ منخفض' : '✓ سليم' ?></td>
+                            </tr>
+                            <?php $i++; ?>
+                        <?php endforeach; ?>
+                    <?php endforeach; ?>
+                    </tbody>
+                </table>
+            <?php endforeach; ?>
+        </section>
+    <?php endforeach; ?>
+
+    <footer class="inv-doc__foot">
+        تم إنشاء هذا التقرير تلقائياً من لوحة المخزون
+    </footer>
+</div>

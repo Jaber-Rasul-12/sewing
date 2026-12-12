@@ -1,0 +1,26 @@
+columns:
+    id:
+        label: 'jaber.hr::lang.model.typevacation.id'
+        type: number
+    name:
+        label: 'jaber.hr::lang.model.typevacation.name'
+        type: text
+    jaber-list-revision-history:
+        label: jaber.hr::lang.plugin.old_changes
+        span: auto
+        permissions: old_changes_hr
+        type: jaber-list-revision-history
+        searchable: false
+        sortable: false
+    user[fullName]:
+        label: jaber.centersmanagement::lang.models.center.user
+        permissions: center_permision_user
+    notes:
+        label: 'jaber.hr::lang.model.typevacation.notes'
+        type: text
+    created_at:
+        label: 'jaber.hr::lang.model.typevacation.created_at'
+        type: datetime
+    updated_at:
+        label: 'jaber.hr::lang.model.typevacation.updated_at'
+        type: datetime

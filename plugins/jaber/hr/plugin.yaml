@@ -1,0 +1,186 @@
+plugin:
+    name: 'jaber.hr::lang.plugin.name'
+    description: 'jaber.hr::lang.plugin.description'
+    author: Jaber
+    icon: 'far icon-user-circle'
+    replaces: {  }
+permissions:
+    setting_hr:
+        tab: 'jaber.hr::lang.plugin.jaber_setting_hr'
+        label: 'jaber.hr::lang.plugin.setting_hr'
+    old_changes_hr:
+        tab: 'jaber.hr::lang.plugin.jaber_setting_hr'
+        label: 'jaber.hr::lang.plugin.old_changes'
+    departments:
+        tab: 'jaber.hr::lang.plugin.jaber_setting_hr'
+        label: 'jaber.hr::lang.plugin.departments'
+    designations:
+        tab: 'jaber.hr::lang.plugin.jaber_setting_hr'
+        label: 'jaber.hr::lang.plugin.designations'
+    branches:
+        tab: 'jaber.hr::lang.plugin.jaber_setting_hr'
+        label: 'jaber.hr::lang.plugin.branches'
+    employee_levels:
+        tab: 'jaber.hr::lang.plugin.jaber_setting_hr'
+        label: 'jaber.hr::lang.plugin.employee_levels'
+    work_shifts:
+        tab: 'jaber.hr::lang.plugin.jaber_setting_hr'
+        label: 'jaber.hr::lang.plugin.work_shifts'
+    menu_hr:
+        tab: 'jaber.hr::lang.plugin.jaber_hr'
+        label: 'jaber.hr::lang.plugin.menu_hr'
+    employees:
+        tab: 'jaber.hr::lang.plugin.jaber_hr'
+        label: 'jaber.hr::lang.plugin.employees'
+    experiences:
+        tab: 'jaber.hr::lang.plugin.jaber_hr'
+        label: 'jaber.hr::lang.plugin.experiences'
+    type_vacations:
+        tab: 'jaber.hr::lang.plugin.jaber_hr'
+        label: 'jaber.hr::lang.plugin.type_vacations'
+    vacations:
+        tab: 'jaber.hr::lang.plugin.jaber_hr'
+        label: 'jaber.hr::lang.plugin.vacations'
+    rewards:
+        tab: 'jaber.hr::lang.plugin.jaber_hr'
+        label: 'jaber.hr::lang.plugin.rewards'
+    discounts:
+        tab: 'jaber.hr::lang.plugin.jaber_hr'
+        label: 'jaber.hr::lang.plugin.discounts'
+    payrolls:
+        tab: 'jaber.hr::lang.plugin.jaber_hr'
+        label: 'jaber.hr::lang.plugin.payrolls'
+    currencies:
+        tab: 'jaber.hr::lang.plugin.jaber_hr'
+        label: 'jaber.hr::lang.plugin.currencies'
+    years:
+        tab: 'jaber.hr::lang.plugin.jaber_hr'
+        label: 'jaber.hr::lang.plugin.years'
+    months:
+        tab: 'jaber.hr::lang.plugin.jaber_hr'
+        label: 'jaber.hr::lang.plugin.months'
+    printpayrolls:
+        tab: 'jaber.hr::lang.plugin.jaber_hr'
+        label: 'jaber.hr::lang.plugin.printpayrolls'
+    'jaber.hr::lang.plugin.employee_contracts':
+        tab: 'jaber.hr::lang.plugin.jaber_hr'
+        label: 'jaber.hr::lang.plugin.employee_contracts'
+navigation:
+    setting_hr:
+        label: 'jaber.hr::lang.plugin.setting_hr'
+        url: jaber/hr/departments
+        icon: icon-users
+        iconSvg: plugins/jaber/hr/assets/images/setting_hr.svg
+        permissions:
+            - setting_hr
+        sideMenu:
+            departments:
+                label: 'jaber.hr::lang.plugin.departments'
+                url: jaber/hr/departments
+                icon: icon-building
+                permissions:
+                    - departments
+            designations:
+                label: 'jaber.hr::lang.plugin.designations'
+                url: jaber/hr/designations
+                icon: icon-id-badge
+                permissions:
+                    - designations
+            branches:
+                label: 'jaber.hr::lang.plugin.branches'
+                url: jaber/hr/branches
+                icon: icon-code-fork
+                permissions:
+                    - branches
+            employee_levels:
+                label: 'jaber.hr::lang.plugin.employee_levels'
+                url: jaber/hr/employeelevels
+                icon: icon-layer-group
+                permissions:
+                    - employee_levels
+            work_shifts:
+                label: 'jaber.hr::lang.plugin.work_shifts'
+                url: jaber/hr/workshifts
+                icon: icon-clock
+                permissions:
+                    - work_shifts
+            type_vacations:
+                label: 'jaber.hr::lang.plugin.type_vacations'
+                url: jaber/hr/typvacations
+                icon: icon-plane
+                permissions:
+                    - type_vacations
+            currencies:
+                label: 'jaber.hr::lang.plugin.currencies'
+                url: jaber/hr/currencies
+                icon: icon-money
+                permissions:
+                    - currencies
+            years:
+                label: 'jaber.hr::lang.plugin.years'
+                url: jaber/hr/years
+                icon: icon-calendar
+                permissions:
+                    - years
+            months:
+                label: 'jaber.hr::lang.plugin.months'
+                url: jaber/hr/months
+                icon: icon-calendar-o
+                permissions:
+                    - months
+    menu_hr:
+        label: 'jaber.hr::lang.plugin.menu_hr'
+        url: jaber/hr/employees
+        icon: icon-users
+        iconSvg: plugins/jaber/hr/assets/images/hr.svg
+        permissions:
+            - menu_hr
+        sideMenu:
+            employees:
+                label: 'jaber.hr::lang.plugin.employees'
+                url: jaber/hr/employees
+                icon: icon-user-tie
+                permissions:
+                    - employees
+            employee_contracts:
+                label: 'jaber.hr::lang.plugin.employee_contracts'
+                url: jaber/hr/employeecontracts
+                icon: icon-file
+                permissions:
+                    - 'jaber.hr::lang.plugin.employee_contracts'
+            experiences:
+                label: 'jaber.hr::lang.plugin.experiences'
+                url: jaber/hr/experiences
+                icon: icon-graduation-cap
+                permissions:
+                    - experiences
+            vacations:
+                label: 'jaber.hr::lang.plugin.vacations'
+                url: jaber/hr/vacations
+                icon: icon-calendar-check
+                permissions:
+                    - vacations
+            rewards:
+                label: 'jaber.hr::lang.plugin.rewards'
+                url: jaber/hr/rewards
+                icon: icon-trophy
+                permissions:
+                    - rewards
+            discounts:
+                label: 'jaber.hr::lang.plugin.discounts'
+                url: jaber/hr/discounts
+                icon: icon-percentage
+                permissions:
+                    - discounts
+            payrolls:
+                label: 'jaber.hr::lang.plugin.payrolls'
+                url: jaber/hr/payrolls
+                icon: icon-money-bill-wave
+                permissions:
+                    - payrolls
+            printpayrolls:
+                label: 'jaber.hr::lang.plugin.printpayrolls'
+                url: jaber/hr/printpayrolls
+                icon: icon-print
+                permissions:
+                    - printpayrolls

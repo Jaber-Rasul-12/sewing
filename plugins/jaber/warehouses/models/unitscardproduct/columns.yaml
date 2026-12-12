@@ -1,0 +1,26 @@
+columns:
+    id:
+        label: jaber.warehouses::lang.models.unitscardproduct.id
+        type: number
+    unit:
+        label: jaber.warehouses::lang.models.unitscardproduct.unit
+        relation: unit
+        select: name
+    level:
+        label: jaber.warehouses::lang.models.unitscardproduct.level
+        type: text
+    quantity:
+        label: jaber.warehouses::lang.models.unitscardproduct.quantity
+        type: text
+    minimum_risk:
+        label: jaber.warehouses::lang.models.unitscardproduct.minimum_risk
+        type: text
+    price:
+        label: jaber.warehouses::lang.models.unitscardproduct.price
+        type: number
+    created_at:
+        label: jaber.warehouses::lang.models.unitscardproduct.created_at
+        type: datetime
+    updated_at:
+        label: jaber.warehouses::lang.models.unitscardproduct.updated_at
+        type: datetime

@@ -1,0 +1,10 @@
+name: 'jaber.hr::lang.controller.currencies.currencies'
+form: $/jaber/hr/models/currency/fields.yaml
+modelClass: Jaber\Hr\Models\Currency
+defaultRedirect: jaber/hr/currencies
+create:
+    redirect: 'jaber/hr/currencies/update/:id'
+    redirectClose: jaber/hr/currencies
+update:
+    redirect: jaber/hr/currencies
+    redirectClose: jaber/hr/currencies

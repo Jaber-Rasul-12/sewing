@@ -1,0 +1,56 @@
+columns:
+    id:
+        label: jaber.warehouses::lang.models.warehouse.id
+        type: number
+    center[NameTranslate]:
+        label: jaber.warehouses::lang.models.warehouse.center
+    name:
+        label: jaber.warehouses::lang.models.warehouse.name
+        type: text
+    jaber-list-revision-history:
+        label: jaber.warehouses::lang.models.warehouse.old_changes
+        span: auto
+        permissions: old_changes_warehouses
+        type: jaber-list-revision-history
+        searchable: false
+        sortable: false
+    address:
+        label: jaber.warehouses::lang.models.warehouse.address
+        type: text
+    phone:
+        label: jaber.warehouses::lang.models.warehouse.phone
+        type: text
+    status:
+        label: jaber.warehouses::lang.models.warehouse.status
+        type: jaber-list-switch
+        icon: true
+        text-color: true
+        font-size: 20
+        titleTrue: 'jaber.warehouses::lang.models.warehouse.unpublish_item' 
+        titleFalse: 'jaber.warehouses::lang.models.warehouse.publish_item' 
+    status_damaged:
+        label: jaber.warehouses::lang.models.warehouse.damaged
+        span: auto
+        type: partial
+        path: ~/plugins/jaber/warehouses/models/warehouse/_damaged.htm
+        searchable: false
+        sortable: false
+    zones_count:
+        label: jaber.warehouses::lang.models.warehouse.zones_count
+        relation: zones
+        useRelationCount: true
+        cssClass: text-count
+    code:
+        label: jaber.warehouses::lang.models.warehouse.code
+        type: text
+    card_products_count:
+        label: jaber.warehouses::lang.models.warehouse.card_products_count
+        relation: card_products
+        useRelationCount: true
+        cssClass: text-count
+    created_at:
+        label: jaber.warehouses::lang.models.warehouse.created_at
+        type: datetime
+    updated_at:
+        label: jaber.warehouses::lang.models.warehouse.updated_at
+        type: datetime

@@ -1,0 +1,102 @@
+fields:
+    uuid:
+        label: jaber.warehouses::lang.models.transfare.uuid
+        span: full
+        type: relation
+        context: update
+        comment: jaber.warehouses::lang.models.transfare.comment_uuid
+    output_section:
+        label: jaber.warehouses::lang.models.transfare.output
+        type: section
+        span: full
+        comment: jaber.warehouses::lang.models.transfare.comment_output
+    from_warehouse:
+        label: 'jaber.warehouses::lang.models.transfare.from_warehouse'
+        span: auto
+        type: relation
+        select: name
+        placeholder: jaber.warehouses::lang.models.transfare.select
+        comment: jaber.warehouses::lang.models.transfare.comment_from_warehouse
+
+    from_zone_id:
+        label: 'jaber.warehouses::lang.models.transfare.from_zone'
+        span: auto
+        dependsOn: from_warehouse
+        type: dropdown
+        placeholder: jaber.warehouses::lang.models.transfare.select
+        comment: jaber.warehouses::lang.models.transfare.comment_from_zone
+
+    card_product_id:
+        label: 'jaber.warehouses::lang.models.transfare.card_product'
+        span: auto
+        dependsOn: 
+            - from_warehouse
+            - from_zone_id
+        type: dropdown
+        placeholder: jaber.warehouses::lang.models.transfare.select
+        comment: jaber.warehouses::lang.models.transfare.comment_input_detail
+    unit_id:
+        label: 'jaber.warehouses::lang.models.transfare.unit'
+        span: auto
+        dependsOn: 
+           - from_warehouse
+           - card_product_id
+        type: dropdown
+        placeholder: jaber.warehouses::lang.models.transfare.select
+        comment: jaber.warehouses::lang.models.transfare.comment_unit
+
+    basic_quantity:
+        label: jaber.warehouses::lang.models.transfare.basic_quantity
+        type: number
+        span: auto
+        dependsOn: 
+            - from_warehouse
+            - card_product_id
+            - unit_id
+            - from_zone_id
+        context: 'create'
+        readOnly: true
+        comment: jaber.warehouses::lang.models.transfare.comment_basic_quantity
+
+    quantity:
+        label: jaber.warehouses::lang.models.transfare.quantity
+        span: auto
+        type: number
+        comment: jaber.warehouses::lang.models.transfare.comment_quantity
+    price:
+        label: jaber.warehouses::lang.models.transfare.price
+        type: number
+        readOnly: true
+        dependsOn: 
+            - from_warehouse
+            - card_product_id
+            - unit_id
+            - from_zone_id
+            - quantity
+        span: auto
+        comment: jaber.warehouses::lang.models.transfare.comment_price
+    input_section:
+        label: jaber.warehouses::lang.models.transfare.input
+        type: section
+        span: full
+        comment: jaber.warehouses::lang.models.transfare.comment_input
+    to_warehouse_id:
+        label: 'jaber.warehouses::lang.models.transfare.to_warehouse'
+        span: auto
+        type: dropdown
+        dependsOn: 
+            - from_warehouse
+            - from_zone_id
+            - card_product_id
+        placeholder: jaber.warehouses::lang.models.transfare.select
+        comment: jaber.warehouses::lang.models.transfare.comment_to_warehouse
+
+    to_zone_id:
+        label: 'jaber.warehouses::lang.models.transfare.to_zone'
+        span: auto
+        dependsOn: 
+            - to_warehouse_id
+            - from_zone_id
+        type: dropdown
+        placeholder: jaber.warehouses::lang.models.transfare.select
+        comment: jaber.warehouses::lang.models.transfare.comment_to_zone

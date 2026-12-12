@@ -1,0 +1,27 @@
+scopes:
+    created_at:
+        label: jaber.centersmanagement::lang.controllers.centers.specify_range
+        type: daterange
+        conditions: created_at >= ':after' AND created_at <= ':before'
+    status:
+        label: jaber.centersmanagement::lang.controllers.centers.activation
+        type: switch
+        scope: isEnabled
+    country:
+        label: jaber.centersmanagement::lang.controllers.centers.country
+        modelClass: Winter\Location\Models\Country
+        conditions: country_id in (:filtered)
+        nameFrom: name
+        scope: isEnabled
+
+    state:
+        label: jaber.centersmanagement::lang.controllers.centers.state
+        type: group
+        modelClass: Jaber\CentersManagement\Models\Center
+        options: getStatesOptions
+        dependsOn: country
+        scope: IsState
+
+        
+
+

@@ -1,0 +1,10 @@
+name: 'jaber.hr::lang.controller.vacations.vacations'
+form: $/jaber/hr/models/vacation/fields.yaml
+modelClass: Jaber\Hr\Models\Vacation
+defaultRedirect: jaber/hr/vacations
+create:
+    redirect: 'jaber/hr/vacations/update/:id'
+    redirectClose: jaber/hr/vacations
+update:
+    redirect: jaber/hr/vacations
+    redirectClose: jaber/hr/vacations

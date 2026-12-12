@@ -1,0 +1,72 @@
+fields:
+    employee:
+        label: 'jaber.hr::lang.model.employeecontract.employee'
+        span: auto
+        type: relation
+        nameFrom: 'FullQualityName'
+        placeholder: 'jaber.hr::lang.plugin.select'
+    employee_level_id:
+        label: 'jaber.hr::lang.model.employeecontract.employee_level'
+        span: auto
+        type: dropdown
+        dependsOn: employee
+    currency_id:
+        label: 'jaber.hr::lang.model.employeecontract.currency'
+        span: auto
+        type: dropdown
+        dependsOn: 
+             - employee
+             - employee_level_id
+    center:
+        label: 'jaber.hr::lang.model.employeecontract.center'
+        span: auto
+        type: relation
+        select: name
+    start_date:
+        label: 'jaber.hr::lang.model.employeecontract.start_date'
+        span: auto
+        type: datepicker
+        mode: date
+        ignoreTimezone: true
+        
+    end_date:
+        label: 'jaber.hr::lang.model.employeecontract.end_date'
+        span: auto
+        type: datepicker
+        mode: date
+        ignoreTimezone: true
+    probation_end_date:
+        label: 'jaber.hr::lang.model.employeecontract.probation_end_date'
+        span: auto
+        type: datepicker
+        mode: date
+        ignoreTimezone: true
+    terms:
+        label: 'jaber.hr::lang.model.employeecontract.terms'
+        span: auto
+        type: text
+    notes:
+        label: 'jaber.hr::lang.model.employeecontract.notes'
+        span: auto
+        type: text
+    status:
+        label: 'jaber.hr::lang.model.employeecontract.status'
+        span: auto
+        type: switch
+    termination_date:
+        label: 'jaber.hr::lang.model.employeecontract.termination_date'
+        span: auto
+        type: datepicker
+        mode: date
+        ignoreTimezone: true
+    termination_reason:
+        label: 'jaber.hr::lang.model.employeecontract.termination_reason'
+        span: auto
+        type: text
+    _logbook@update:
+        type: jacob_logbook_log
+        limitPerPage: 10
+        startPage: 1
+        permissions: log_changes
+        showUndoChangesButton: true
+        refreshFormAfterUndo: true

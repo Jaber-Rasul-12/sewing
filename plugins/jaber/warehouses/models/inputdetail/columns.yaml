@@ -1,0 +1,67 @@
+columns:
+    id:
+        label: jaber.warehouses::lang.models.inputdetail.id
+        type: number
+    warehouse:
+        label: jaber.warehouses::lang.models.inputdetail.warehouse
+        relation: warehouse
+        select: name
+    qr_image: 
+        label: jaber.warehouses::lang.models.inputdetail.qrcode 
+        type: qrcode
+        modelName: Jaber\Warehouses\Models\InputDetail
+        ModelRealtion: ReportInput
+        nameRelation: report_input
+        size: 75
+        background: [255, 255 ,255]
+        style: square
+        sortable: false
+    status:
+        label: jaber.warehouses::lang.models.inputdetail.status
+        type: jaber-list-switch
+        icon: false
+        text-color: true
+        font-size: 25
+        textTrue: jaber.warehouses::lang.models.inputdetail.open
+        textFalse: jaber.warehouses::lang.models.inputdetail.closed
+        request: none
+    supplier: 
+        label: 'jaber.warehouses::lang.models.inputdetail.supplier'
+        relation: supplier
+        select: name
+    user[fullName]:
+        label: jaber.warehouses::lang.models.inputdetail.user
+        permissions: inputdetail_permision_user
+    card_product[FullQualityName]:
+        label: jaber.warehouses::lang.models.inputdetail.card_product
+    unit:
+        label: jaber.warehouses::lang.models.inputdetail.unit
+        relation: unit
+        select: name
+    zone:
+        label: jaber.warehouses::lang.models.inputdetail.zone
+        relation: zone
+        select: name
+    report_input:
+        label: jaber.warehouses::lang.models.inputdetail.report_input
+        relation: report_input
+        select: name
+    quantity:
+        label: jaber.warehouses::lang.models.inputdetail.quantity
+        type: text
+    price:
+        label: jaber.warehouses::lang.models.inputdetail.price
+        type: number
+    status_units:
+        label: jaber.warehouses::lang.models.card_product.units
+        span: auto
+        type: partial
+        path: ~/plugins/jaber/warehouses/models/inputdetail/_units.htm
+        searchable: false
+        sortable: false
+    created_at:
+        label: jaber.warehouses::lang.models.inputdetail.created_at
+        type: datetime
+    updated_at:
+        label: jaber.warehouses::lang.models.inputdetail.updated_at
+        type: datetime

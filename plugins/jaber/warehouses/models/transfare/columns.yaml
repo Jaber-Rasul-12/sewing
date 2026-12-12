@@ -1,0 +1,45 @@
+columns:
+    id:
+        label: jaber.warehouses::lang.models.transfare.id
+        type: number
+    from_warehouse:
+        label: jaber.warehouses::lang.models.transfare.from_warehouse
+        relation: from_warehouse
+        select: name
+    to_warehouse:
+        label: jaber.warehouses::lang.models.transfare.to_warehouse
+        relation: to_warehouse
+        select: name
+    card_product[FullQualityName]:
+        label: jaber.warehouses::lang.models.transfare.card_product
+    user[fullName]:
+        label: jaber.warehouses::lang.models.transfare.user
+        permissions: transfare_permision_user
+    from_zone:
+        label: jaber.warehouses::lang.models.transfare.from_zone
+        relation: from_zone
+        select: name
+    to_zone:
+        label: jaber.warehouses::lang.models.transfare.to_zone
+        relation: to_zone
+        select: name
+    unit:
+        label: jaber.warehouses::lang.models.transfare.unit
+        relation: unit
+        select: name
+    uuid:
+        label: jaber.warehouses::lang.models.transfare.uuid
+        type: text
+    quantity:
+        label: jaber.warehouses::lang.models.transfare.quantity
+        type: text
+    price:
+        label: jaber.warehouses::lang.models.transfare.price
+        type: number
+    created_at:
+        label: jaber.warehouses::lang.models.transfare.created_at
+        type: datetime
+    updated_at:
+        label: jaber.warehouses::lang.models.transfare.updated_at
+        type: datetime
+    

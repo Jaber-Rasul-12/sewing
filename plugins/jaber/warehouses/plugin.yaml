@@ -1,0 +1,208 @@
+plugin:
+    name: 'jaber.warehouses::lang.plugin.name'
+    description: 'jaber.warehouses::lang.plugin.description'
+    author: jaber
+    icon: oc-icon-adjust
+    homepage: ''
+permissions:
+    warehouses_config_setting_warehouses:
+        tab: 'system::lang.permissions.name'
+        label: 'jaber.warehouses::lang.plugin.setting_warehouses'
+    warehouses_setting_warehouses:
+        tab: 'jaber.warehouses::lang.plugin.setting_warehouses'
+        label: 'jaber.warehouses::lang.plugin.setting_warehouses'
+    product_categories:
+        tab: 'jaber.warehouses::lang.plugin.setting_warehouses'
+        label: 'jaber.warehouses::lang.plugin.product_categories'
+    products:
+        tab: 'jaber.warehouses::lang.plugin.setting_warehouses'
+        label: 'jaber.warehouses::lang.plugin.products'
+    units:
+        tab: 'jaber.warehouses::lang.plugin.setting_warehouses'
+        label: 'jaber.warehouses::lang.plugin.units'
+    suppliers:
+        tab: 'jaber.warehouses::lang.plugin.setting_warehouses'
+        label: 'jaber.warehouses::lang.plugin.suppliers'
+    warehouses_menu:
+        tab: 'jaber.warehouses::lang.plugin.warehouses_warehouses'
+        label: 'jaber.warehouses::lang.plugin.warehouses_menu'
+    warehouses_warehouses:
+        tab: 'jaber.warehouses::lang.plugin.warehouses_warehouses'
+        label: 'jaber.warehouses::lang.plugin.warehouses_warehouses'
+    zones:
+        tab: 'jaber.warehouses::lang.plugin.warehouses_warehouses'
+        label: 'jaber.warehouses::lang.plugin.zones'
+    card_products:
+        tab: 'jaber.warehouses::lang.plugin.warehouses_warehouses'
+        label: 'jaber.warehouses::lang.plugin.card_products'
+    report_inputs:
+        tab: 'jaber.warehouses::lang.plugin.warehouses_warehouses'
+        label: 'jaber.warehouses::lang.plugin.report_inputs'
+    report_outputs:
+        tab: 'jaber.warehouses::lang.plugin.warehouses_warehouses'
+        label: 'jaber.warehouses::lang.plugin.report_outputs'
+    transfares:
+        tab: 'jaber.warehouses::lang.plugin.warehouses_warehouses'
+        label: 'jaber.warehouses::lang.plugin.transfares'
+    dashboards:
+        tab: 'jaber.warehouses::lang.plugin.warehouses_warehouses'
+        label: 'jaber.warehouses::lang.plugin.dashboards'
+    reports:
+            tab: 'jaber.warehouses::lang.plugin.warehouses_warehouses'
+            label: 'jaber.warehouses::lang.plugin.reports'
+    inputdetail_permision_user:
+        tab: 'jaber.warehouses::lang.plugin.warehouses_warehouses'
+        label: 'jaber.warehouses::lang.plugin.inputdetail_permision_user'
+    outputdetail_permision_user:
+        tab: 'jaber.warehouses::lang.plugin.warehouses_warehouses'
+        label: 'jaber.warehouses::lang.plugin.outputdetail_permision_user'
+    reportinput_permision_user:
+        tab: 'jaber.warehouses::lang.plugin.warehouses_warehouses'
+        label: 'jaber.warehouses::lang.plugin.reportinput_permision_user'
+    reportoutput_permision_user:
+        tab: 'jaber.warehouses::lang.plugin.warehouses_warehouses'
+        label: 'jaber.warehouses::lang.plugin.reportoutput_permision_user'
+    transfare_permision_user:
+        tab: 'jaber.warehouses::lang.plugin.warehouses_warehouses'
+        label: 'jaber.warehouses::lang.plugin.transfare_permision_user'
+    inputdetail_permision_status:
+            tab: 'jaber.warehouses::lang.plugin.warehouses_warehouses'
+            label: 'jaber.warehouses::lang.plugin.inputdetail_permision_status'
+    outputdetail_permision_status:
+            tab: 'jaber.warehouses::lang.plugin.warehouses_warehouses'
+            label: 'jaber.warehouses::lang.plugin.outputdetail_permision_status'
+    reportinput_permision_status:
+            tab: 'jaber.warehouses::lang.plugin.warehouses_warehouses'
+            label: 'jaber.warehouses::lang.plugin.reportinput_permision_status'
+    reportoutput_permision_status:
+            tab: 'jaber.warehouses::lang.plugin.warehouses_warehouses'
+            label: 'jaber.warehouses::lang.plugin.reportoutput_permision_status'        
+    all_warehouses:
+            tab: 'jaber.warehouses::lang.plugin.warehouses_warehouses'
+            label: 'jaber.warehouses::lang.plugin.all_warhouses'
+    old_changes_warehouses:
+        tab: 'jaber.warehouses::lang.plugin.warehouses_warehouses'
+        label: 'jaber.warehouses::lang.plugin.old_changes_warehouses'
+
+            
+navigation:
+    setting_warehouses:
+        label: 'jaber.warehouses::lang.plugin.setting_warehouses'
+        url: jaber/warehouses/productcategories
+        icon: icon-warehouse
+        iconSvg: plugins/jaber/warehouses/assets/image/setting.svg
+        permissions:
+            - warehouses_setting_warehouses
+        sideMenu:
+            product_categories:
+                label: 'jaber.warehouses::lang.plugin.product_categories'
+                url: jaber/warehouses/productcategories
+                icon: icon-layer-group
+                permissions:
+                    - product_categories
+                counter:
+                    - Jaber\CentersManagement\Classes\SideMenuCounterService
+                    - getProductCategoryMenuCount
+            products:
+                label: 'jaber.warehouses::lang.plugin.products'
+                url: jaber/warehouses/products
+                icon: icon-product-hunt
+                permissions:
+                    - products
+                counter:
+                    - Jaber\CentersManagement\Classes\SideMenuCounterService
+                    - getProductMenuCount
+            units:
+                label: 'jaber.warehouses::lang.plugin.units'
+                url: jaber/warehouses/units
+                icon: icon-cube
+                counter:
+                    - Jaber\CentersManagement\Classes\SideMenuCounterService
+                    - getUnitMenuCount
+                permissions:
+                    - units
+            suppliers:
+                label: 'jaber.warehouses::lang.plugin.suppliers'
+                url: jaber/warehouses/suppliers
+                icon: icon-users
+                counter:
+                    - Jaber\CentersManagement\Classes\SideMenuCounterService
+                    - getSupplierMenuCount
+                permissions:
+                    - suppliers
+    warehouses:
+        label: 'jaber.warehouses::lang.plugin.warehouses'
+        url: jaber/warehouses/warehouses
+        icon: icon-warehouse
+        iconSvg: plugins/jaber/warehouses/assets/image/war.svg
+        permissions:
+            - warehouses_menu
+        sideMenu:
+            warehouses:
+                label: 'jaber.warehouses::lang.plugin.warehouses'
+                url: jaber/warehouses/warehouses
+                icon: icon-warehouse
+                permissions:
+                    - warehouses_warehouses
+                counter:
+                    - Jaber\CentersManagement\Classes\SideMenuCounterService
+                    - getWarehouseMenuCount
+            zones:
+                label: 'jaber.warehouses::lang.plugin.zones'
+                url: jaber/warehouses/zones
+                icon: icon-map-marker
+                counter:
+                    - Jaber\CentersManagement\Classes\SideMenuCounterService
+                    - getZoneMenuCount
+                permissions:
+                    - zones
+            card_products:
+                label: 'jaber.warehouses::lang.plugin.card_products'
+                url: jaber/warehouses/cardproducts
+                icon: icon-cc-mastercard
+                counter:
+                    - Jaber\CentersManagement\Classes\SideMenuCounterService
+                    - getCardProductMenuCount
+                permissions:
+                    - card_products
+            report_inputs:
+                label: 'jaber.warehouses::lang.plugin.inputs'
+                url: jaber/warehouses/reportinputs
+                icon: icon-tent-arrows-down
+                counter:
+                    - Jaber\CentersManagement\Classes\SideMenuCounterService
+                    - getReportInputMenuCount
+                permissions:
+                    - report_inputs
+            report_outputs:
+                label: 'jaber.warehouses::lang.plugin.outputs'
+                url: jaber/warehouses/reportoutputs
+                icon: icon-up-right-from-square
+                counter:
+                    - Jaber\CentersManagement\Classes\SideMenuCounterService
+                    - getReportOutputMenuCount
+                permissions:
+                    - report_outputs
+            transfares:
+                label: jaber.warehouses::lang.plugin.transfares
+                url: jaber/warehouses/transfares
+                icon: icon-sort-amount-desc
+                counter:
+                    - Jaber\CentersManagement\Classes\SideMenuCounterService
+                    - getTransfareMenuCount
+                permissions:
+                    - transfares
+            dashboards:
+                label: jaber.warehouses::lang.plugin.dashboard
+                url: jaber/warehouses/inventory
+                icon: icon-dashboard
+                permissions:
+                    - dashboards
+            reports:
+                label: jaber.warehouses::lang.plugin.reports
+                url: jaber/warehouses/reports
+                icon: icon-bar-chart
+                permissions:
+                    - reports
+
+

@@ -1,0 +1,10 @@
+name: 'jaber.hr::lang.controller.departments.departments'
+form: $/jaber/hr/models/department/fields.yaml
+modelClass: Jaber\Hr\Models\Department
+defaultRedirect: jaber/hr/departments
+create:
+    redirect: 'jaber/hr/departments/update/:id'
+    redirectClose: jaber/hr/departments
+update:
+    redirect: jaber/hr/departments
+    redirectClose: jaber/hr/departments

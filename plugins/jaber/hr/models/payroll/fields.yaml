@@ -1,0 +1,101 @@
+fields:
+        year:
+            label: 'jaber.hr::lang.plugin.years'
+            span: auto
+            type: relation 
+            select: name
+            placeholder: jaber.hr::lang.plugin.select
+        month_id:
+            label: 'jaber.hr::lang.plugin.months'
+            span: auto
+            type: dropdown
+            placeholder: jaber.hr::lang.plugin.select
+            dependsOn: year
+        center_id:
+            label: 'jaber.hr::lang.model.employee.center'
+            span: auto
+            type: dropdown
+            placeholder: jaber.hr::lang.plugin.select
+            comment: 'jaber.hr::lang.model.employee.comments_center'
+
+        employee_id:
+            label: 'jaber.hr::lang.model.payroll.employee'
+            span: auto
+            type: dropdown
+          
+            placeholder: jaber.hr::lang.plugin.select
+            comment: 'jaber.hr::lang.model.payroll.comments_employee'
+        status:
+            label: 'jaber.hr::lang.model.payroll.status'
+            span: auto
+            type: switch
+            comment: 'jaber.hr::lang.model.payroll.comments_status'
+tabs:
+    icons:
+        jaber.hr::lang.tabs.general: icon-folder
+        jaber.hr::lang.tabs.earnings: icon-dollar-sign
+        jaber.hr::lang.tabs.details: icon-info
+        jaber.centersmanagement::lang.models.center.log_changes: icon-edit
+
+    fields:    
+        basic_salary:
+            label: 'jaber.hr::lang.model.payroll.basic_salary'
+            span: auto
+            type: number
+            dependsOn: 
+                - employee_id
+                - month_id
+                - year
+            readOnly: true
+            tab: 'jaber.hr::lang.tabs.earnings'
+            comment: 'jaber.hr::lang.model.payroll.basic_salary'
+    
+        total_deduction:
+            label: 'jaber.hr::lang.model.payroll.total_deduction'
+            span: auto
+            type: number
+            dependsOn: 
+                - employee_id
+                - month_id
+                - year
+            readOnly: true
+            tab: 'jaber.hr::lang.tabs.earnings'
+            comment: 'jaber.hr::lang.model.payroll.comments_total_deduction'
+        total_reward:
+            label: 'jaber.hr::lang.model.payroll.total_reward'
+            span: auto
+            type: number
+            dependsOn: 
+                - employee_id
+                - month_id
+                - year
+            readOnly: true
+            tab: 'jaber.hr::lang.tabs.earnings'
+            comment: 'jaber.hr::lang.model.payroll.comments_total_reward'
+        net_salary:
+            label: 'jaber.hr::lang.model.payroll.net_salary'
+            span: auto
+            type: number
+            dependsOn: 
+                - employee_id
+                - month_id
+                - year
+            readOnly: true
+            tab: 'jaber.hr::lang.tabs.earnings'
+            comment: 'jaber.hr::lang.model.payroll.comments_net_salary'
+    
+        notes:
+            label: 'jaber.hr::lang.model.payroll.notes'
+            span: auto
+            type: textarea
+            tab: 'jaber.hr::lang.tabs.details'
+            comment: 'jaber.hr::lang.model.payroll.comments_notes'
+        _logbook@update:
+            type: jacob_logbook_log
+            limitPerPage: 10 
+            startPage: 1 
+            permissions: log_changes
+            tab: jaber.centersmanagement::lang.models.center.log_changes
+            showUndoChangesButton: true 
+            refreshFormAfterUndo: true 
+        

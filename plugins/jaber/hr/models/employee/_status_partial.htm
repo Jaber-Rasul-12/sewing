@@ -1,0 +1,20 @@
+<?php 
+$statusColors = [
+    'female' => '#007BFF', 
+    'male'   => '#28A745', 
+    'other'  => '#DC3545',
+];
+
+$statusText = trans('jaber.hr::lang.model.employee.' . $record->gender);
+$buttonColor = $statusColors[$record->gender] ?? '#6C757D'; 
+?>
+
+<?php if (isset($record->gender) && array_key_exists($record->gender, $statusColors)) { ?>
+    <button type="button" style="background: <?= $buttonColor ?>; color: white; padding: 8px 12px; border-radius: 5px; border: none; box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); ">
+        <?= $statusText ?>
+    </button>
+<?php } else { ?>
+    <button type="button" style="background: #6C757D; color: white; padding: 8px 12px; border-radius: 5px; border: none; box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);">
+        <?= trans('jaber.hr::lang.model.employee.unknown') ?>
+    </button>
+<?php } ?>

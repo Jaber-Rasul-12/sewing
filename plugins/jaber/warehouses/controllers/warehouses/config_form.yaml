@@ -1,0 +1,10 @@
+name: jaber.warehouses::lang.controllers.warehouses.warehouses
+form: $/jaber/warehouses/models/warehouse/fields.yaml
+modelClass: Jaber\Warehouses\Models\Warehouse
+defaultRedirect: jaber/warehouses/warehouses
+create:
+    redirect: 'jaber/warehouses/warehouses/update/:id'
+    redirectClose: jaber/warehouses/warehouses
+update:
+    redirect: jaber/warehouses/warehouses
+    redirectClose: jaber/warehouses/warehouses

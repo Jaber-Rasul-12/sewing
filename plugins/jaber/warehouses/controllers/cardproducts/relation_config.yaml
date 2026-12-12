@@ -1,0 +1,13 @@
+# ===================================
+#  Relation Behavior Config
+# ===================================
+units_card_products:
+    label: jaber.warehouses::lang.controllers.card_products.units
+    view:
+        list: $/jaber/warehouses/models/unitscardproduct/columns.yaml
+        toolbarButtons:
+            create: jaber.warehouses::lang.controllers.card_products.add_units
+            delete: jaber.warehouses::lang.controllers.card_products.remove_units
+    manage:
+        form: $/jaber/warehouses/models/unitscardproduct/fields.yaml
+        recordsPerPage: 10

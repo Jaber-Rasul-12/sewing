@@ -1,0 +1,10 @@
+name: jaber.warehouses::lang.controllers.product_categories.product_categories
+form: $/jaber/warehouses/models/productcategory/fields.yaml
+modelClass: Jaber\Warehouses\Models\ProductCategory
+defaultRedirect: jaber/warehouses/productcategories
+create:
+    redirect: 'jaber/warehouses/productcategories/update/:id'
+    redirectClose: jaber/warehouses/productcategories
+update:
+    redirect: jaber/warehouses/productcategories
+    redirectClose: jaber/warehouses/productcategories

@@ -1,0 +1,56 @@
+tabs:
+    icons:
+        jaber.hr::lang.tabs.general: icon-folder
+        jaber.hr::lang.tabs.details: icon-info
+        jaber.hr::lang.tabs.annual_leave: icon-calendar
+        jaber.hr::lang.tabs.notes: icon-info
+
+
+    fields:
+        name:
+            label: 'jaber.hr::lang.model.workshift.name'
+            span: auto
+            type: text
+            tab: 'jaber.hr::lang.tabs.general'
+            comment: 'jaber.hr::lang.model.workshift.comments_name'
+    
+        start_time:
+            label: 'jaber.hr::lang.model.workshift.start_time'
+            span: auto
+            type: datepicker
+            mode: time
+            tab: 'jaber.hr::lang.tabs.general'
+            comment: 'jaber.hr::lang.model.workshift.comments_start_time'
+    
+        end_time:
+            label: 'jaber.hr::lang.model.workshift.end_time'
+            span: auto
+            type: datepicker
+            mode: time
+            tab: 'jaber.hr::lang.tabs.general'
+            comment: 'jaber.hr::lang.model.workshift.comments_end_time'
+    
+        number_of_annual_leaves:
+            label: 'jaber.hr::lang.model.workshift.number_of_annual_leaves'
+            span: auto
+            type: number
+            tab: 'jaber.hr::lang.tabs.annual_leave'
+            comment: 'jaber.hr::lang.model.workshift.comments_number_of_annual_leaves'
+    
+        period:
+            label: 'jaber.hr::lang.model.workshift.period'
+            span: auto
+            type: dropdown
+            placeholder: jaber.hr::lang.plugin.select
+            tab: 'jaber.hr::lang.tabs.details'
+            comment: 'jaber.hr::lang.model.workshift.comments_period'
+            options:
+                morning: jaber.hr::lang.model.workshift.morning
+                evening: jaber.hr::lang.model.workshift.evening
+    
+        notes:
+            label: 'jaber.hr::lang.model.workshift.notes'
+            span: auto
+            type: textarea
+            tab: 'jaber.hr::lang.tabs.notes'
+            comment: 'jaber.hr::lang.model.workshift.comments_notes'

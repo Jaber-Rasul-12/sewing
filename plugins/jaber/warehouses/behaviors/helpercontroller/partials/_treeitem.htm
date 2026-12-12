@@ -1,0 +1,35 @@
+<a id="main_tree_name" data-control="popup" data-handler="onPreviewTree" data-request-data="id: <?= e($node->id) ?>" data-ajax="poppinformation.htm" data-size="large" href="javascript:;">
+
+    <code style="color:  <?php echo $node->warehouse->level == 'damaged' ? '#775FBF' : 'green'; ?>;">
+    <button type="button" style="background-color: <?php echo $node->warehouse->level == 'damaged' ? '#775FBF' : 'green'; ?>;color: white!important;" class="btn btn-default btn-xs">
+<?php echo $node->warehouse->level == 'damaged' ? trans('jaber.warehouses::lang.models.warehouse.damaged') : trans('jaber.warehouses::lang.models.warehouse.basic');  ?>
+</button>
+        <i class="<?php echo $node->icons; ?>"></i> <?php echo $node->name ?> <?= $this->makePartial('$/jaber/warehouses/behaviors/helpercontroller/partials/_calculate.htm', ['node' => $node]) ?>
+    </code>
+
+</a>
+<?php if ($node->children) : ?>
+    <ul>
+        <?php foreach ($node->children as $childNode) : ?>
+            <li style="display: none;">
+                <?= $this->makePartial('$/jaber/warehouses/behaviors/helpercontroller/partials/_treeitem.htm', ['node' => $childNode]) ?>
+            </li>
+        <?php endforeach ?>
+    </ul>
+<?php endif ?>
+<!-- input_details
+from_transfares
+to_transfares
+output_details -->
+<script>
+    $(document).ready(function() {
+        // Loop through each 'li' element within the '.tree' class
+        $('.tree li').each(function(index) {
+            // Apply a delay to each 'li' based on its index
+            // Use index * 200 milliseconds delay for a staggered effect
+            $(this).delay(200 * index)
+                // Use slideDown to gradually reveal each 'li' with a duration of 3000 milliseconds (3 seconds)
+                .slideDown(3000);
+        });
+    });
+</script>

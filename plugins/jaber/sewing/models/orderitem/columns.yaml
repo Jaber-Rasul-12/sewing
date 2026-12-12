@@ -10,8 +10,6 @@ columns:
         label: 'jaber.sewing::lang.model.orderitem.unit'
         relation: unit
         select: name
-    purchase[FullQualityName]:
-        label: 'jaber.sewing::lang.model.orderitem.purchase'
     quantity:
         label: 'jaber.sewing::lang.model.orderitem.quantity'
         type: number

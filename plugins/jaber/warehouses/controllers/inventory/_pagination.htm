@@ -1,0 +1,19 @@
+<div class="inv-pager">
+    <span class="inv-pager__text">
+        صفحة <?= $warehouses->currentPage() ?> من <?= $warehouses->lastPage() ?>
+    </span>
+    <div class="inv-pager__controls">
+        <button class="inv-pager__btn"
+            data-request="onPaginate"
+            data-request-data="page: <?= $warehouses->currentPage() - 1 ?>"
+            <?= $warehouses->currentPage() == 1 ? 'disabled' : '' ?>>
+            <i class="icon-chevron-right"></i>
+        </button>
+        <button class="inv-pager__btn"
+            data-request="onPaginate"
+            data-request-data="page: <?= $warehouses->currentPage() + 1 ?>"
+            <?= $warehouses->currentPage() == $warehouses->lastPage() ? 'disabled' : '' ?>>
+            <i class="icon-chevron-left"></i>
+        </button>
+    </div>
+</div>

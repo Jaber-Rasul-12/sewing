@@ -1,0 +1,67 @@
+columns:
+    id:
+        label: jaber.centersmanagement::lang.models.center.id
+        type: number
+        
+    name:
+        label: jaber.centersmanagement::lang.models.center.name
+        type: text
+        searchable: true
+    jaber-list-revision-history:
+        label: jaber.centersmanagement::lang.models.center.old_changes
+        span: auto
+        permissions: old_changes_center
+        type: jaber-list-revision-history
+        searchable: false
+        sortable: false
+        
+    parent[name]:
+        label: jaber.centersmanagement::lang.models.center.parent
+    code:
+        label: jaber.centersmanagement::lang.models.center.code
+        type: text
+        searchable: true
+    user[fullName]:
+        label: jaber.centersmanagement::lang.models.center.user
+        permissions: center_permision_user
+    email:
+        label: jaber.centersmanagement::lang.models.center.email
+        type: text
+        searchable: true
+    status:
+        label: jaber.centersmanagement::lang.models.center.status
+        type: jaber-list-switch
+        icon: true
+        permissions: active_center
+        text-color: true
+        font-size: 20
+        titleTrue: 'jaber.centersmanagement::lang.models.center.unpublish_item' 
+        titleFalse: 'jaber.centersmanagement::lang.models.center.publish_item' 
+    phone:
+        label: jaber.centersmanagement::lang.models.center.phone
+        type: text
+        cssClass: 'bg-dark'
+    address:
+        label: jaber.centersmanagement::lang.models.center.address
+        type: text
+    poster:
+        label: jaber.centersmanagement::lang.models.center.image
+        type: image
+        sortable: false
+        width: 50
+        height: 50
+        options:
+            quality: 80
+    country[nameTranslate]:
+        label: jaber.centersmanagement::lang.models.center.country
+    state[nameTranslate]:
+        label: jaber.centersmanagement::lang.models.center.state
+    created_at:
+        label: jaber.centersmanagement::lang.models.center.created_at
+        type: datetime
+    updated_at:
+        label: jaber.centersmanagement::lang.models.center.updated_at
+        type: datetime
+    deleted_at:
+        label: jaber.centersmanagement::lang.models.center.deleted_at
+        type: datetime

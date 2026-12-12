@@ -1,0 +1,76 @@
+plugin:
+    name: 'jaber.centersmanagement::lang.plugin.name'
+    description: 'jaber.centersmanagement::lang.plugin.description'
+    author: jaber
+    icon: oc-icon-adjust
+    homepage: ''
+permissions:
+    'Centers Management':
+        tab: 'jaber.centersmanagement::lang.plugin.centersmanagement'
+        label: 'jaber.centersmanagement::lang.plugin.centersmanagement'
+    'Centers Management Country':
+        tab: 'jaber.centersmanagement::lang.plugin.centersmanagement'
+        label: 'jaber.centersmanagement::lang.plugin.centersmanagementcountry'
+    'Centers Management City':
+        tab: 'jaber.centersmanagement::lang.plugin.centersmanagement'
+        label: 'jaber.centersmanagement::lang.plugin.centersmanagementcity'
+    'Centers Management Center':
+        tab: 'jaber.centersmanagement::lang.plugin.centersmanagement'
+        label: 'jaber.centersmanagement::lang.plugin.centersmanagementcenter'
+    'active_center':
+        tab: 'jaber.centersmanagement::lang.plugin.centersmanagement'
+        label: 'jaber.centersmanagement::lang.plugin.active_center'
+    'delete_center':
+        tab: 'jaber.centersmanagement::lang.plugin.centersmanagement'
+        label: 'jaber.centersmanagement::lang.plugin.delete_center'
+    'show_trashed':
+        tab: 'jaber.centersmanagement::lang.plugin.centersmanagement'
+        label: 'jaber.centersmanagement::lang.plugin.show_trashed'
+    'forece_delete_center':
+        tab: 'jaber.centersmanagement::lang.plugin.centersmanagement'
+        label: 'jaber.centersmanagement::lang.plugin.forece_delete_center'
+    'restore_center':
+        tab: 'jaber.centersmanagement::lang.plugin.centersmanagement'
+        label: 'jaber.centersmanagement::lang.plugin.restore_center'
+    'create_center':
+        tab: 'jaber.centersmanagement::lang.plugin.centersmanagement'
+        label: 'jaber.centersmanagement::lang.plugin.create_center'
+    'update_center':
+        tab: 'jaber.centersmanagement::lang.plugin.centersmanagement'
+        label: 'jaber.centersmanagement::lang.plugin.update_center'
+    'all_center':
+        tab: 'jaber.centersmanagement::lang.plugin.centersmanagement'
+        label: 'jaber.centersmanagement::lang.plugin.all_center'
+    'center_permision_user':
+        tab: 'jaber.centersmanagement::lang.plugin.centersmanagement'
+        label: 'jaber.centersmanagement::lang.plugin.user_center'
+    'old_changes_center':
+        tab: 'jaber.centersmanagement::lang.plugin.centersmanagement'
+        label: 'jaber.centersmanagement::lang.plugin.old_changes_center'
+    'backend_all_user':
+        label: 'jaber.centersmanagement::lang.plugin.all_user'
+        tab:    'system::lang.permissions.name'
+
+navigation:
+    CentersManagement:
+        label: 'jaber.centersmanagement::lang.plugin.centersmanagement'
+        url: jaber/centersmanagement/centers
+        icon: icon-hospital
+        iconSvg: plugins/jaber/centersmanagement/assets/images/home.png
+        permissions:
+            - 'Centers Management'
+        sideMenu:
+            Country_City:
+                label: jaber.centersmanagement::lang.plugin.locations
+                url: winter/location/locations
+                icon: icon-globe
+                counter: ['Jaber\CentersManagement\Classes\SideMenuCounterService', 'getCountryMenuCount']
+                permissions:
+                    - 'Centers Management Country'
+            Centers:
+                label: jaber.centersmanagement::lang.plugin.centers
+                url: jaber/centersmanagement/centers
+                icon: icon-home
+                counter: ['Jaber\CentersManagement\Classes\SideMenuCounterService', 'getCenterMenuCount']
+                permissions:
+                    - 'Centers Management'

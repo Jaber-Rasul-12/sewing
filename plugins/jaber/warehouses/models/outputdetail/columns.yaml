@@ -1,0 +1,42 @@
+columns:
+    id:
+        label: jaber.warehouses::lang.models.outputdetail.id
+        type: number
+    warehouse:
+        label: jaber.warehouses::lang.models.outputdetail.warehouse
+        relation: warehouse
+        select: name
+    status:
+        label: jaber.warehouses::lang.models.outputdetail.status
+        type: jaber-list-switch
+        icon: false
+        text-color: true
+        font-size: 25
+        textTrue: jaber.warehouses::lang.models.outputdetail.open
+        textFalse: jaber.warehouses::lang.models.outputdetail.closed
+        request: none
+    card_product[FullQualityName]:
+        label: jaber.warehouses::lang.models.outputdetail.card_product
+    user[fullName]:
+        label: jaber.warehouses::lang.models.outputdetail.user
+        permissions: outputdetail_permision_user
+    zone:
+        label: jaber.warehouses::lang.models.outputdetail.zone
+        relation: zone
+        select: name
+    unit:
+        label: jaber.warehouses::lang.models.outputdetail.unit
+        relation: unit
+        select: name
+    quantity:
+        label: jaber.warehouses::lang.models.outputdetail.quantity
+        type: text
+    price:
+        label: jaber.warehouses::lang.models.outputdetail.price
+        type: number
+    created_at:
+        label: jaber.warehouses::lang.models.outputdetail.created_at
+        type: datetime
+    updated_at:
+        label: jaber.warehouses::lang.models.outputdetail.updated_at
+        type: datetime

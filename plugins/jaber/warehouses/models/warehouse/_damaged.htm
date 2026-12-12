@@ -1,0 +1,6 @@
+<?php if(isset($record->level)){ ?> 
+<button type="button" style="background-color: <?php echo $record->level == 'damaged' ? '#775FBF' : 'green'; ?>; color: white; padding: 10px;" class="btn btn-default btn-xs">
+<?php echo $record->level == 'damaged' ? trans('jaber.warehouses::lang.models.warehouse.damaged') : trans('jaber.warehouses::lang.models.warehouse.basic');  ?>
+</button>
+
+<?php } ?>

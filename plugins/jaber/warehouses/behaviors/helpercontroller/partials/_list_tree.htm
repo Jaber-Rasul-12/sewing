@@ -1,0 +1,20 @@
+<div class="layout-row" >
+    <div class="toolbar-widget list-header" id="Toolbar-listToolbar">
+        <figure>
+            <figcaption class="text-center font-italic font-weight-bold" style="font-size: large; color: #1681ba;"><i class="icon-tree"></i><?= e(trans('jaber.warehouses::lang.behaviors.helpercontroller.onrendertreelist.tree')) ?></figcaption>
+            <ul class="tree">
+               
+                <?php foreach ($nestedTree as $node) : ?>
+                    
+                    <h3 style="color: #333;"><?php echo $node->warehouse->name; ?></h3> 
+                    <li style="width: 100%!important; display:  inline-block">
+                        
+                        <?= $this->makePartial('$/jaber/warehouses/behaviors/helpercontroller/partials/_treeitem.htm', ['node' => $node]) ?>
+                    </li>
+                    <hr>
+                <?php endforeach ?>
+            </ul>
+        </figure>
+
+    </div>
+</div>

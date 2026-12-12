@@ -5,10 +5,11 @@ use BackendMenu;
 
 class SewingModels extends Controller
 {
-    public $implement = [        'Backend\Behaviors\ListController',        'Backend\Behaviors\FormController'    ];
+    public $implement = [        'Backend\Behaviors\ListController',        'Backend\Behaviors\FormController'  , \Backend\Behaviors\RelationController::class,   ];
     
     public $listConfig = 'config_list.yaml';
     public $formConfig = 'config_form.yaml';
+     public $relationConfig = 'relation_config.yaml';
 
     public $requiredPermissions = [
         'sewing_models' 
@@ -34,6 +35,26 @@ class SewingModels extends Controller
             } else {
                 return "jaber/sewing/sewingmodels/update/$model->id";
             }
+        }
+    }
+
+     public function relationExtendRefreshResults($field)
+    {
+
+        if (($field == 'orderItems') ) {
+            $model = $this->formGetModel();
+            if (!$model || ($model->type == 'SewingModel' && !$model->exists)) {
+                return ['#result' => 'Error: Model not found!'];
+            }
+            $model->reloadRelations('orderItems');
+
+            $total = $model->orderItems->sum('total');
+
+            $result =  "<span style='color: black;'>" . trans('jaber.sewing::lang.plugin.total_price') . " :  </span>" . $total . ' ' . ' $ ';
+
+            return [
+                '#budget_amount_spent' => $result
+            ];
         }
     }
 }

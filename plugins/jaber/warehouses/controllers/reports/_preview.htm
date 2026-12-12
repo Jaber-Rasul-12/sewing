@@ -1,0 +1,147 @@
+<?= $this->makePartial('setting_print') ?>
+
+<?php
+
+use Jaber\Warehouses\Classes\UnitConversionHelper;
+
+$check = true;
+?>
+
+<?php if (isset($inputs) && !empty($inputs)) {
+    $check = false;
+    if (isset($outputs) && !empty($outputs)) { ?>
+        <?= $this->makePartial('header_chart', ['from_date' => $from_date, 'to_date' => $to_date, 'full_name_user' => $full_name_user, 'inputs_reports_count' => $inputs->count(), 'outputs_reports_count' => $outputs->count()]) ?>
+    <?php } else { ?>
+        <?= $this->makePartial('header_chart', ['from_date' => $from_date, 'to_date' => $to_date, 'full_name_user' => $full_name_user]) ?>
+    <?php } ?>
+    <p class="flash-message static success" style="font-size: large;">
+        <?= e(trans('jaber.warehouses::lang.controllers.reports.inputs_reports')) ?>
+    </p>
+
+    <div class="control-list">
+        <table class="table data">
+            <thead>
+                <tr>
+                    <th><a><?= e(trans('jaber.warehouses::lang.controllers.reports.report_input_name')) ?></a></th>
+                    <th><a><?= e(trans('jaber.warehouses::lang.controllers.reports.uuid')) ?></a></th>
+                    <th class="text-center"><a><?= e(trans('jaber.warehouses::lang.controllers.reports.report_input_details')) ?></a></th>
+                </tr>
+            </thead>
+            <tbody>
+                <?php foreach ($inputs as $input) { ?>
+                    <tr>
+                        <td><?php echo $input->name; ?></td>
+                        <td><?php echo $input->uuid; ?></td>
+                        <td>
+                            <div class="control-list">
+                                <table class="table data">
+                                    <thead>
+                                        <tr>
+                                            <th><a><?= e(trans('jaber.warehouses::lang.controllers.reports.card_product')) ?></a></th>
+                                            <th><a><?= e(trans('jaber.warehouses::lang.controllers.reports.supplier')) ?></a></th>
+                                            <th><span><?= e(trans('jaber.warehouses::lang.controllers.reports.zone')) ?></span></th>
+                                            <th><span><?= e(trans('jaber.warehouses::lang.controllers.reports.unit')) ?></span></th>
+                                            <th><span><?= e(trans('jaber.warehouses::lang.controllers.reports.quantity')) ?></span></th>
+                                            <th><span><?= e(trans('jaber.warehouses::lang.controllers.reports.units')) ?></span></th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <?php foreach ($input->input_details as $input_detail) { ?>
+                                            <tr>
+                                                <td><?php echo $input_detail->card_product->FullQualityName ?></td>
+                                                <td><?php echo isset($input_detail->supplier->name) ? $input_detail->supplier->name : ''; ?></td>
+                                                <td><?php echo $input_detail->zone->name ?></td>
+                                                <td><?php echo $input_detail->unit->name ?></td>
+                                                <td><?php echo $input_detail->quantity ?></td>
+                                                <td><?php
+                                                    $helperClass = new UnitConversionHelper();
+                                                    $units = $helperClass->calculateUnitQuantities($input_detail, withOutput: false); ?>
+                                                    <?php
+                                                    foreach ($units as $unit) { ?>
+                                                        <button style="background-image: linear-gradient(#34495e, rgb(185, 181, 181));margin: 2px; color: white; " class="btn btn-default btn-xs">
+                                                            <?php echo $unit['name']; ?> <span class="f-right"><?php echo $unit['quantity'] . ' ' . $unit['short_name']; ?>
+                                                        </button>
+
+                                                    <?php } ?>
+                                                </td>
+                                            </tr>
+                                        <?php } ?>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </td>
+                    </tr>
+                <?php } ?>
+            </tbody>
+        </table>
+    </div>
+
+<?php } ?>
+
+
+<?php if (isset($outputs) && !empty($outputs)) {
+    if ($check) { ?>
+        <?= $this->makePartial('header_chart', ['from_date' => $from_date, 'to_date' => $to_date, 'full_name_user' => $full_name_user]) ?>
+    <?php }
+    ?>
+    <p class="flash-message static error" style="font-size: large;">
+        <?= e(trans('jaber.warehouses::lang.controllers.reports.outputs_reports')) ?>
+    </p>
+
+    <div class="control-list">
+        <table class="table data">
+            <thead>
+                <tr>
+                    <th><a><?= e(trans('jaber.warehouses::lang.controllers.reports.report_output_name')) ?></a></th>
+                    <th><a><?= e(trans('jaber.warehouses::lang.controllers.reports.uuid')) ?></a></th>
+                    <th class="text-center"><a><?= e(trans('jaber.warehouses::lang.controllers.reports.report_output_details')) ?></a></th>
+                </tr>
+            </thead>
+            <tbody>
+                <?php foreach ($outputs as $output) { ?>
+                    <tr>
+                        <td><?php echo $output->name; ?></td>
+                        <td><?php echo $output->uuid; ?></td>
+                        <td>
+                            <div class="control-list">
+                                <table class="table data">
+                                    <thead>
+                                        <tr>
+                                            <th><a><?= e(trans('jaber.warehouses::lang.controllers.reports.card_product')) ?></a></th>
+                                            <th><span><?= e(trans('jaber.warehouses::lang.controllers.reports.zone')) ?></span></th>
+                                            <th><span><?= e(trans('jaber.warehouses::lang.controllers.reports.unit')) ?></span></th>
+                                            <th><span><?= e(trans('jaber.warehouses::lang.controllers.reports.quantity')) ?></span></th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <?php foreach ($output->output_details as $output_detail) { ?>
+                                            <tr>
+                                                <td><?php echo $output_detail->card_product->FullQualityName ?></td>
+                                                <td><?php echo $output_detail->zone->name ?></td>
+                                                <td><?php echo $output_detail->unit->name ?></td>
+                                                <td><?php echo $output_detail->quantity ?></td>
+                                            </tr>
+                                        <?php } ?>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </td>
+                    </tr>
+                <?php } ?>
+            </tbody>
+        </table>
+    </div>
+<?php } ?>
+
+
+<?= $this->makePartial('signature_print') ?>
+<p>
+    <a href="<?= Backend::url('jaber/warehouses/reports') ?>" class="btn btn-default wn-icon-chevron-left">
+        <?= e(trans('backend::lang.form.return_to_list')) ?>
+    </a>
+</p>
+
+<div class="stripe-loading-indicator loaded" id="idLoaded">
+    <div class="stripe"></div>
+    <div class="stripe-loaded"></div>
+</div>

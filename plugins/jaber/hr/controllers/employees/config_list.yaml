@@ -1,0 +1,13 @@
+list: $/jaber/hr/models/employee/columns.yaml
+modelClass: Jaber\Hr\Models\Employee
+title: 'jaber.hr::lang.controller.employees.employees'
+noRecordsMessage: 'backend::lang.list.no_records'
+showSetup: true
+showCheckboxes: true
+recordsPerPage: 20
+toolbar:
+    buttons: list_toolbar
+    search:
+        prompt: 'backend::lang.list.search_prompt'
+recordUrl: 'jaber/hr/employees/update/:id'
+filter: config_filter.yaml

@@ -11,10 +11,10 @@ class Unit extends Model
 {
     use \Winter\Storm\Database\Traits\Validation;
         use LogChanges;
-  public $logBookModelName = 'jaber.sewing::lang.plugin.categories';
+  public $logBookModelName = 'jaber.sewing::lang.plugin.units';
   public static function changeLogBookDisplayColumn($column)
   {
-    return 'jaber.sewing::lang.model.category.' . $column;
+    return 'jaber.sewing::lang.model.unit.' . $column;
   }
   
 
@@ -41,8 +41,14 @@ class Unit extends Model
         'purchases' => [
             \Jaber\Sewing\Models\Purchase::class,
             'key' => 'unit_id',
-        ]
+        ],
+                'orderItems' => [
+            \Jaber\Sewing\Models\OrderItem::class,
+            'key' => 'unit_id',
+        ],
     ];
+
+
 
     public $belongsToMany = [
         'materials' => ['Jaber\Sewing\Models\Material', 'table' => 'jaber_sewing_units_materials']

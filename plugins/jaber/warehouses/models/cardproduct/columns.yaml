@@ -1,0 +1,49 @@
+columns:
+    id:
+        label: jaber.warehouses::lang.models.card_product.id
+        type: number
+    qr_image: 
+        label: jaber.warehouses::lang.models.card_product.qrcode 
+        type: qrcode
+        modelName: CardProduct
+        size: 75
+        background: [255, 255 ,255]
+        style: square
+        sortable: false
+    warehouse:
+        label: jaber.warehouses::lang.models.card_product.warehouse
+        relation: warehouse
+        select: name
+    information_key_value:
+        label: jaber.warehouses::lang.models.card_product.information
+        type: text
+        searchable: false
+        sortable: false
+    product:
+        label: jaber.warehouses::lang.models.card_product.product
+        relation: product
+        select: name
+    product_category:
+        label: jaber.warehouses::lang.models.card_product.product_category
+        relation: product_category
+        select: name
+    status_units:
+        label: jaber.warehouses::lang.models.card_product.units
+        span: auto
+        type: partial
+        clickable: false
+        path: ~/plugins/jaber/warehouses/models/cardproduct/_units.htm
+        searchable: false
+        sortable: false
+    status:
+        label: jaber.warehouses::lang.models.card_product.status
+        type: switch
+    level:
+        label: jaber.warehouses::lang.models.card_product.level
+        type: text
+    created_at:
+        label: jaber.warehouses::lang.models.card_product.created_at
+        type: datetime
+    updated_at:
+        label: jaber.warehouses::lang.models.card_product.updated_at
+        type: datetime

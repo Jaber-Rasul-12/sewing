@@ -1,0 +1,40 @@
+fields:
+    icons:
+        type: dropdown
+        label: jaber.warehouses::lang.models.zone.icons
+        context: ['create' , 'update']
+        span: auto
+        options:
+            icon-house-user: [jaber.warehouses::lang.models.zone.house, icon-house-user]
+            icon-building: [jaber.warehouses::lang.models.zone.building, icon-building]
+            icon-warehouse: [jaber.warehouses::lang.models.zone.warehouse, icon-warehouse]
+            icon-house-flood-water: [jaber.warehouses::lang.models.zone.floor, icon-house-flood-water]
+            icon-person-booth: [jaber.warehouses::lang.models.zone.room, icon-person-booth]
+            icon-table: [jaber.warehouses::lang.models.zone.table, icon-table]
+        comment: jaber.warehouses::lang.models.zone.comment_icons
+    name:
+        label: jaber.warehouses::lang.models.zone.name
+        span: auto
+        type: text
+        comment: jaber.warehouses::lang.models.zone.comment_name
+    warehouse:
+        label: 'jaber.warehouses::lang.models.zone.warehouse'
+        span: auto
+        type: relation
+        select: name
+        placeholder: 'jaber.warehouses::lang.models.zone.root'
+        comment: jaber.warehouses::lang.models.zone.comment_warehouse
+    parent_id:
+        label: 'jaber.warehouses::lang.models.zone.parent'
+        span: auto
+        type: dropdown
+        dependsOn: warehouse
+        select: name
+        default: null
+        placeholder: 'jaber.warehouses::lang.models.zone.root'
+        comment: jaber.warehouses::lang.models.zone.comment_parent
+    description:
+        label: jaber.warehouses::lang.models.zone.description
+        span: auto
+        type: textarea
+        comment: jaber.warehouses::lang.models.zone.comment_description

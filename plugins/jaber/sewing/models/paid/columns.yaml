@@ -1,0 +1,13 @@
+columns:
+    id:
+        label: 'jaber.sewing::lang.model.paid.id'
+        type: number
+    amount:
+        label: 'jaber.sewing::lang.model.paid.amount'
+        type: text
+    created_at:
+        label: 'jaber.sewing::lang.model.paid.created_at'
+        type: datetime
+    updated_at:
+        label: 'jaber.sewing::lang.model.paid.updated_at'
+        type: datetime

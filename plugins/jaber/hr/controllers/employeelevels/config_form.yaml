@@ -1,0 +1,10 @@
+name: 'jaber.hr::lang.controller.employeelevels.employeelevels'
+form: $/jaber/hr/models/employeelevel/fields.yaml
+modelClass: Jaber\Hr\Models\EmployeeLevel
+defaultRedirect: jaber/hr/employeelevels
+create:
+    redirect: 'jaber/hr/employeelevels/update/:id'
+    redirectClose: jaber/hr/employeelevels
+update:
+    redirect: jaber/hr/employeelevels
+    redirectClose: jaber/hr/employeelevels

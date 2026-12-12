@@ -1,0 +1,10 @@
+name: jaber.warehouses::lang.controllers.reportoutputs.reportoutputs
+form: $/jaber/warehouses/models/reportoutput/fields.yaml
+modelClass: Jaber\Warehouses\Models\ReportOutput
+defaultRedirect: jaber/warehouses/reportoutputs
+create:
+    redirect: 'jaber/warehouses/reportoutputs/update/:id'
+    redirectClose: jaber/warehouses/reportoutputs
+update:
+    redirect: jaber/warehouses/reportoutputs
+    redirectClose: jaber/warehouses/reportoutputs

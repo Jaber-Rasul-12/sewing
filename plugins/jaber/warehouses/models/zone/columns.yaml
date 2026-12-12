@@ -1,0 +1,39 @@
+columns:
+    id:
+        label: jaber.warehouses::lang.models.zone.id
+        type: number
+    name:
+        label: jaber.warehouses::lang.models.zone.name
+        type: text
+        searchable: true
+    parent:
+        label: jaber.warehouses::lang.models.zone.parent
+        relation: parent
+        select: name
+    status_icons:
+        label: jaber.warehouses::lang.models.zone.icons
+        span: auto
+        type: partial
+        path: ~/plugins/jaber/warehouses/models/zone/_icons.htm
+        searchable: false
+        sortable: false
+    warehouse:  
+        label: jaber.warehouses::lang.models.zone.warehouse
+        relation: warehouse
+        select: name
+    jaber-list-revision-history:
+        label: jaber.warehouses::lang.models.zone.old_changes
+        span: auto
+        permissions: old_changes_warehouses
+        type: jaber-list-revision-history
+        searchable: false
+        sortable: false
+    description:
+        label: jaber.warehouses::lang.models.zone.description
+        type: text
+    created_at:
+        label: jaber.warehouses::lang.models.zone.created_at
+        type: datetime
+    updated_at:
+        label: jaber.warehouses::lang.models.zone.updated_at
+        type: datetime

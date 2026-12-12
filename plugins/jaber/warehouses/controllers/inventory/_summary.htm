@@ -1,0 +1,41 @@
+<div class="inv-summary">
+    <div class="inv-stat-card">
+        <div class="inv-stat-card__icon inv-stat-card__icon--indigo">
+            <i class="icon-warehouse"></i>
+        </div>
+        <div>
+            <p class="inv-stat-card__label">المستودعات</p>
+            <p class="inv-stat-card__value"><?= $summary['warehouses'] ?></p>
+        </div>
+    </div>
+
+    <div class="inv-stat-card">
+        <div class="inv-stat-card__icon inv-stat-card__icon--blue">
+            <i class="icon-boxes-stacked"></i>
+        </div>
+        <div>
+            <p class="inv-stat-card__label">المنتجات</p>
+            <p class="inv-stat-card__value"><?= $summary['products'] ?></p>
+        </div>
+    </div>
+
+    <div class="inv-stat-card">
+        <div class="inv-stat-card__icon inv-stat-card__icon--green">
+            <i class="icon-cubes-stacked"></i>
+        </div>
+        <div>
+            <p class="inv-stat-card__label">الوحدات</p>
+            <p class="inv-stat-card__value"><?= $summary['units'] ?></p>
+        </div>
+    </div>
+
+    <div class="inv-stat-card <?= $summary['low'] > 0 ? 'is-danger' : '' ?>">
+        <div class="inv-stat-card__icon inv-stat-card__icon--rose">
+            <i class="icon-triangle-exclamation"></i>
+        </div>
+        <div>
+            <p class="inv-stat-card__label">مخزون منخفض</p>
+            <p class="inv-stat-card__value"><?= $summary['low'] ?></p>
+        </div>
+    </div>
+</div>

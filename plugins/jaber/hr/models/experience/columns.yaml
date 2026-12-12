@@ -1,0 +1,38 @@
+columns:
+    id:
+        label: 'jaber.hr::lang.model.experience.id'
+        type: number
+    employee[fullQualityName]:
+        label: 'jaber.hr::lang.model.experience.employee'
+    organization_name:
+        label: 'jaber.hr::lang.model.experience.organization_name'
+        type: text
+        searchable: true
+    designation:
+        label: 'jaber.hr::lang.model.experience.designation'
+        type: text
+        searchable: true
+    from_date:
+        label: 'jaber.hr::lang.model.experience.from_date'
+        type: text
+    user[fullName]:
+        label: jaber.centersmanagement::lang.models.center.user
+        permissions: center_permision_user
+    to_date:
+        label: 'jaber.hr::lang.model.experience.to_date'
+        type: text
+    skill:
+        label: 'jaber.hr::lang.model.experience.skill'
+        type: text
+    responsibility:
+        label: 'jaber.hr::lang.model.experience.responsibility'
+        type: text
+    notes:
+        label: 'jaber.hr::lang.model.experience.notes'
+        type: text
+    created_at:
+        label: 'jaber.hr::lang.model.experience.created_at'
+        type: datetime
+    updated_at:
+        label: 'jaber.hr::lang.model.experience.updated_at'
+        type: datetime

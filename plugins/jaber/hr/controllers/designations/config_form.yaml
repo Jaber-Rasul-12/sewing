@@ -1,0 +1,10 @@
+name: 'jaber.hr::lang.controller.designations.designations'
+form: $/jaber/hr/models/designation/fields.yaml
+modelClass: Jaber\Hr\Models\Designation
+defaultRedirect: jaber/hr/designations
+create:
+    redirect: 'jaber/hr/designations/update/:id'
+    redirectClose: jaber/hr/designations
+update:
+    redirect: jaber/hr/designations
+    redirectClose: jaber/hr/designations

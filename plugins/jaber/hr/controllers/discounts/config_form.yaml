@@ -1,0 +1,10 @@
+name: 'jaber.hr::lang.controller.discounts.discounts'
+form: $/jaber/hr/models/discount/fields.yaml
+modelClass: Jaber\Hr\Models\Discount
+defaultRedirect: jaber/hr/discounts
+create:
+    redirect: 'jaber/hr/discounts/update/:id'
+    redirectClose: jaber/hr/discounts
+update:
+    redirect: jaber/hr/discounts
+    redirectClose: jaber/hr/discounts

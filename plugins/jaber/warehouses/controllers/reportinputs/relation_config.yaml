@@ -1,0 +1,14 @@
+# ===================================
+#  Relation Behavior Config
+# ===================================
+input_details:
+    label: jaber.warehouses::lang.controllers.reportinputs.input_details
+    view:
+        list: $/jaber/warehouses/models/inputdetail/columns.yaml
+        toolbarButtons:
+            create: jaber.warehouses::lang.controllers.reportinputs.add_inputs
+            delete: jaber.warehouses::lang.controllers.reportinputs.remove_inputs
+        
+    manage:
+        form: $/jaber/warehouses/models/inputdetail/fields.yaml
+        recordsPerPage: 10

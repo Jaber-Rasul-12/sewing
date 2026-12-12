@@ -36,10 +36,30 @@ fields:
         label: 'jaber.sewing::lang.model.order.total'
         span: auto
         type: number
-    orderItems:
-        label: 'jaber.sewing::lang.plugin.order_items'
-        type: relationmanager
+    total_price: 
+        label: 'jaber.sewing::lang.model.order.total_price'
+        span: auto
+        type: number
+        dependsOn: 
+            -  model
+            -  total
+
+    selling_price: 
+        label: 'jaber.sewing::lang.model.order.selling_price'
+        span: auto
+        type: number
+
+            
+    result:
+        type: partial
+        path: result_manager
         context: ['update', 'preview']
+    paids:
+        label: 'jaber.sewing::lang.plugin.paids'
+        type: relationmanager
+        span: auto
+        context: ['update', 'preview']
+
     _logbook@update:
             type: jacob_logbook_log
             limitPerPage: 10 

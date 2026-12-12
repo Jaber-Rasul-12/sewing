@@ -1,0 +1,12 @@
+<?php if (empty($products)): ?>
+    <div class="inv-empty">
+        <i class="icon-box-open"></i>
+        <p>No products found</p>
+    </div>
+<?php else: ?>
+    <div class="inv-grid">
+        <?php foreach ($products as $product): ?>
+            <?= $this->makePartial('product_row', ['product' => $product, 'mode' => 'grid']) ?>
+        <?php endforeach; ?>
+    </div>
+<?php endif; ?>

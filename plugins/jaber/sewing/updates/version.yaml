@@ -36,3 +36,6 @@
 1.0.13:
     - 'Created table jaber_sewing_expenses'
     - builder_table_create_jaber_sewing_expenses.php
+1.0.14:
+    - 'Created table jaber_sewing_paids'
+    - builder_table_create_jaber_sewing_paids.php

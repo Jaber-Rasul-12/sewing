@@ -1,0 +1,12 @@
+title: jaber.centersmanagement::lang.controllers.centers.centers
+modelClass: Jaber\CentersManagement\Models\Center
+list: $/jaber/centersmanagement/models/center/columns.yaml
+noRecordsMessage: 'backend::lang.list.no_records'
+recordsPerPage: 20
+showSetup: true
+showCheckboxes: true
+toolbar:
+    buttons: list_toolbar_trashed
+    search:
+        prompt: 'backend::lang.list.search_prompt'
+

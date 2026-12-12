@@ -12,10 +12,10 @@ class Customer extends Model
     use \Winter\Storm\Database\Traits\Validation;
     
         use LogChanges;
-  public $logBookModelName = 'jaber.sewing::lang.plugin.categories';
+  public $logBookModelName = 'jaber.sewing::lang.plugin.customers';
   public static function changeLogBookDisplayColumn($column)
   {
-    return 'jaber.sewing::lang.model.category.' . $column;
+    return 'jaber.sewing::lang.model.customer.' . $column;
   }
 
 
@@ -28,11 +28,18 @@ class Customer extends Model
      * @var array Validation rules
      */
     public $rules = [
-            'name'    => 'required|string|min:3|max:150',
+        'name'    => 'required|string|min:3|max:150',
         'phone'   => 'required|string|min:7|max:30|unique:jaber_sewing_customers,phone',
         'address' => 'nullable|string|max:255',
         'notes'   => 'nullable|string|max:1000',
     ];
+
+        public $hasMany = [
+    'orders' => [
+        \Jaber\Sewing\Models\Order::class,
+        'key' => 'customer_id',
+    ],
+];
 
    
 

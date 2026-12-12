@@ -1,0 +1,98 @@
+fields:
+    parent_id:
+        label: 'jaber.centersmanagement::lang.models.center.parent'
+        span: auto
+        type: dropdown
+        placeholder: jaber.centersmanagement::lang.models.center.select
+        comment: 'jaber.centersmanagement::lang.models.center.comment_parent'
+    name:
+        label: jaber.centersmanagement::lang.models.center.name
+        span: auto
+        type: text
+        comment: 'jaber.centersmanagement::lang.models.center.comment_name'
+    status:
+        label: jaber.centersmanagement::lang.models.center.status
+        span: auto
+        type: switch
+        permissions: active_center
+        comment: 'jaber.centersmanagement::lang.models.center.comment_status'
+    code:
+        label: jaber.centersmanagement::lang.models.center.code
+        span: auto
+        type: text
+        readOnly: true
+        context: update
+        comment: 'jaber.centersmanagement::lang.models.center.comment_code'
+           
+
+tabs:
+    icons:
+      jaber.centersmanagement::lang.models.center.contact: icon-envelope
+      jaber.centersmanagement::lang.models.center.location: icon-map-marker
+      jaber.centersmanagement::lang.models.center.media: icon-camera
+      jaber.centersmanagement::lang.models.center.notes: icon-pencil
+    fields:
+        # Contact Tab
+        email:
+            label: jaber.centersmanagement::lang.models.center.email
+            span: auto
+            type: text
+            tab: jaber.centersmanagement::lang.models.center.contact
+            comment: 'jaber.centersmanagement::lang.models.center.comment_email'
+
+        phone:
+            label: jaber.centersmanagement::lang.models.center.phone
+            span: auto
+            type: text
+            tab: jaber.centersmanagement::lang.models.center.contact
+            comment: 'jaber.centersmanagement::lang.models.center.comment_phone'
+
+
+        # Location Tab
+        country_id:
+            label: jaber.centersmanagement::lang.models.center.country
+            type: dropdown
+            span: left
+            placeholder: jaber.centersmanagement::lang.models.center.select
+            tab: jaber.centersmanagement::lang.models.center.location
+            comment: 'jaber.centersmanagement::lang.models.center.comment_country'
+
+        state_id:
+            label: jaber.centersmanagement::lang.models.center.state
+            type: dropdown
+            span: right
+            dependsOn: country_id
+            placeholder: jaber.centersmanagement::lang.models.center.select
+            tab: jaber.centersmanagement::lang.models.center.location
+            comment: 'jaber.centersmanagement::lang.models.center.comment_state'
+
+        address:
+            label: jaber.centersmanagement::lang.models.center.address
+            span: auto
+            type: text
+            tab: jaber.centersmanagement::lang.models.center.location
+            comment: 'jaber.centersmanagement::lang.models.center.comment_address'
+
+        # Media Tab
+        poster:
+            label: jaber.centersmanagement::lang.models.center.image
+            mode: image
+            useCaption: true
+            thumbOptions:
+                mode: crop
+                extension: auto
+            span: auto
+            required: 1
+            type: fileupload
+            tab: jaber.centersmanagement::lang.models.center.media
+            comment: 'jaber.centersmanagement::lang.models.center.comment_image'
+
+                # Notes Tab
+
+        notes:
+            label: 'jaber.centersmanagement::lang.models.center.notes'
+            type: notes
+            span: full
+            context: ['create','update']
+            tab: jaber.centersmanagement::lang.models.center.notes
+            comment: 'jaber.centersmanagement::lang.models.center.comment_notes'

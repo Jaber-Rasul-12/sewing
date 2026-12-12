@@ -1,0 +1,12 @@
+fields:
+    name:
+        label: jaber.warehouses::lang.models.unit.name
+        span: auto
+        type: text
+        comment: jaber.warehouses::lang.models.unit.comment_name
+    short_name:
+        label: 'jaber.warehouses::lang.models.unit.short_name'
+        span: auto
+        type: text
+        comment: jaber.warehouses::lang.models.unit.comment_short_name
+

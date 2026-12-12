@@ -1,0 +1,10 @@
+name: jaber.warehouses::lang.controllers.suppliers.suppliers
+form: $/jaber/warehouses/models/supplier/fields.yaml
+modelClass: Jaber\Warehouses\Models\Supplier
+defaultRedirect: jaber/warehouses/suppliers
+create:
+    redirect: 'jaber/warehouses/suppliers/update/:id'
+    redirectClose: jaber/warehouses/suppliers
+update:
+    redirect: jaber/warehouses/suppliers
+    redirectClose: jaber/warehouses/suppliers

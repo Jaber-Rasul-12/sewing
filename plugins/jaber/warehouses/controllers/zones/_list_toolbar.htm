@@ -1,0 +1,40 @@
+<div data-control="toolbar">
+    <a href="<?= Backend::url('jaber/warehouses/zones/create') ?>" class="btn btn-primary wn-icon-plus"><?= e(trans('backend::lang.form.create')) ?></a>
+    <a href="<?= Backend::url('jaber/warehouses/zones/reorder') ?>" class="btn btn-default wn-icon-list"><?= e(trans('backend::lang.reorder.default_title')) ?></a>
+    <button
+        class="btn btn-default wn-icon-trash-o"
+        disabled="disabled"
+        onclick="$(this).data('request-data', {
+            checked: $('.control-list').listWidget('getChecked')
+        })"
+        data-request="onDelete"
+        data-request-confirm="<?= e(trans('backend::lang.list.delete_selected_confirm')) ?>"
+        data-trigger-action="enable"
+        data-trigger=".control-list input[type=checkbox]"
+        data-trigger-condition="checked"
+        data-request-success="$(this).prop('disabled', true)"
+        data-stripe-load-indicator>
+        <?= e(trans('backend::lang.list.delete_selected')) ?>
+    </button>
+
+    <button class="btn btn-success oc-icon-tree" data-request="onRenderTreeList" data-request-success="$('#Filter-listFilter , .wn-icon-trash-o,.oc-icon-trash,.oc-icon-window-restore,.oc-icon-tree,.oc-icon-adn, .size-input-text').hide();$('.wn-icon-refresh , #selectTree').show();" data-stripe-load-indicator>
+        <?= e(trans('jaber.centersmanagement::lang.controllers.centers.show_tree')) ?>
+    </button>
+    <a href="javascript:;" onclick="window.location.reload()" class="btn btn-primary wn-icon-refresh" style="display: none;">
+
+        <?= e(trans('jaber.centersmanagement::lang.controllers.centers.reload')) ?>
+    </a>
+
+    <select
+        class="form-control custom-select select-no-search"
+        data-handler="onGetOptions"
+        id="selectTree"
+        style="width: 40%;"
+        data-ajax-delay="300"
+        data-request="onUpdateTreeList"
+        name="warhousesid"
+        data-request-success="$('.control-pagination').hide();$('.wn-icon-refresh').show();"
+        data-stripe-load-indicator>
+    </select>
+
+</div>

@@ -1,0 +1,12 @@
+list: $/jaber/warehouses/models/unit/columns.yaml
+modelClass: Jaber\Warehouses\Models\Unit
+title: jaber.warehouses::lang.controllers.units.units
+noRecordsMessage: 'backend::lang.list.no_records'
+showSetup: true
+showCheckboxes: true
+recordsPerPage: 20
+toolbar:
+    buttons: list_toolbar
+    search:
+        prompt: 'backend::lang.list.search_prompt'
+recordUrl: 'jaber/warehouses/units/update/:id'
