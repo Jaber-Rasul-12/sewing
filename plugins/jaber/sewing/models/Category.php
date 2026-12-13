@@ -32,4 +32,18 @@ class Category extends Model
             'key' => 'category_id',
         ],
     ];
+
+                                /**
+     * Perform actions before deleting 
+     *
+     * @throws \ValidationException
+     */
+    public function beforeDelete()
+    {
+        foreach ($this->hasMany as $relation => $details) {
+            if ($this->{$relation}->count() > 0) {
+                throw new \ValidationException(['name' => trans('jaber.sewing::lang.plugin.message_delete')]);
+            }
+        }
+    }
 }

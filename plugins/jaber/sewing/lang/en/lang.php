@@ -23,6 +23,7 @@ return [
         'total_price' => 'Total price',
         'paids' => 'Paids',
         'reports'=>'Reports',
+        'message_delete' => 'You cannot delete this product because it has points',
     ],
     'model' => [
         'productionstage' => [
