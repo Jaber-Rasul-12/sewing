@@ -70,6 +70,9 @@ class Reports extends Controller
         // ----- Payroll (يعمل فقط مع monthly / yearly) -----
         $salariesData = $this->getPayrollData($type);
 
+        // ----- Stock (snapshot — لا يتأثر بفلتر الفترة) -----
+        $stockData = $this->getStockData();
+
         // ============================================================
         //  Orders aggregation
         // ============================================================
@@ -115,7 +118,6 @@ class Reports extends Controller
                 'cost_price'    => number_format($costPrice, 2),
                 'total_paid'    => number_format($orderPaid, 2),
                 'remaining'     => number_format($remaining, 2),
-                'status'        => $order->status,
                 'date'          => $order->created_at->format('Y-m-d'),
             ];
         }
@@ -158,13 +160,13 @@ class Reports extends Controller
         }
 
         // ============================================================
-        //  Salaries  ← تم إضافتها للخصم
+        //  Salaries
         // ============================================================
         $totalSalaries = $salariesData['total'];
         $salariesList  = $salariesData['rows'];
 
         // ============================================================
-        //  Profit  ← الرواتب مخصومة الآن
+        //  Profit
         // ============================================================
         $grossProfit  = $totalSales - $totalCosts;
         $netProfit    = $grossProfit - $totalExpenses - $totalSalaries;
@@ -181,28 +183,125 @@ class Reports extends Controller
                     'end'   => $end->toDateString(),
                 ],
                 'summary' => [
-                    'total_sales'     => number_format($totalSales, 2),
-                    'total_costs'     => number_format($totalCosts, 2),
-                    'total_paids'     => number_format($totalPaids, 2),
-                    'total_remaining' => number_format($totalRemaining, 2),
-                    'total_purchases' => number_format($totalPurchases, 2),
-                    'total_expenses'  => number_format($totalExpenses, 2),
-                    'total_salaries'  => number_format($totalSalaries, 2),
-                    'gross_profit'    => number_format($grossProfit, 2),
-                    'net_profit'      => number_format($netProfit, 2),
-                    'profit_margin'   => number_format($profitMargin, 1),
-                    'orders_count'    => $orders->count(),
-                    'purchases_count' => $purchases->count(),
-                    'expenses_count'  => $expenses->count(),
-                    'salaries_count'  => count($salariesList),
+                    'total_sales'       => number_format($totalSales, 2),
+                    'total_costs'       => number_format($totalCosts, 2),
+                    'total_paids'       => number_format($totalPaids, 2),
+                    'total_remaining'   => number_format($totalRemaining, 2),
+                    'total_purchases'   => number_format($totalPurchases, 2),
+                    'total_expenses'    => number_format($totalExpenses, 2),
+                    'total_salaries'    => number_format($totalSalaries, 2),
+                    'gross_profit'      => number_format($grossProfit, 2),
+                    'net_profit'        => number_format($netProfit, 2),
+                    'profit_margin'     => number_format($profitMargin, 1),
+                    'orders_count'      => $orders->count(),
+                    'purchases_count'   => $purchases->count(),
+                    'expenses_count'    => $expenses->count(),
+                    'salaries_count'    => count($salariesList),
+                    'total_stock_value' => number_format($stockData['total_value'], 2),
+                    'stock_count'       => $stockData['count'],
                 ],
                 'orders'    => $ordersDetails,
                 'paids'     => $paidsDetails,
                 'purchases' => $purchasesDetails,
                 'expenses'  => $expensesDetails,
                 'salaries'  => $salariesList,
+                'stock'     => $stockData['rows'],
                 'chart'     => $chart,
             ],
+        ];
+    }
+
+    // ================================================================
+    //  المخزون المتبقي (snapshot - لا يتأثر بفلتر الفترة)
+    // ================================================================
+    protected function getStockData()
+    {
+        // 1) المشتريات مجمّعة حسب المادة (كمية + تكلفة)
+        $purchases = DB::table('jaber_sewing_purchases')
+            ->select(
+                'material_id',
+                DB::raw('SUM(quantity) as total_qty'),
+                DB::raw('SUM(quantity * unit_price) as total_cost')
+            )
+            ->whereNotNull('material_id')
+            ->groupBy('material_id')
+            ->get()
+            ->keyBy('material_id');
+
+        // 2) آخر وحدة مستخدمة لكل مادة (للعرض فقط)
+        $units = DB::table('jaber_sewing_purchases as p')
+            ->join('jaber_sewing_units as u', 'u.id', '=', 'p.unit_id')
+            ->whereNotNull('p.material_id')
+            ->whereIn('p.id', function ($q) {
+                $q->select(DB::raw('MAX(id)'))
+                  ->from('jaber_sewing_purchases')
+                  ->whereNotNull('material_id')
+                  ->groupBy('material_id');
+            })
+            ->select('p.material_id', 'u.name as unit_name')
+            ->get()
+            ->keyBy('material_id');
+
+        // 3) المستهلك من كل الطلبات (BOM × كمية الطلب)
+        $consumed = DB::table('jaber_sewing_order_items as oi')
+            ->join('jaber_sewing_orders as o', 'o.model_id', '=', 'oi.model_id')
+            ->whereNotNull('oi.material_id')
+            ->where('o.total', '>', 0)
+            ->select('oi.material_id', DB::raw('SUM(oi.quantity * o.total) as used_qty'))
+            ->groupBy('oi.material_id')
+            ->get()
+            ->keyBy('material_id');
+
+        $materialIds = $purchases->keys()
+            ->merge($consumed->keys())
+            ->unique()
+            ->values();
+
+        if ($materialIds->isEmpty()) {
+            return ['rows' => [], 'total_value' => 0, 'count' => 0];
+        }
+
+        $materials = \Jaber\Sewing\Models\Material::whereIn('id', $materialIds)
+            ->get()
+            ->keyBy('id');
+
+        $rows = [];
+        $totalValue = 0.0;
+
+        foreach ($materialIds as $matId) {
+            $purchasedQty = (float) ($purchases[$matId]->total_qty ?? 0);
+            $totalCost    = (float) ($purchases[$matId]->total_cost ?? 0);
+            $usedQty      = (float) ($consumed[$matId]->used_qty ?? 0);
+            $remainingQty = $purchasedQty - $usedQty;
+
+            $avgPrice       = $purchasedQty > 0 ? $totalCost / $purchasedQty : 0;
+            $remainingValue = $remainingQty * $avgPrice;
+
+            $totalValue += $remainingValue;
+
+            $mat = $materials[$matId] ?? null;
+
+            $rows[] = [
+                'id'              => $matId,
+                'material'        => $mat->name ?? ('#'.$matId),
+                'unit'            => $units[$matId]->unit_name ?? '—',
+                'purchased_qty'   => number_format($purchasedQty, 3),
+                'used_qty'        => number_format($usedQty, 3),
+                'remaining_qty'   => number_format($remainingQty, 3),
+                'avg_price'       => number_format($avgPrice, 2),
+                'remaining_value' => number_format($remainingValue, 2),
+            ];
+        }
+
+        usort($rows, function ($a, $b) {
+            return (float) str_replace(',', '', $b['remaining_value'])
+                 - (float) str_replace(',', '', $a['remaining_value']);
+        });
+
+        return [
+            'rows'        => $rows,
+            'total_value' => $totalValue,
+            'count'       => count($rows),
         ];
     }
 
@@ -246,7 +345,7 @@ class Reports extends Controller
 
             $query->where('year_id', $yearRow->id)
                   ->where('month_id', $monthRow->id);
-        } else { // yearly
+        } else {
             $year = (int) post('year', date('Y'));
             $yearRow = Schema::hasTable('jaber_hr_years')
                 ? DB::table('jaber_hr_years')->where('name', (string) $year)->first()

@@ -28,7 +28,7 @@ class Paid extends Model
      * @var array Validation rules for model attributes.
      */
     public $rules = [
-        'amount'   => 'required|numeric|min:0.01|max:999999999999.99',
+        'amount'   => 'required|numeric',
         'order_id' => 'required|integer|exists:jaber_sewing_orders,id',
     ];
 
@@ -42,6 +42,29 @@ class Paid extends Model
         ],
     ];
 
+    
+    public function beforeSave()
+{
+    $this->amount = max(0, (float) $this->amount);
 
+    $order = $this->order;
+    if (!$order) return;
+
+    // مجموع المدفوعات الحالي (باستثناء هذه الدفعة إن كانت تعديلاً)
+    $existing = (float) $order->paids()
+        ->when($this->exists, fn($q) => $q->where('id', '!=', $this->id))
+        ->sum('amount');
+
+    $newTotal = $existing + $this->amount;
+
+    if ($newTotal > (float) $order->selling_price) {
+        throw new \ValidationException([
+            'amount' => sprintf(
+                'قيمة الدفعة تتجاوز المتبقي على الطلب. المتبقي الحالي: %s',
+                max(0, $order->selling_price - $existing)
+            ),
+        ]);
+    }
+}
 
 }

@@ -28,9 +28,9 @@ class Purchase extends Model
         'unit_id'       => 'required|integer|exists:jaber_sewing_units,id',
         'supplier_id'   => 'required|integer|exists:jaber_sewing_suppliers,id',
         'purchase_date' => 'required|date|before_or_equal:today',
-        'quantity'      => 'required|numeric|min:0.001|max:999999999',
-        'unit_price'    => 'required|numeric|min:0|max:999999999',
-        'total_price'   => 'nullable|numeric|min:0',
+        'quantity'      => 'required|numeric',
+        'unit_price'    => 'required|numeric',
+        'total_price'   => 'nullable|numeric',
         'uuid'          => 'nullable|string|max:36|unique:jaber_sewing_purchases,uuid',
     ];
 
@@ -112,6 +112,18 @@ public function filterFields($fields, $context = null)
             'key' => 'purchase_id',
         ],
     ];
+
+    public function beforeSave()
+{
+    // حماية إضافية + إعادة حساب الإجمالي دائماً
+    $this->quantity   = max(0.0001, (float) $this->quantity);
+    $this->unit_price = max(0, (float) $this->unit_price);
+    $this->total_price = round($this->quantity * $this->unit_price, 2);
+}
+
+
+
+
 
 
 }

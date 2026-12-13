@@ -14,11 +14,10 @@ class BuilderTableCreateJaberSewingOrders extends Migration
             $table->integer('customer_id')->unsigned();
             $table->integer('model_id')->unsigned();
             $table->date('order_date');
-            $table->date('due_date');
-            $table->string('status');
-            $table->double('total' , 15, 2);
-            $table->double('total_price' , 15, 2);
-            $table->double('selling_price' , 15, 2);
+            $table->date('due_date')->nullable();
+            $table->decimal('total' , 15, 2);
+            $table->decimal('total_price' , 15, 2);
+            $table->decimal('selling_price' , 15, 2);
             
             
             $table->timestamp('created_at')->nullable();

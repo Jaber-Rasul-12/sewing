@@ -20,6 +20,10 @@ fields:
         label: 'jaber.sewing::lang.model.orderitem.unit_price'
         span: auto
         type: number
+        dependsOn: 
+            - material
+            - unit_id
+
     total:
         label: 'jaber.sewing::lang.model.orderitem.total'
         span: auto

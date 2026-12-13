@@ -44,9 +44,9 @@ class OrderItem extends Model
         'model_id'    => 'required|integer|exists:jaber_sewing_models,id',
         'material_id' => 'nullable|integer|exists:jaber_sewing_materials,id',
         'unit_id'     => 'nullable|integer|exists:jaber_sewing_units,id',
-        'quantity'    => 'required|integer|min:1|max:100000',
-        'unit_price'  => 'required|numeric|min:0|max:999999999',
-        'total'       => 'nullable|numeric|min:0|max:999999999',
+        'quantity'    => 'required|numeric',
+        'unit_price'  => 'required|numeric',
+        'total'       => 'nullable|numeric',
     ];
 
    
@@ -81,6 +81,18 @@ class OrderItem extends Model
   {
 
     
+  
+
+
+
+    if (isset($fields->material) && !empty($fields->material->value) && isset($fields->unit_id) && !empty($fields->unit_id->value)) {
+        $fields->unit_price->value = Purchase::where('material_id' , $fields->material->value)->where('unit_id' , $fields->unit_id->value)->get()->first()->unit_price;
+
+
+        
+    }else{
+        $fields->unit_price->value = 0;
+    }
 
     if (isset($fields->unit_price) && !empty($fields->unit_price->value) && isset($fields->quantity) && !empty($fields->quantity->value)) {
         $fields->total->value = $fields->unit_price->value * $fields->quantity->value;

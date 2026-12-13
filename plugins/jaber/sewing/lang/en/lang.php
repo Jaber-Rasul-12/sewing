@@ -93,6 +93,7 @@ return [
             'due_date' => 'Due date',
             'status' => 'Status',
             'total' => 'Total',
+            'avilable_quantity'=>'Avilable quantity',
             'ready' => 'Ready',
             'selling_price'=>'Selling price',
             'total_price' => 'Total price',

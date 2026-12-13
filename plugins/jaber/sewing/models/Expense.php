@@ -35,7 +35,7 @@ class Expense extends Model
      */
     public $rules = [
               'type_expense_id' => 'required|integer|exists:jaber_sewing_type_expenses,id',
-        'amount'          => 'required|numeric|min:0.01|max:999999999',
+        'amount'          => 'required|numeric',
         'expense_date'    => 'required|date|before_or_equal:today',
         'notes'           => 'nullable|string|max:1000',
     ];

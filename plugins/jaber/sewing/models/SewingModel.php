@@ -70,5 +70,24 @@ class SewingModel extends Model
         'photos' => 'System\Models\File'
     ];
 
+    public function getFullNameAttribute()
+{
+    $name = trim((string) $this->name);
+    $code = trim((string) $this->code);
+
+    $fullName = $code !== ''
+        ? sprintf('%s (%s)', $name, $code)
+        : $name;
+
+    // Optional: include the category name if it's loaded.
+    if ($this->category && !empty($this->category->name)) {
+        $fullName .= ' — ' . $this->category->name;
+    }
+
+    return $fullName;
+}
+
+
+
 
 }

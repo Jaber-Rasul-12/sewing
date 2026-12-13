@@ -82,51 +82,60 @@
         </div>
     </section>
 
-    <!-- KPIs Row 1: المبيعات والتكاليف والدفعات والمتبقي -->
+    <!-- KPIs Row 1 -->
     <section class="rpt-kpis">
         <div class="rpt-kpi">
             <div class="rpt-kpi-top"><span class="rpt-kpi-label">إجمالي المبيعات</span><span class="rpt-kpi-icon rpt-blue"><i class="icon icon-coins"></i></span></div>
-            <div class="rpt-kpi-value" id="totalSales">0.00</div>
+            <div class="rpt-kpi-value" id="totalSales">0.00 $</div>
             <div class="rpt-kpi-hint">مجموع سعر البيع للطلبات</div>
         </div>
         <div class="rpt-kpi">
             <div class="rpt-kpi-top"><span class="rpt-kpi-label">التكاليف (BOM)</span><span class="rpt-kpi-icon rpt-rose"><i class="icon icon-cube"></i></span></div>
-            <div class="rpt-kpi-value" id="totalCosts">0.00</div>
+            <div class="rpt-kpi-value" id="totalCosts">0.00 $</div>
             <div class="rpt-kpi-hint">تكلفة المواد من موديلات الطلبات</div>
         </div>
         <div class="rpt-kpi">
             <div class="rpt-kpi-top"><span class="rpt-kpi-label">الدفعات المستلمة</span><span class="rpt-kpi-icon rpt-indigo"><i class="icon icon-wallet"></i></span></div>
-            <div class="rpt-kpi-value" id="totalPaids">0.00</div>
+            <div class="rpt-kpi-value" id="totalPaids">0.00 $</div>
             <div class="rpt-kpi-hint">مجموع المدفوعات</div>
         </div>
         <div class="rpt-kpi">
             <div class="rpt-kpi-top"><span class="rpt-kpi-label">المتبقي على العملاء</span><span class="rpt-kpi-icon rpt-amber"><i class="icon icon-clock"></i></span></div>
-            <div class="rpt-kpi-value" id="totalRemaining">0.00</div>
+            <div class="rpt-kpi-value" id="totalRemaining">0.00 $</div>
             <div class="rpt-kpi-hint">سعر البيع − المدفوع</div>
         </div>
     </section>
 
-    <!-- KPIs Row 2: المشتريات والمصاريف والرواتب والربح -->
+    <!-- KPIs Row 2 -->
     <section class="rpt-kpis">
         <div class="rpt-kpi">
             <div class="rpt-kpi-top"><span class="rpt-kpi-label">مشتريات المواد</span><span class="rpt-kpi-icon rpt-orange"><i class="icon icon-shopping-bag"></i></span></div>
-            <div class="rpt-kpi-value" id="totalPurchases">0.00</div>
+            <div class="rpt-kpi-value" id="totalPurchases">0.00 $</div>
             <div class="rpt-kpi-hint">فواتير شراء المواد الخام</div>
         </div>
         <div class="rpt-kpi">
             <div class="rpt-kpi-top"><span class="rpt-kpi-label">المصاريف العامة</span><span class="rpt-kpi-icon rpt-violet"><i class="icon icon-receipt"></i></span></div>
-            <div class="rpt-kpi-value" id="totalExpenses">0.00</div>
+            <div class="rpt-kpi-value" id="totalExpenses">0.00 $</div>
             <div class="rpt-kpi-hint">فواتير المصاريف العامة</div>
         </div>
         <div class="rpt-kpi">
             <div class="rpt-kpi-top"><span class="rpt-kpi-label">الرواتب المصروفة</span><span class="rpt-kpi-icon rpt-indigo"><i class="icon icon-users"></i></span></div>
-            <div class="rpt-kpi-value" id="totalSalaries">0.00</div>
+            <div class="rpt-kpi-value" id="totalSalaries">0.00 $</div>
             <div class="rpt-kpi-hint">شهري / سنوي فقط</div>
         </div>
+        <div class="rpt-kpi">
+            <div class="rpt-kpi-top"><span class="rpt-kpi-label">قيمة المخزون المتبقي</span><span class="rpt-kpi-icon rpt-emerald"><i class="icon icon-boxes-stacked"></i></span></div>
+            <div class="rpt-kpi-value" id="totalStockValue">0.00 $</div>
+            <div class="rpt-kpi-hint">المواد الخام المتبقية × متوسط سعر الشراء</div>
+        </div>
+    </section>
+
+    <!-- KPIs Row 3: صافي الربح -->
+    <section class="rpt-kpis rpt-kpis-profit">
         <div class="rpt-kpi rpt-kpi-profit">
             <div class="rpt-kpi-top"><span class="rpt-kpi-label">صافي الربح</span><span class="rpt-kpi-icon rpt-emerald"><i class="icon icon-arrow-trend-up"></i></span></div>
-            <div class="rpt-kpi-value" id="netProfit">0.00</div>
-            <div class="rpt-kpi-hint">هامش: <span id="profitMargin">0%</span> — إجمالي: <span id="grossProfit">0.00</span></div>
+            <div class="rpt-kpi-value" id="netProfit">0.00 $</div>
+            <div class="rpt-kpi-hint">هامش: <span id="profitMargin">0%</span> — إجمالي: <span id="grossProfit">0.00 $</span></div>
         </div>
     </section>
 
@@ -170,10 +179,10 @@
                     <tr>
                         <th>#</th><th>الطلب</th><th>العميل</th><th>الموديل</th><th>الكمية</th>
                         <th>سعر البيع</th><th>التكلفة (BOM)</th>
-                        <th>المدفوع</th><th>المتبقي</th><th>الحالة</th><th>التاريخ</th>
+                        <th>المدفوع</th><th>المتبقي</th><th>التاريخ</th>
                     </tr>
                 </thead>
-                <tbody id="ordersBody"><tr><td colspan="11" class="rpt-empty">لا توجد بيانات</td></tr></tbody>
+                <tbody id="ordersBody"><tr><td colspan="10" class="rpt-empty">لا توجد بيانات</td></tr></tbody>
             </table>
         </div>
     </section>
@@ -244,6 +253,33 @@
                     </tr>
                 </thead>
                 <tbody id="salariesBody"><tr><td colspan="7" class="rpt-empty">لا توجد بيانات (يعمل مع تقرير شهري أو سنوي)</td></tr></tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- Stock -->
+    <section class="rpt-card">
+        <div class="rpt-card-head">
+            <h3><i class="icon icon-boxes-stacked"></i> المخزون المتبقي من المواد الخام</h3>
+            <span class="rpt-pill" id="stockPill">0 مادة</span>
+        </div>
+        <div class="rpt-table-wrap">
+            <table class="rpt-table">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>المادة</th>
+                        <th>الوحدة</th>
+                        <th>المشتريات</th>
+                        <th>المستهلك</th>
+                        <th>المتبقي</th>
+                        <th>متوسط السعر</th>
+                        <th>قيمة المتبقي</th>
+                    </tr>
+                </thead>
+                <tbody id="stockBody">
+                    <tr><td colspan="8" class="rpt-empty">لا توجد بيانات</td></tr>
+                </tbody>
             </table>
         </div>
     </section>
@@ -319,15 +355,16 @@ window.reports = {
     render: function (data) {
         var s = data.summary;
 
-        $('#totalSales').text(s.total_sales);
-        $('#totalCosts').text(s.total_costs);
-        $('#totalPaids').text(s.total_paids);
-        $('#totalRemaining').text(s.total_remaining);
-        $('#totalPurchases').text(s.total_purchases);
-        $('#totalExpenses').text(s.total_expenses);
-        $('#totalSalaries').text(s.total_salaries);
-        $('#grossProfit').text(s.gross_profit);
-        $('#netProfit').text(s.net_profit);
+        $('#totalSales').text(reports.money(s.total_sales));
+        $('#totalCosts').text(reports.money(s.total_costs));
+        $('#totalPaids').text(reports.money(s.total_paids));
+        $('#totalRemaining').text(reports.money(s.total_remaining));
+        $('#totalPurchases').text(reports.money(s.total_purchases));
+        $('#totalExpenses').text(reports.money(s.total_expenses));
+        $('#totalSalaries').text(reports.money(s.total_salaries));
+        $('#totalStockValue').text(reports.money(s.total_stock_value));
+        $('#grossProfit').text(reports.money(s.gross_profit));
+        $('#netProfit').text(reports.money(s.net_profit));
         $('#profitMargin').text(s.profit_margin + '%');
 
         $('#ordersCount2').text(s.orders_count);
@@ -340,6 +377,7 @@ window.reports = {
         this.renderPurchases(data.purchases);
         this.renderExpenses(data.expenses);
         this.renderSalaries(data.salaries);
+        this.renderStock(data.stock || []);
         this.renderChart(data.chart);
     },
 
@@ -347,7 +385,7 @@ window.reports = {
         var tbody = $('#ordersBody');
         $('#ordersPill').text(rows.length + ' سجل');
         if (!rows.length) {
-            tbody.html('<tr><td colspan="11" class="rpt-empty">لا توجد بيانات</td></tr>');
+            tbody.html('<tr><td colspan="10" class="rpt-empty">لا توجد بيانات</td></tr>');
             return;
         }
         var html = '';
@@ -358,11 +396,10 @@ window.reports = {
                 '<td>' + reports.e(r.customer) + '</td>' +
                 '<td>' + reports.e(r.model) + '</td>' +
                 '<td>' + r.quantity + '</td>' +
-                '<td>' + r.selling_price + '</td>' +
-                '<td style="color:#dc2626;">' + r.cost_price + '</td>' +
-                '<td style="color:#4338ca;">' + r.total_paid + '</td>' +
-                '<td style="color:#b45309;"><strong>' + r.remaining + '</strong></td>' +
-                '<td>' + reports.e(r.status) + '</td>' +
+                '<td>' + reports.money(r.selling_price) + '</td>' +
+                '<td style="color:#dc2626;">' + reports.money(r.cost_price) + '</td>' +
+                '<td style="color:#4338ca;">' + reports.money(r.total_paid) + '</td>' +
+                '<td style="color:#b45309;"><strong>' + reports.money(r.remaining) + '</strong></td>' +
                 '<td>' + reports.e(r.date) + '</td>' +
             '</tr>';
         });
@@ -382,7 +419,7 @@ window.reports = {
                 '<td>' + (i + 1) + '</td>' +
                 '<td>' + reports.e(r.order_name) + '</td>' +
                 '<td>' + reports.e(r.customer) + '</td>' +
-                '<td style="color:#059669;"><strong>' + r.amount + '</strong></td>' +
+                '<td style="color:#059669;"><strong>' + reports.money(r.amount) + '</strong></td>' +
                 '<td>' + reports.e(r.date) + '</td>' +
             '</tr>';
         });
@@ -404,8 +441,8 @@ window.reports = {
                 '<td>' + reports.e(r.supplier) + '</td>' +
                 '<td>' + reports.e(r.unit) + '</td>' +
                 '<td>' + r.quantity + '</td>' +
-                '<td>' + r.unit_price + '</td>' +
-                '<td><strong>' + r.total_price + '</strong></td>' +
+                '<td>' + reports.money(r.unit_price) + '</td>' +
+                '<td><strong>' + reports.money(r.total_price) + '</strong></td>' +
                 '<td>' + reports.e(r.date) + '</td>' +
             '</tr>';
         });
@@ -424,7 +461,7 @@ window.reports = {
             html += '<tr>' +
                 '<td>' + (i + 1) + '</td>' +
                 '<td>' + reports.e(r.type) + '</td>' +
-                '<td><strong>' + r.amount + '</strong></td>' +
+                '<td><strong>' + reports.money(r.amount) + '</strong></td>' +
                 '<td>' + reports.e(r.date) + '</td>' +
                 '<td>' + reports.e(r.notes) + '</td>' +
             '</tr>';
@@ -444,11 +481,36 @@ window.reports = {
             html += '<tr>' +
                 '<td>' + (i + 1) + '</td>' +
                 '<td>' + reports.e(r.employee) + '</td>' +
-                '<td>' + r.basic_salary + '</td>' +
-                '<td style="color:#dc2626;">' + r.deductions + '</td>' +
-                '<td style="color:#059669;">' + r.rewards + '</td>' +
-                '<td><strong>' + r.net_salary + '</strong></td>' +
+                '<td>' + reports.money(r.basic_salary) + '</td>' +
+                '<td style="color:#dc2626;">' + reports.money(r.deductions) + '</td>' +
+                '<td style="color:#059669;">' + reports.money(r.rewards) + '</td>' +
+                '<td><strong>' + reports.money(r.net_salary) + '</strong></td>' +
                 '<td>' + reports.e(r.center) + '</td>' +
+            '</tr>';
+        });
+        tbody.html(html);
+    },
+
+    renderStock: function (rows) {
+        var tbody = $('#stockBody');
+        $('#stockPill').text(rows.length + ' مادة');
+        if (!rows.length) {
+            tbody.html('<tr><td colspan="8" class="rpt-empty">لا توجد بيانات</td></tr>');
+            return;
+        }
+        var html = '';
+        $.each(rows, function (i, r) {
+            var remQty = parseFloat(String(r.remaining_qty).replace(/,/g, ''));
+            var color  = remQty < 0 ? '#dc2626' : '#059669';
+            html += '<tr>' +
+                '<td>' + (i + 1) + '</td>' +
+                '<td><strong>' + reports.e(r.material) + '</strong></td>' +
+                '<td>' + reports.e(r.unit) + '</td>' +
+                '<td>' + r.purchased_qty + '</td>' +
+                '<td style="color:#b45309;">' + r.used_qty + '</td>' +
+                '<td style="color:' + color + ';font-weight:700;">' + r.remaining_qty + '</td>' +
+                '<td>' + reports.money(r.avg_price) + '</td>' +
+                '<td style="color:' + color + ';font-weight:700;">' + reports.money(r.remaining_value) + '</td>' +
             '</tr>';
         });
         tbody.html(html);
@@ -473,9 +535,30 @@ window.reports = {
             },
             options: {
                 responsive: true, maintainAspectRatio: false,
-                plugins: { legend: { position: 'top' } },
+                plugins: {
+                    legend: { position: 'top' },
+                    tooltip: {
+                        callbacks: {
+                            label: function (ctx) {
+                                var v = ctx.parsed.y;
+                                var num = (v != null ? Number(v) : 0);
+                                return ctx.dataset.label + ': ' + num.toLocaleString(undefined, {
+                                    minimumFractionDigits: 2, maximumFractionDigits: 2
+                                }) + ' $';
+                            }
+                        }
+                    }
+                },
                 scales: {
-                    y: { beginAtZero: true, grid: { color: '#f3f5f8' } },
+                    y: {
+                        beginAtZero: true,
+                        grid: { color: '#f3f5f8' },
+                        ticks: {
+                            callback: function (value) {
+                                return Number(value).toLocaleString() + ' $';
+                            }
+                        }
+                    },
                     x: { grid: { display: false } }
                 }
             }
@@ -493,6 +576,8 @@ window.reports = {
         var now = new Date().toLocaleString('en-GB');
         var period = data.period.start + ' → ' + data.period.end;
         var netNeg = parseFloat(String(s.net_profit).replace(/,/g, '')) < 0;
+
+        var M = reports.money; // اختصار
 
         var html = '<div class="rpt-doc" dir="ltr">';
 
@@ -517,60 +602,92 @@ window.reports = {
             '<div class="rpt-doc-hero' + (netNeg ? ' hero-neg' : '') + '">' +
                 '<div>' +
                     '<div class="hero-label">Feyda DAWÎ</div>' +
-                    '<div class="hero-value">' + s.net_profit + '</div>' +
+                    '<div class="hero-value">' + M(s.net_profit) + '</div>' +
                 '</div>' +
                 '<div class="hero-sub">' +
                     '<span>Rêjeya Feydayê: <strong>' + s.profit_margin + '%</strong></span>' +
                 '</div>' +
             '</div>';
 
-        // KPIs
+        // KPIs Row 1
         html +=
             '<section class="rpt-doc-section">' +
                 '<h4 class="rpt-doc-title"><i class="icon icon-coins"></i> Raporê Giştî</h4>' +
                 '<div class="rpt-doc-kpis">' +
-                    '<div class="rpt-kpi-card kpi-info"><span class="kpi-lbl">Firotana Giştî</span><strong class="kpi-val">' + s.total_sales + '</strong></div>' +
-                    '<div class="rpt-kpi-card kpi-cost"><span class="kpi-lbl">Mesrefa</span><strong class="kpi-val">' + s.total_costs + '</strong></div>' +
-                    '<div class="rpt-kpi-card kpi-profit"><span class="kpi-lbl">Pere Hat</span><strong class="kpi-val">' + s.total_paids + '</strong></div>' +
-                    '<div class="rpt-kpi-card kpi-violet"><span class="kpi-lbl">Pereyên deynê mayî</span><strong class="kpi-val">' + s.total_remaining + '</strong></div>' +
+                    '<div class="rpt-kpi-card kpi-info"><span class="kpi-lbl">Firotana Giştî</span><strong class="kpi-val">' + M(s.total_sales) + '</strong></div>' +
+                    '<div class="rpt-kpi-card kpi-cost"><span class="kpi-lbl">Mesrefa</span><strong class="kpi-val">' + M(s.total_costs) + '</strong></div>' +
+                    '<div class="rpt-kpi-card kpi-profit"><span class="kpi-lbl">Pere Hat</span><strong class="kpi-val">' + M(s.total_paids) + '</strong></div>' +
+                    '<div class="rpt-kpi-card kpi-violet"><span class="kpi-lbl">Pereyên deynê mayî</span><strong class="kpi-val">' + M(s.total_remaining) + '</strong></div>' +
                 '</div>' +
             '</section>';
 
+        // KPIs Row 2
         html +=
             '<section class="rpt-doc-section">' +
                 '<div class="rpt-doc-kpis">' +
-                    '<div class="rpt-kpi-card kpi-info"><span class="kpi-lbl">Tiştan dikirin</span><strong class="kpi-val">' + s.total_purchases + '</strong></div>' +
-                    '<div class="rpt-kpi-card kpi-violet"><span class="kpi-lbl">Mesrefên Giştî</span><strong class="kpi-val">' + s.total_expenses + '</strong></div>' +
-                    '<div class="rpt-kpi-card kpi-cost"><span class="kpi-lbl">Fon</span><strong class="kpi-val">' + s.total_salaries + '</strong></div>' +
-                    '<div class="rpt-kpi-card kpi-profit"><span class="kpi-lbl">Feyda</span><strong class="kpi-val">' + s.net_profit + '</strong></div>' +
+                    '<div class="rpt-kpi-card kpi-info"><span class="kpi-lbl">Tiştan dikirin</span><strong class="kpi-val">' + M(s.total_purchases) + '</strong></div>' +
+                    '<div class="rpt-kpi-card kpi-violet"><span class="kpi-lbl">Mesrefên Giştî</span><strong class="kpi-val">' + M(s.total_expenses) + '</strong></div>' +
+                    '<div class="rpt-kpi-card kpi-cost"><span class="kpi-lbl">Fon</span><strong class="kpi-val">' + M(s.total_salaries) + '</strong></div>' +
+                    '<div class="rpt-kpi-card kpi-profit"><span class="kpi-lbl">Nirxa Stockê</span><strong class="kpi-val">' + M(s.total_stock_value) + '</strong></div>' +
                 '</div>' +
             '</section>';
 
- 
+        // Hesabê Dawî
+        html +=
+            '<section class="rpt-doc-section">' +
+                '<h4 class="rpt-doc-title"><i class="icon icon-coins"></i> Hesabê Dawî</h4>' +
+                '<table class="rpt-doc-table rpt-doc-final">' +
+                    '<thead><tr><th>Hêman</th><th>Dahat</th><th>Mesref</th><th>Feyda</th></tr></thead><tbody>' +
+                    '<tr><td><strong>Firotan</strong></td><td class="cell-pos">' + M(s.total_sales) + '</td><td>—</td><td class="cell-pos">' + M(s.gross_profit) + '</td></tr>' +
+                    '<tr><td><strong>Mesrefa</strong></td><td>—</td><td class="cell-neg">' + M(s.total_costs) + '</td><td class="cell-neg">-' + M(s.total_costs) + '</td></tr>' +
+                    '<tr><td><strong>Mesrefên Giştî</strong></td><td>—</td><td class="cell-neg">' + M(s.total_expenses) + '</td><td class="cell-neg">-' + M(s.total_expenses) + '</td></tr>' +
+                    '<tr><td><strong>Fon</strong></td><td>—</td><td class="cell-neg">' + M(s.total_salaries) + '</td><td class="cell-neg">-' + M(s.total_salaries) + '</td></tr>' +
+                    '<tr class="row-total"><td><strong>GİŞTÎ</strong></td><td class="cell-pos"><strong>' + M(s.total_sales) + '</strong></td><td class="cell-neg"><strong>' + M(s.total_costs) + '</strong></td><td class="cell-final"><strong>' + M(s.net_profit) + '</strong></td></tr>' +
+                    '<tr class="row-ref row-ref-in">' +
+                        '<td colspan="2"><strong>💵 Pereyê Hatî</strong> <span class="ref-tag">(Vê heyamê hate )</span></td>' +
+                        '<td colspan="2" class="cell-pos ref-val">' + M(s.total_paids) + '</td>' +
+                    '</tr>' +
+                    '<tr class="row-ref row-ref-out">' +
+                        '<td colspan="2"><strong>📋 PEREYÊN DEYNÊ MAYÎ</strong> <span class="ref-tag">(Hêj nehatiye )</span></td>' +
+                        '<td colspan="2" class="cell-neg ref-val">' + M(s.total_remaining) + '</td>' +
+                    '</tr>' +
+                '</tbody></table>' +
+            '</section>';
 
-        // Hesabê Dawî  ← الرواتب مخصومة الآن
-// Hesabê Dawî  ← الرواتب مخصومة + الدفعات والدين المتبقي
-html +=
-    '<section class="rpt-doc-section">' +
-        '<h4 class="rpt-doc-title"><i class="icon icon-coins"></i> Hesabê Dawî</h4>' +
-        '<table class="rpt-doc-table rpt-doc-final">' +
-            '<thead><tr><th>Hêman</th><th>Dahat</th><th>Mesref</th><th>Feyda</th></tr></thead><tbody>' +
-            '<tr><td><strong>Firotan</strong></td><td class="cell-pos">' + s.total_sales + '</td><td>—</td><td class="cell-pos">' + s.gross_profit + '</td></tr>' +
-            '<tr><td><strong>Mesrefa</strong></td><td>—</td><td class="cell-neg">' + s.total_costs + '</td><td class="cell-neg">-' + s.total_costs + '</td></tr>' +
-            '<tr><td><strong>Mesrefên Giştî</strong></td><td>—</td><td class="cell-neg">' + s.total_expenses + '</td><td class="cell-neg">-' + s.total_expenses + '</td></tr>' +
-            '<tr><td><strong>Fon</strong></td><td>—</td><td class="cell-neg">' + s.total_salaries + '</td><td class="cell-neg">-' + s.total_salaries + '</td></tr>' +
-            '<tr class="row-total"><td><strong>GİŞTÎ</strong></td><td class="cell-pos"><strong>' + s.total_sales + '</strong></td><td class="cell-neg"><strong>' + s.total_costs + '</strong></td><td class="cell-final"><strong>' + s.net_profit + '</strong></td></tr>' +
-            // ←←← RÊZÊN NÛ: Pereyê Hatî + Deynê Mayî ←←←
-            '<tr class="row-ref row-ref-in">' +
-                '<td colspan="2"><strong>💵 Pereyê Hatî</strong> <span class="ref-tag">(Vê heyamê hate )</span></td>' +
-                '<td colspan="2" class="cell-pos ref-val">' + s.total_paids + '</td>' +
-            '</tr>' +
-            '<tr class="row-ref row-ref-out">' +
-                '<td colspan="2"><strong>📋 PEREYÊN DEYNÊ MAYÎ</strong> <span class="ref-tag">(Hêj nehatiye )</span></td>' +
-                '<td colspan="2" class="cell-neg ref-val">' + s.total_remaining + '</td>' +
-            '</tr>' +
-            '</tbody></table>' +
-    '</section>';
+        // Stock section
+        html +=
+            '<section class="rpt-doc-section">' +
+                '<h4 class="rpt-doc-title"><i class="icon icon-boxes-stacked"></i> Stocka Madeyên Xav</h4>' +
+                '<table class="rpt-doc-table rpt-doc-detail">' +
+                    '<thead><tr>' +
+                        '<th>#</th><th>Made</th><th>Yekîne</th>' +
+                        '<th>Kirîn</th><th>Bikarhatin</th><th>Mayî</th>' +
+                        '<th>Nirx</th><th>Nirxa Mayî</th>' +
+                    '</tr></thead><tbody>';
+
+        if (data.stock && data.stock.length) {
+            $.each(data.stock, function (i, r) {
+                html += '<tr>' +
+                    '<td>' + (i + 1) + '</td>' +
+                    '<td>' + reports.e(r.material) + '</td>' +
+                    '<td>' + reports.e(r.unit) + '</td>' +
+                    '<td>' + r.purchased_qty + '</td>' +
+                    '<td>' + r.used_qty + '</td>' +
+                    '<td class="cell-pos">' + r.remaining_qty + '</td>' +
+                    '<td>' + M(r.avg_price) + '</td>' +
+                    '<td class="cell-pos">' + M(r.remaining_value) + '</td>' +
+                '</tr>';
+            });
+            html +=
+                '<tr style="background:#f0fdf4;border-top:2px solid #111827;font-weight:800;">' +
+                    '<td colspan="7" style="text-align:left;">NIRXA GİŞTÎ YA STOCKÊ</td>' +
+                    '<td class="cell-pos" style="font-size:12px;">' + M(s.total_stock_value) + '</td>' +
+                '</tr>';
+        } else {
+            html += '<tr><td colspan="8" style="text-align:center;color:#6b7280;">Agahî tune</td></tr>';
+        }
+
+        html += '</tbody></table></section>';
 
         html += '<footer class="rpt-doc-foot"><span>Jaber Sewing © ' + new Date().getFullYear() + '</span><span>' + now + '</span></footer>';
         html += '</div>';
@@ -588,81 +705,87 @@ html +=
         win.onload = function () { setTimeout(function () { win.focus(); win.print(); }, 400); };
     },
 
-   printStyles: function () {
-    return [
-        '@page { size: A4; margin: 10mm; }',
-        '* { box-sizing: border-box; }',
-        'body { margin:0; padding:0; background:#fff; font-family:"Segoe UI",Tahoma,sans-serif; color:#1f2937; }',
-        '.rpt-doc { padding:10px; max-width:210mm; margin:0 auto; font-size:11px; line-height:1.5; }',
-        '.rpt-doc-head { display:flex; justify-content:space-between; align-items:flex-start; padding-bottom:14px; border-bottom:2px solid #111827; margin-bottom:16px; gap:20px; }',
-        '.rpt-doc-brand { display:flex; align-items:center; gap:10px; }',
-        '.rpt-doc-logo { width:44px; height:44px; border-radius:10px; background:linear-gradient(135deg,#111827,#374151); color:#fbbf24; display:flex; align-items:center; justify-content:center; font-size:20px; }',
-        '.rpt-doc-brand h2 { margin:0; font-size:17px; font-weight:800; }',
-        '.rpt-doc-brand p { margin:2px 0 0; font-size:9.5px; color:#6b7280; text-transform:uppercase; letter-spacing:.05em; }',
-        '.rpt-doc-meta h3 { margin:0 0 5px; font-size:14px; }',
-        '.rpt-doc-meta-row { font-size:10px; color:#6b7280; display:flex; flex-direction:column; gap:3px; text-align:left; }',
-        '.rpt-doc-hero { background:linear-gradient(135deg,#065f46,#047857); color:#fff; padding:16px 20px; border-radius:10px; margin-bottom:18px; display:flex; justify-content:space-between; align-items:center; }',
-        '.rpt-doc-hero.hero-neg { background:linear-gradient(135deg,#991b1b,#dc2626); }',
-        '.rpt-doc-hero .hero-label { font-size:10px; text-transform:uppercase; letter-spacing:.1em; opacity:.85; }',
-        '.rpt-doc-hero .hero-value { font-size:26px; font-weight:900; margin-top:4px; }',
-        '.rpt-doc-hero .hero-sub { font-size:10px; }',
-        '.rpt-doc-hero .hero-sub strong { background:rgba(255,255,255,.15); padding:2px 8px; border-radius:4px; }',
-        '.rpt-doc-section { margin-bottom:16px; page-break-inside:avoid; }',
-        '.rpt-doc-title { font-size:11px; font-weight:800; text-transform:uppercase; letter-spacing:.05em; margin:0 0 8px; padding-bottom:5px; border-bottom:1.5px solid #e5e7eb; display:flex; align-items:center; gap:6px; }',
-        '.rpt-doc-kpis { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; }',
-        '.rpt-kpi-card { padding:8px 10px; border:1px solid #e5e7eb; border-radius:6px; border-right:3px solid #6b7280; display:flex; flex-direction:column; gap:2px; }',
-        '.rpt-kpi-card .kpi-lbl { font-size:9px; color:#6b7280; text-transform:uppercase; letter-spacing:.04em; }',
-        '.rpt-kpi-card .kpi-val { font-size:13px; font-weight:800; color:#111827; }',
-        '.kpi-info { border-right-color:#3b82f6; }',
-        '.kpi-cost { border-right-color:#dc2626; }',
-        '.kpi-profit { border-right-color:#059669; }',
-        '.kpi-violet { border-right-color:#7c3aed; }',
-        '.rpt-doc-table { width:100%; border-collapse:collapse; font-size:9.5px; border:1px solid #e5e7eb; border-radius:6px; overflow:hidden; }',
-        '.rpt-doc-table thead { background:#111827; }',
-        '.rpt-doc-table thead th { padding:6px 8px; text-align:left; font-size:8.5px; font-weight:700; color:#fbbf24; text-transform:uppercase; letter-spacing:.03em; }',
-        '.rpt-doc-table tbody td { padding:6px 8px; border-bottom:1px solid #f3f4f6; font-size:10px; }',
-        '.rpt-doc-table tbody tr:nth-child(even) { background:#fafbfc; }',
-        '.cell-pos { color:#059669; font-weight:700; }',
-        '.cell-neg { color:#dc2626; font-weight:700; }',
-        '.rpt-doc-final { border:2px solid #111827; }',
-        '.rpt-doc-final tbody tr.row-total { background:#f0fdf4; border-top:2px solid #111827; }',
-        '.rpt-doc-final tbody td.cell-final { color:#065f46; font-size:12px; font-weight:900; }',
-
-        /* ===== rêzên nû: Pereyê Hatî + Deynê Mayî ===== */
-        '.rpt-doc-final tbody tr.row-ref td { padding:9px 10px; font-size:10.5px; }',
-        '.rpt-doc-final tbody tr.row-ref .ref-tag { font-size:8.5px; color:#6b7280; font-weight:500; margin-left:4px; }',
-        '.rpt-doc-final tbody tr.row-ref .ref-val { text-align:center; font-weight:800; font-size:12px; letter-spacing:-.01em; }',
-        '.rpt-doc-final tbody tr.row-ref-in { background:linear-gradient(90deg,#eff6ff 0%,#dbeafe 100%) !important; border-top:2px solid #3b82f6 !important; }',
-        '.rpt-doc-final tbody tr.row-ref-in .ref-val { color:#1e40af; border-right:3px solid #3b82f6; }',
-        '.rpt-doc-final tbody tr.row-ref-out { background:linear-gradient(90deg,#fef2f2 0%,#fee2e2 100%) !important; border-bottom:2px solid #dc2626 !important; }',
-        '.rpt-doc-final tbody tr.row-ref-out .ref-val { color:#991b1b; border-right:3px solid #dc2626; }',
-
-        '.rpt-doc-foot { display:flex; justify-content:space-between; margin-top:16px; padding-top:8px; border-top:1px solid #e5e7eb; font-size:9px; color:#9ca3af; }',
-        '@media print { body { -webkit-print-color-adjust:exact !important; print-color-adjust:exact !important; } .rpt-doc-section { page-break-inside:avoid; } }',
-        '',
-    ].join('\n');
+    printStyles: function () {
+        return [
+            '@page { size: A4; margin: 10mm; }',
+            '* { box-sizing: border-box; }',
+            'body { margin:0; padding:0; background:#fff; font-family:"Segoe UI",Tahoma,sans-serif; color:#1f2937; }',
+            '.rpt-doc { padding:10px; max-width:210mm; margin:0 auto; font-size:11px; line-height:1.5; }',
+            '.rpt-doc-head { display:flex; justify-content:space-between; align-items:flex-start; padding-bottom:14px; border-bottom:2px solid #111827; margin-bottom:16px; gap:20px; }',
+            '.rpt-doc-brand { display:flex; align-items:center; gap:10px; }',
+            '.rpt-doc-logo { width:44px; height:44px; border-radius:10px; background:linear-gradient(135deg,#111827,#374151); color:#fbbf24; display:flex; align-items:center; justify-content:center; font-size:20px; }',
+            '.rpt-doc-brand h2 { margin:0; font-size:17px; font-weight:800; }',
+            '.rpt-doc-brand p { margin:2px 0 0; font-size:9.5px; color:#6b7280; text-transform:uppercase; letter-spacing:.05em; }',
+            '.rpt-doc-meta h3 { margin:0 0 5px; font-size:14px; }',
+            '.rpt-doc-meta-row { font-size:10px; color:#6b7280; display:flex; flex-direction:column; gap:3px; text-align:left; }',
+            '.rpt-doc-hero { background:linear-gradient(135deg,#065f46,#047857); color:#fff; padding:16px 20px; border-radius:10px; margin-bottom:18px; display:flex; justify-content:space-between; align-items:center; }',
+            '.rpt-doc-hero.hero-neg { background:linear-gradient(135deg,#991b1b,#dc2626); }',
+            '.rpt-doc-hero .hero-label { font-size:10px; text-transform:uppercase; letter-spacing:.1em; opacity:.85; }',
+            '.rpt-doc-hero .hero-value { font-size:26px; font-weight:900; margin-top:4px; }',
+            '.rpt-doc-hero .hero-sub { font-size:10px; }',
+            '.rpt-doc-hero .hero-sub strong { background:rgba(255,255,255,.15); padding:2px 8px; border-radius:4px; }',
+            '.rpt-doc-section { margin-bottom:16px; page-break-inside:avoid; }',
+            '.rpt-doc-title { font-size:11px; font-weight:800; text-transform:uppercase; letter-spacing:.05em; margin:0 0 8px; padding-bottom:5px; border-bottom:1.5px solid #e5e7eb; display:flex; align-items:center; gap:6px; }',
+            '.rpt-doc-kpis { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; }',
+            '.rpt-kpi-card { padding:8px 10px; border:1px solid #e5e7eb; border-radius:6px; border-right:3px solid #6b7280; display:flex; flex-direction:column; gap:2px; }',
+            '.rpt-kpi-card .kpi-lbl { font-size:9px; color:#6b7280; text-transform:uppercase; letter-spacing:.04em; }',
+            '.rpt-kpi-card .kpi-val { font-size:13px; font-weight:800; color:#111827; }',
+            '.kpi-info { border-right-color:#3b82f6; }',
+            '.kpi-cost { border-right-color:#dc2626; }',
+            '.kpi-profit { border-right-color:#059669; }',
+            '.kpi-violet { border-right-color:#7c3aed; }',
+            '.rpt-doc-table { width:100%; border-collapse:collapse; font-size:9.5px; border:1px solid #e5e7eb; border-radius:6px; overflow:hidden; }',
+            '.rpt-doc-table thead { background:#111827; }',
+            '.rpt-doc-table thead th { padding:6px 8px; text-align:left; font-size:8.5px; font-weight:700; color:#fbbf24; text-transform:uppercase; letter-spacing:.03em; }',
+            '.rpt-doc-table tbody td { padding:6px 8px; border-bottom:1px solid #f3f4f6; font-size:10px; }',
+            '.rpt-doc-table tbody tr:nth-child(even) { background:#fafbfc; }',
+            '.cell-pos { color:#059669; font-weight:700; }',
+            '.cell-neg { color:#dc2626; font-weight:700; }',
+            '.rpt-doc-final { border:2px solid #111827; }',
+            '.rpt-doc-final tbody tr.row-total { background:#f0fdf4; border-top:2px solid #111827; }',
+            '.rpt-doc-final tbody td.cell-final { color:#065f46; font-size:12px; font-weight:900; }',
+            '.rpt-doc-final tbody tr.row-ref td { padding:9px 10px; font-size:10.5px; }',
+            '.rpt-doc-final tbody tr.row-ref .ref-tag { font-size:8.5px; color:#6b7280; font-weight:500; margin-left:4px; }',
+            '.rpt-doc-final tbody tr.row-ref .ref-val { text-align:center; font-weight:800; font-size:12px; letter-spacing:-.01em; }',
+            '.rpt-doc-final tbody tr.row-ref-in { background:linear-gradient(90deg,#eff6ff 0%,#dbeafe 100%) !important; border-top:2px solid #3b82f6 !important; }',
+            '.rpt-doc-final tbody tr.row-ref-in .ref-val { color:#1e40af; border-right:3px solid #3b82f6; }',
+            '.rpt-doc-final tbody tr.row-ref-out { background:linear-gradient(90deg,#fef2f2 0%,#fee2e2 100%) !important; border-bottom:2px solid #dc2626 !important; }',
+            '.rpt-doc-final tbody tr.row-ref-out .ref-val { color:#991b1b; border-right:3px solid #dc2626; }',
+            '.rpt-doc-foot { display:flex; justify-content:space-between; margin-top:16px; padding-top:8px; border-top:1px solid #e5e7eb; font-size:9px; color:#9ca3af; }',
+            '@media print { body { -webkit-print-color-adjust:exact !important; print-color-adjust:exact !important; } .rpt-doc-section { page-break-inside:avoid; } }',
+            '',
+        ].join('\n');
     },
 
     exportCsv: function () {
         var data = this.currentData;
         if (!data) { this.toast('لا توجد بيانات', 'error'); return; }
 
+        var M = reports.money; // اختصار
+
         var rows = [['النوع', 'الطلب/المادة', 'العميل/المورد', 'التفاصيل', 'الكمية', 'المبلغ', 'التاريخ']];
 
         $.each(data.orders, function (i, r) {
-            rows.push(['طلب', r.name, r.customer, r.model, r.quantity, r.selling_price, r.date]);
+            rows.push(['طلب', r.name, r.customer, r.model, r.quantity, M(r.selling_price), r.date]);
         });
         $.each(data.paids, function (i, r) {
-            rows.push(['دفعة', r.order_name, r.customer, '', '', r.amount, r.date]);
+            rows.push(['دفعة', r.order_name, r.customer, '', '', M(r.amount), r.date]);
         });
         $.each(data.purchases, function (i, r) {
-            rows.push(['مشتريات', r.material, r.supplier, r.unit, r.quantity, r.total_price, r.date]);
+            rows.push(['مشتريات', r.material, r.supplier, r.unit, r.quantity, M(r.total_price), r.date]);
         });
         $.each(data.expenses, function (i, r) {
-            rows.push(['مصاريف', r.type, '', r.notes, '', r.amount, r.date]);
+            rows.push(['مصاريف', r.type, '', r.notes, '', M(r.amount), r.date]);
         });
         $.each(data.salaries, function (i, r) {
-            rows.push(['راتب', '', r.employee, r.center, '', r.net_salary, '']);
+            rows.push(['راتب', '', r.employee, r.center, '', M(r.net_salary), '']);
+        });
+        $.each(data.stock || [], function (i, r) {
+            rows.push([
+                'مخزون', r.material, r.unit,
+                'المتبقي: ' + r.remaining_qty + ' × ' + M(r.avg_price),
+                r.remaining_qty, M(r.remaining_value), ''
+            ]);
         });
 
         var csv = '\uFEFF' + rows.map(function (row) {
@@ -674,6 +797,14 @@ html +=
         link.href = URL.createObjectURL(blob);
         link.download = 'sewing_report_' + new Date().toISOString().slice(0, 10) + '.csv';
         link.click();
+    },
+
+    // إضافة $ في نهاية كل رقم مالي
+    money: function (v) {
+        if (v === null || v === undefined || v === '') return '0.00 $';
+        var s = String(v).trim();
+        if (/^-?\d+$/.test(s)) s += '.00';
+        return s + ' $';
     },
 
     e: function (s) {
@@ -697,11 +828,6 @@ reports.init();
 
 
 <style>
-    /* ================================================================
-   Jaber Printer — Reports Dashboard
-   نفس تصميم Statsion + أصناف تقرير الطباعة
-   ================================================================ */
-
 :root {
     --rpt-bg: #f5f7fb;
     --rpt-surface: #ffffff;
@@ -729,9 +855,6 @@ reports.init();
     direction: rtl;
 }
 
-/* ================================================================
-   Header
-   ================================================================ */
 .rpt-header {
     display: flex;
     justify-content: space-between;
@@ -740,192 +863,77 @@ reports.init();
     flex-wrap: wrap;
     gap: 16px;
 }
-
-.rpt-header-left {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-}
-
+.rpt-header-left { display: flex; align-items: center; gap: 14px; }
 .rpt-header-icon {
-    width: 52px;
-    height: 52px;
-    border-radius: 14px;
+    width: 52px; height: 52px; border-radius: 14px;
     background: linear-gradient(135deg, var(--rpt-primary), #8b5cf6);
-    color: #fff;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 22px;
-    box-shadow: 0 8px 20px rgba(99,102,241,.35);
+    color: #fff; display: flex; align-items: center; justify-content: center;
+    font-size: 22px; box-shadow: 0 8px 20px rgba(99,102,241,.35);
 }
+.rpt-header h1 { margin: 0; font-size: 24px; font-weight: 700; letter-spacing: -.02em; }
+.rpt-header p { margin: 2px 0 0; font-size: 13px; color: var(--rpt-muted); }
+.rpt-header-actions { display: flex; gap: 10px; }
 
-.rpt-header h1 {
-    margin: 0;
-    font-size: 24px;
-    font-weight: 700;
-    letter-spacing: -.02em;
-}
-
-.rpt-header p {
-    margin: 2px 0 0;
-    font-size: 13px;
-    color: var(--rpt-muted);
-}
-
-.rpt-header-actions {
-    display: flex;
-    gap: 10px;
-}
-
-/* ================================================================
-   Buttons
-   ================================================================ */
 .rpt-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 10px 18px;
-    border-radius: var(--rpt-radius-sm);
-    border: 1px solid transparent;
-    font-size: 14px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: all .18s ease;
-    white-space: nowrap;
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 10px 18px; border-radius: var(--rpt-radius-sm);
+    border: 1px solid transparent; font-size: 14px; font-weight: 600;
+    cursor: pointer; transition: all .18s ease; white-space: nowrap;
     font-family: inherit;
 }
-
-.rpt-btn-primary {
-    background: var(--rpt-primary);
-    color: #fff;
-    box-shadow: 0 4px 14px rgba(99,102,241,.3);
-}
+.rpt-btn-primary { background: var(--rpt-primary); color: #fff; box-shadow: 0 4px 14px rgba(99,102,241,.3); }
 .rpt-btn-primary:hover { background: var(--rpt-primary-dark); transform: translateY(-1px); }
-
-.rpt-btn-accent {
-    background: #101828;
-    color: #fff;
-}
+.rpt-btn-accent { background: #101828; color: #fff; }
 .rpt-btn-accent:hover { background: #000; transform: translateY(-1px); }
-
-.rpt-btn-ghost {
-    background: #fff;
-    color: var(--rpt-text);
-    border-color: var(--rpt-border);
-}
+.rpt-btn-ghost { background: #fff; color: var(--rpt-text); border-color: var(--rpt-border); }
 .rpt-btn-ghost:hover { background: #f9fafb; }
 
-/* ================================================================
-   Filters
-   ================================================================ */
 .rpt-filters {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-    gap: 14px;
-    background: var(--rpt-surface);
-    padding: 18px 20px;
-    border-radius: var(--rpt-radius);
-    border: 1px solid var(--rpt-border);
-    box-shadow: var(--rpt-shadow);
-    margin-bottom: 24px;
-    align-items: end;
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 14px; background: var(--rpt-surface); padding: 18px 20px;
+    border-radius: var(--rpt-radius); border: 1px solid var(--rpt-border);
+    box-shadow: var(--rpt-shadow); margin-bottom: 24px; align-items: end;
 }
-
 .rpt-filter label {
-    display: block;
-    font-size: 12px;
-    font-weight: 600;
-    color: var(--rpt-muted);
-    margin-bottom: 6px;
-    text-transform: uppercase;
-    letter-spacing: .03em;
+    display: block; font-size: 12px; font-weight: 600; color: var(--rpt-muted);
+    margin-bottom: 6px; text-transform: uppercase; letter-spacing: .03em;
 }
-
 .rpt-input {
-    width: 100%;
-    padding: 10px 12px;
-    background: #f9fafb;
-    border: 1.5px solid var(--rpt-border);
-    border-radius: var(--rpt-radius-sm);
-    font-size: 14px;
-    color: var(--rpt-text);
-    transition: all .15s;
-    font-family: inherit;
+    width: 100%; padding: 10px 12px; background: #f9fafb;
+    border: 1.5px solid var(--rpt-border); border-radius: var(--rpt-radius-sm);
+    font-size: 14px; color: var(--rpt-text); transition: all .15s; font-family: inherit;
 }
 .rpt-input:focus {
-    outline: none;
-    border-color: var(--rpt-primary);
-    background: #fff;
+    outline: none; border-color: var(--rpt-primary); background: #fff;
     box-shadow: 0 0 0 4px rgba(99,102,241,.1);
 }
-
-.rpt-range {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-}
+.rpt-range { display: flex; align-items: center; gap: 8px; }
 .rpt-range span { color: var(--rpt-muted); font-size: 12px; }
-
 .rpt-filter-btn { display: flex; align-items: end; }
 .rpt-filter-btn .rpt-btn { width: 100%; justify-content: center; }
 
-/* ================================================================
-   KPIs
-   ================================================================ */
 .rpt-kpis {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 16px;
-    margin-bottom: 24px;
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px; margin-bottom: 24px;
 }
-
 .rpt-kpi {
-    background: var(--rpt-surface);
-    border: 1px solid var(--rpt-border);
-    border-radius: var(--rpt-radius);
-    padding: 18px 20px;
-    box-shadow: var(--rpt-shadow);
-    transition: transform .2s, box-shadow .2s;
-    position: relative;
-    overflow: hidden;
+    background: var(--rpt-surface); border: 1px solid var(--rpt-border);
+    border-radius: var(--rpt-radius); padding: 18px 20px;
+    box-shadow: var(--rpt-shadow); transition: transform .2s, box-shadow .2s;
+    position: relative; overflow: hidden;
 }
 .rpt-kpi::before {
-    content: '';
-    position: absolute;
-    top: 0; left: 0; right: 0;
-    height: 3px;
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
     background: linear-gradient(90deg, var(--rpt-primary), #8b5cf6);
-    opacity: 0;
-    transition: opacity .2s;
+    opacity: 0; transition: opacity .2s;
 }
-.rpt-kpi:hover {
-    transform: translateY(-2px);
-    box-shadow: var(--rpt-shadow-lg);
-}
+.rpt-kpi:hover { transform: translateY(-2px); box-shadow: var(--rpt-shadow-lg); }
 .rpt-kpi:hover::before { opacity: 1; }
-
-.rpt-kpi-top {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 12px;
-}
-
-.rpt-kpi-label {
-    font-size: 13px;
-    color: var(--rpt-muted);
-    font-weight: 500;
-}
-
+.rpt-kpi-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+.rpt-kpi-label { font-size: 13px; color: var(--rpt-muted); font-weight: 500; }
 .rpt-kpi-icon {
-    width: 34px;
-    height: 34px;
-    border-radius: 9px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 14px;
+    width: 34px; height: 34px; border-radius: 9px;
+    display: flex; align-items: center; justify-content: center; font-size: 14px;
 }
 .rpt-blue    { background: #e0ecff; color: var(--rpt-blue); }
 .rpt-green   { background: #d1fae5; color: var(--rpt-green); }
@@ -938,601 +946,104 @@ reports.init();
 .rpt-orange  { background: #fff7ed; color: #c2410c; }
 
 .rpt-kpi-value {
-    font-size: 28px;
-    font-weight: 800;
-    color: var(--rpt-text);
-    letter-spacing: -.02em;
-    line-height: 1.1;
+    font-size: 28px; font-weight: 800; color: var(--rpt-text);
+    letter-spacing: -.02em; line-height: 1.1;
+    white-space: nowrap;
 }
+.rpt-kpi-hint { font-size: 12px; color: var(--rpt-muted); margin-top: 4px; }
 
-.rpt-kpi-hint {
-    font-size: 12px;
-    color: var(--rpt-muted);
-    margin-top: 4px;
-}
+.rpt-kpis-profit { grid-template-columns: repeat(4, 1fr); }
+.rpt-kpi-profit::before { background: linear-gradient(90deg, #10b981, #059669) !important; }
 
-/* بطاقات الربح */
-.rpt-kpis-profit {
-    grid-template-columns: repeat(4, 1fr);
-}
-.rpt-kpi-profit::before {
-    background: linear-gradient(90deg, #10b981, #059669) !important;
-}
-
-/* بطاقات المصروفات */
-.rpt-kpis-expenses {
-    grid-template-columns: repeat(4, 1fr);
-}
-.rpt-kpi-expense {
-    background: #fff;
-    border-right: 4px solid #6366f1;
-}
-.rpt-kpi-net-profit {
-    background: linear-gradient(135deg, #ecfdf5, #d1fae5);
-    border-right: 4px solid #059669;
-}
-.rpt-kpi-net-profit .rpt-kpi-value {
-    color: #047857;
-    font-weight: 800;
-}
-
-/* ================================================================
-   Grid (chart + types)
-   ================================================================ */
 .rpt-grid {
-    display: grid;
-    grid-template-columns: 2fr 1fr;
-    gap: 16px;
-    margin-bottom: 24px;
+    display: grid; grid-template-columns: 2fr 1fr;
+    gap: 16px; margin-bottom: 24px;
 }
-
-/* ================================================================
-   Card
-   ================================================================ */
 .rpt-card {
-    background: var(--rpt-surface);
-    border: 1px solid var(--rpt-border);
-    border-radius: var(--rpt-radius);
-    box-shadow: var(--rpt-shadow);
-    overflow: hidden;
-    margin-bottom: 24px;
+    background: var(--rpt-surface); border: 1px solid var(--rpt-border);
+    border-radius: var(--rpt-radius); box-shadow: var(--rpt-shadow);
+    overflow: hidden; margin-bottom: 24px;
 }
 .rpt-grid .rpt-card { margin-bottom: 0; }
-
 .rpt-card-head {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 16px 20px;
-    border-bottom: 1px solid var(--rpt-border);
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 16px 20px; border-bottom: 1px solid var(--rpt-border);
 }
 .rpt-card-head h3 {
-    margin: 0;
-    font-size: 15px;
-    font-weight: 700;
-    display: flex;
-    align-items: center;
-    gap: 8px;
+    margin: 0; font-size: 15px; font-weight: 700;
+    display: flex; align-items: center; gap: 8px;
 }
 .rpt-card-head h3 i { color: var(--rpt-primary); }
-
-.rpt-card-body {
-    padding: 20px;
-}
-
+.rpt-card-body { padding: 20px; }
 .rpt-card-chart .rpt-card-body {
-    height: 320px;
-    padding: 16px 20px 20px;
-    position: relative;
+    height: 320px; padding: 16px 20px 20px; position: relative;
 }
 
-/* ================================================================
-   Type breakdown
-   ================================================================ */
-.rpt-card-types .rpt-card-body {
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-}
-
+.rpt-card-types .rpt-card-body { display: flex; flex-direction: column; gap: 14px; }
 .rpt-type-block {
-    padding: 16px;
-    border-radius: var(--rpt-radius-sm);
+    padding: 16px; border-radius: var(--rpt-radius-sm);
     border: 1px solid var(--rpt-border);
 }
-
-.rpt-type-input {
-    background: linear-gradient(135deg, #eef2ff 0%, #e0e7ff 100%);
-    border-color: #c7d2fe;
-}
-.rpt-type-surplus {
-    background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
-    border-color: #fde68a;
-}
-
+.rpt-type-input { background: linear-gradient(135deg, #eef2ff 0%, #e0e7ff 100%); border-color: #c7d2fe; }
+.rpt-type-surplus { background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%); border-color: #fde68a; }
 .rpt-type-head {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    font-size: 13px;
-    font-weight: 600;
-    color: var(--rpt-text);
-    margin-bottom: 10px;
+    display: flex; align-items: center; gap: 8px;
+    font-size: 13px; font-weight: 600; color: var(--rpt-text); margin-bottom: 10px;
 }
-.rpt-type-dot {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: var(--rpt-primary);
-}
+.rpt-type-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--rpt-primary); }
 .rpt-type-surplus .rpt-type-dot { background: var(--rpt-amber); }
+.rpt-type-value { font-size: 24px; font-weight: 800; color: var(--rpt-text); margin-bottom: 8px; }
+.rpt-type-meta { display: flex; gap: 14px; font-size: 12px; color: var(--rpt-muted); }
+.rpt-type-meta strong { color: var(--rpt-text); font-weight: 700; }
 
-.rpt-type-value {
-    font-size: 24px;
-    font-weight: 800;
-    color: var(--rpt-text);
-    margin-bottom: 8px;
-}
-.rpt-type-meta {
-    display: flex;
-    gap: 14px;
-    font-size: 12px;
-    color: var(--rpt-muted);
-}
-.rpt-type-meta strong {
-    color: var(--rpt-text);
-    font-weight: 700;
-}
-
-/* ================================================================
-   Table
-   ================================================================ */
-.rpt-table-wrap {
-    overflow-x: auto;
-}
-
-.rpt-table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 13.5px;
-}
-
-.rpt-table thead {
-    background: #f9fafb;
-}
+.rpt-table-wrap { overflow-x: auto; }
+.rpt-table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+.rpt-table thead { background: #f9fafb; }
 .rpt-table th {
-    padding: 12px 16px;
-    text-align: right;
-    font-weight: 600;
-    font-size: 12px;
-    color: var(--rpt-muted);
-    text-transform: uppercase;
-    letter-spacing: .04em;
-    white-space: nowrap;
-    border-bottom: 1px solid var(--rpt-border);
+    padding: 12px 16px; text-align: right; font-weight: 600;
+    font-size: 12px; color: var(--rpt-muted); text-transform: uppercase;
+    letter-spacing: .04em; white-space: nowrap; border-bottom: 1px solid var(--rpt-border);
 }
 .rpt-table td {
-    padding: 12px 16px;
-    border-bottom: 1px solid #f3f5f8;
-    color: var(--rpt-text);
-    vertical-align: middle;
+    padding: 12px 16px; border-bottom: 1px solid #f3f5f8;
+    color: var(--rpt-text); vertical-align: middle;
 }
 .rpt-table tbody tr:hover { background: #fafbfc; }
 .rpt-table tbody tr:last-child td { border-bottom: none; }
-.rpt-empty {
-    text-align: center !important;
-    padding: 40px !important;
-    color: var(--rpt-muted);
-}
-
-.rpt-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-    padding: 3px 9px;
-    border-radius: 999px;
-    font-size: 11px;
-    font-weight: 600;
-}
-.rpt-badge-input {
-    background: #eef2ff;
-    color: var(--rpt-primary-dark);
-}
-.rpt-badge-surplus {
-    background: #fef3c7;
-    color: #92400e;
-}
+.rpt-empty { text-align: center !important; padding: 40px !important; color: var(--rpt-muted); }
 
 .rpt-pill {
-    background: #f1f5f9;
-    color: var(--rpt-muted);
-    padding: 4px 12px;
-    border-radius: 999px;
-    font-size: 12px;
-    font-weight: 600;
-}
-
-/* ألوان الربح في الجدول */
-.rpt-profit-pos strong { color: #059669; }
-.rpt-profit-neg strong { color: #dc2626; }
-
-/* ================================================================
-   Print Document — نفس تصميم Statsion
-   ================================================================ */
-.rpt-doc {
-    background: #fff;
-    color: #1f2937;
-    font-family: 'Segoe UI', 'Tahoma', system-ui, sans-serif;
-    padding: 32px 36px;
-    max-width: 210mm;
-    margin: 0 auto;
-    font-size: 11.5px;
-    line-height: 1.55;
-}
-
-/* الترويسة */
-.rpt-doc-head {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    padding-bottom: 18px;
-    border-bottom: 2px solid #111827;
-    margin-bottom: 20px;
-    gap: 24px;
-    position: relative;
-}
-.rpt-doc-head::after {
-    content: '';
-    position: absolute;
-    bottom: -2px; right: 0;
-    width: 100px; height: 2px;
-    background: linear-gradient(90deg, #d4af37, #b8860b);
-}
-.rpt-doc-brand {
-    display: flex; align-items: center; gap: 12px;
-}
-.rpt-doc-logo {
-    width: 48px; height: 48px;
-    border-radius: 10px;
-    background: linear-gradient(135deg, #111827 0%, #374151 100%);
-    color: #fbbf24;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 22px; flex-shrink: 0;
-    box-shadow: 0 2px 6px rgba(17,24,39,.15);
-}
-.rpt-doc-brand h2 {
-    margin: 0; font-size: 18px; font-weight: 800;
-    color: #111827; letter-spacing: -.01em;
-}
-.rpt-doc-brand p {
-    margin: 2px 0 0; font-size: 10px; color: #6b7280;
-    text-transform: uppercase; letter-spacing: .06em; font-weight: 600;
-}
-.rpt-doc-meta { text-align: left; }
-.rpt-doc-meta h3 {
-    margin: 0 0 6px; font-size: 15px; font-weight: 700; color: #111827;
-}
-.rpt-doc-meta-row {
-    display: flex; flex-direction: column; gap: 3px;
-    font-size: 10px; color: #6b7280;
-}
-.rpt-doc-meta-row span {
-    display: flex; align-items: center; gap: 5px; justify-content: flex-end;
-}
-.rpt-doc-meta-row i { font-size: 10px; color: #9ca3af; }
-
-/* Hero Banner */
-.rpt-doc-hero {
-    background: linear-gradient(135deg, #065f46 0%, #047857 100%);
-    color: #fff;
-    padding: 20px 24px;
-    border-radius: 10px;
-    margin-bottom: 22px;
-    position: relative; overflow: hidden;
-    display: flex; align-items: center; justify-content: space-between;
-    gap: 20px;
-}
-.rpt-doc-hero::before {
-    content: '';
-    position: absolute; top: -50%; right: -20%;
-    width: 300px; height: 300px;
-    background: radial-gradient(circle, rgba(255,255,255,.08) 0%, transparent 70%);
-    border-radius: 50%;
-}
-.rpt-doc-hero.hero-neg {
-    background: linear-gradient(135deg, #991b1b 0%, #dc2626 100%);
-}
-.rpt-doc-hero .hero-label {
-    font-size: 11px; font-weight: 600;
-    text-transform: uppercase; letter-spacing: .1em;
-    opacity: .85; margin-bottom: 4px;
-}
-.rpt-doc-hero .hero-value {
-    font-size: 28px; font-weight: 900;
-    letter-spacing: -.02em; line-height: 1.1;
-    position: relative; z-index: 1;
-}
-.rpt-doc-hero .hero-sub {
-    display: flex; gap: 20px;
-    font-size: 10.5px; position: relative; z-index: 1;
-}
-.rpt-doc-hero .hero-sub strong {
-    font-weight: 700;
-    background: rgba(255,255,255,.15);
-    padding: 2px 8px; border-radius: 4px;
-}
-.rpt-doc-hero > div:first-child { flex: 1; }
-
-/* الأقسام */
-.rpt-doc-section {
-    margin-bottom: 18px;
-    page-break-inside: avoid;
-    break-inside: avoid;
-}
-.rpt-doc-title {
-    display: flex; align-items: center; gap: 8px;
-    margin: 0 0 10px; padding-bottom: 6px;
-    border-bottom: 1.5px solid #e5e7eb;
-    font-size: 11.5px; font-weight: 800;
-    color: #111827;
-    text-transform: uppercase; letter-spacing: .05em;
-}
-.rpt-doc-title i { color: #b8860b; font-size: 12px; }
-
-/* شبكة KPI */
-.rpt-doc-kpis {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 8px;
-}
-.rpt-kpi-card {
-    padding: 10px 12px;
-    background: #fff;
-    border: 1px solid #e5e7eb;
-    border-radius: 7px;
-    border-right: 3px solid #6b7280;
-    display: flex; flex-direction: column; gap: 3px;
-}
-.rpt-kpi-card .kpi-lbl {
-    font-size: 9px; font-weight: 600; color: #6b7280;
-    text-transform: uppercase; letter-spacing: .04em;
-}
-.rpt-kpi-card .kpi-val {
-    font-size: 14px; font-weight: 800; color: #111827;
-    letter-spacing: -.01em; line-height: 1.15;
-}
-.rpt-kpi-card.kpi-info {
-    border-right-color: #3b82f6;
-    background: linear-gradient(135deg, #fff 0%, #f9fbff 100%);
-}
-.rpt-kpi-card.kpi-info .kpi-val { color: #1e3a8a; }
-.rpt-kpi-card.kpi-cost {
-    border-right-color: #dc2626;
-    background: linear-gradient(135deg, #fff 0%, #fef7f7 100%);
-}
-.rpt-kpi-card.kpi-cost .kpi-val { color: #991b1b; }
-.rpt-kpi-card.kpi-profit {
-    border-right-color: #059669;
-    background: linear-gradient(135deg, #fff 0%, #f0fdf4 100%);
-}
-.rpt-kpi-card.kpi-profit .kpi-val { color: #065f46; }
-.rpt-kpi-card.kpi-violet {
-    border-right-color: #7c3aed;
-    background: linear-gradient(135deg, #fff 0%, #faf5ff 100%);
-}
-.rpt-kpi-card.kpi-violet .kpi-val { color: #5b21b6; }
-.rpt-kpi-card.kpi-total-cost {
-    border-right-color: #111827;
-    background: linear-gradient(135deg, #fff 0%, #f3f4f6 100%);
-}
-.rpt-kpi-card.kpi-total-cost .kpi-val { color: #111827; }
-
-/* التذييل */
-.rpt-doc-foot {
-    display: flex; justify-content: space-between;
-    align-items: center;
-    margin-top: 20px; padding-top: 10px;
-    border-top: 1px solid #e5e7eb;
-    font-size: 9px; color: #9ca3af;
-}
-.rpt-doc-foot span:first-child {
-    font-weight: 700; color: #6b7280;
-}
-
-/* جدول التفاصيل */
-.rpt-doc-detail {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 10px;
-    border: 1px solid #e5e7eb;
-    border-radius: 7px;
-    overflow: hidden;
-    margin-top: 4px;
-}
-.rpt-doc-detail thead { background: #111827; }
-.rpt-doc-detail thead th {
-    padding: 7px 9px;
-    text-align: left;
-    font-size: 8.5px;
-    font-weight: 700;
-    color: #fbbf24;
-    text-transform: uppercase;
-    letter-spacing: .04em;
-    white-space: nowrap;
-}
-.rpt-doc-detail tbody td {
-    padding: 9px;
-    color: #1f2937;
-    border-bottom: 1px solid #f3f4f6;
-    font-size: 10.5px;
-}
-.rpt-doc-detail tbody tr:last-child td { border-bottom: none; }
-.rpt-doc-detail tbody tr { background: #fafbfc; }
-.rpt-doc-detail tbody tr td:first-child { border-left: 3px solid #3b82f6; }
-.rpt-doc-detail tbody td.cell-pos { color: #059669; font-weight: 700; }
-.rpt-doc-detail tbody td.cell-neg { color: #dc2626; font-weight: 700; }
-
-/* جدول الحساب النهائي */
-.rpt-doc-final {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 10.5px;
-    border: 2px solid #111827;
-    border-radius: 7px;
-    overflow: hidden;
-    margin-top: 4px;
-}
-.rpt-doc-final thead { background: #111827; }
-.rpt-doc-final thead th {
-    padding: 8px 10px;
-    text-align: left;
-    font-size: 9px;
-    font-weight: 700;
-    color: #fbbf24;
-    text-transform: uppercase;
-    letter-spacing: .05em;
-}
-.rpt-doc-final tbody td {
-    padding: 8px 10px;
-    color: #1f2937;
-    border-bottom: 1px solid #e5e7eb;
-    font-size: 10.5px;
-}
-.rpt-doc-final tbody tr:nth-child(even) { background: #fafbfc; }
-.rpt-doc-final tbody td.cell-pos { color: #059669; font-weight: 600; }
-.rpt-doc-final tbody td.cell-neg { color: #dc2626; font-weight: 600; }
-.rpt-doc-final tbody tr.row-total {
-    background: #f0fdf4;
-    border-top: 2px solid #111827;
-}
-.rpt-doc-final tbody tr.row-total td {
-    font-size: 11.5px;
-    padding: 10px;
-}
-.rpt-doc-final tbody td.cell-final {
-    color: #065f46;
-    font-size: 13px;
-    font-weight: 900;
-}
-
-/* جدول عام */
-.rpt-doc-table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 9.5px;
-    border: 1px solid #e5e7eb;
-    border-radius: 7px;
-    overflow: hidden;
-    margin-top: 4px;
-}
-.rpt-doc-table thead {
-    background: #111827;
-    display: table-header-group;
-}
-.rpt-doc-table thead th {
-    padding: 7px 9px;
-    text-align: left;
-    font-size: 8.5px;
-    font-weight: 700;
-    color: #fbbf24;
-    text-transform: uppercase;
-    letter-spacing: .04em;
-    white-space: nowrap;
-}
-.rpt-doc-table tbody tr {
-    border-bottom: 1px solid #f3f4f6;
-    page-break-inside: avoid;
-    break-inside: avoid;
-}
-.rpt-doc-table tbody tr:last-child { border-bottom: none; }
-.rpt-doc-table tbody tr:nth-child(even) { background: #fafbfc; }
-.rpt-doc-table tbody tr.row-surplus { background: #fffbeb !important; }
-.rpt-doc-table tbody td {
-    padding: 6px 9px;
-    color: #1f2937;
-    vertical-align: middle;
-}
-.rpt-doc-table .cell-pos { color: #059669; font-weight: 700; }
-.rpt-doc-table .cell-neg { color: #dc2626; font-weight: 700; }
-.rpt-doc-table .type-badge {
-    display: inline-block;
-    padding: 2px 8px;
-    border-radius: 999px;
-    font-size: 8.5px;
-    font-weight: 700;
-    letter-spacing: .03em;
-}
-.rpt-doc-table .type-badge.type-input {
-    background: #dbeafe;
-    color: #1e40af;
-}
-.rpt-doc-table .type-badge.type-surplus {
-    background: #fef3c7;
-    color: #92400e;
-}
-
-/* ================================================================
-   Responsive
-   ================================================================ */
-@media (max-width: 1200px) {
-    .rpt-kpis-profit,
-    .rpt-kpis-expenses { grid-template-columns: repeat(2, 1fr); }
+    background: #f1f5f9; color: var(--rpt-muted);
+    padding: 4px 12px; border-radius: 999px; font-size: 12px; font-weight: 600;
 }
 
 @media (max-width: 1024px) {
     .rpt-grid { grid-template-columns: 1fr; }
     .rpt-card-chart .rpt-card-body { height: 260px; }
 }
-
 @media (max-width: 768px) {
     .rpt-app { padding: 14px; }
-
     .rpt-header { flex-direction: column; align-items: stretch; }
     .rpt-header-actions { width: 100%; }
     .rpt-header-actions .rpt-btn { flex: 1; justify-content: center; }
-
-    .rpt-filters {
-        grid-template-columns: 1fr;
-        padding: 14px;
-    }
+    .rpt-filters { grid-template-columns: 1fr; padding: 14px; }
     .rpt-filter-btn { width: 100%; }
-
-    .rpt-kpis {
-        grid-template-columns: 1fr 1fr;
-        gap: 10px;
-    }
+    .rpt-kpis { grid-template-columns: 1fr 1fr; gap: 10px; }
     .rpt-kpi { padding: 14px; }
     .rpt-kpi-value { font-size: 22px; }
-
     .rpt-card-chart .rpt-card-body { height: 220px; padding: 12px; }
     .rpt-card-body { padding: 14px; }
-
     .rpt-table { font-size: 12px; }
     .rpt-table th, .rpt-table td { padding: 9px 10px; }
-
-    .rpt-doc { padding: 20px 16px; }
-    .rpt-doc-head { flex-direction: column; align-items: flex-start; gap: 10px; }
-    .rpt-doc-table { font-size: 10px; }
-    .rpt-doc-table th, .rpt-doc-table td { padding: 6px 5px; }
 }
-
 @media (max-width: 480px) {
-    .rpt-kpis,
-    .rpt-kpis-profit,
-    .rpt-kpis-expenses { grid-template-columns: 1fr; }
+    .rpt-kpis, .rpt-kpis-profit { grid-template-columns: 1fr; }
     .rpt-table th, .rpt-table td { padding: 7px 6px; font-size: 11px; }
 }
-
-/* ================================================================
-   Print (media print)
-   ================================================================ */
 @media print {
-    body {
-        -webkit-print-color-adjust: exact !important;
-        print-color-adjust: exact !important;
-    }
+    body { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
     .rpt-doc { padding: 0; }
     .rpt-doc-section { page-break-inside: avoid; break-inside: avoid; }
-    .rpt-doc-hero  { page-break-inside: avoid; break-inside: avoid; }
+    .rpt-doc-hero { page-break-inside: avoid; break-inside: avoid; }
 }
 </style>

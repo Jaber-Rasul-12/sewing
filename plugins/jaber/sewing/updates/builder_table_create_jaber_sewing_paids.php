@@ -11,7 +11,7 @@ class BuilderTableCreateJaberSewingPaids extends Migration
         {
             $table->engine = 'InnoDB';
             $table->increments('id')->unsigned();
-            $table->double('amount', 15, 2);
+            $table->decimal('amount', 15, 2);
             $table->integer('order_id')->unsigned();
             $table->timestamp('created_at')->nullable();
             $table->timestamp('updated_at')->nullable();
