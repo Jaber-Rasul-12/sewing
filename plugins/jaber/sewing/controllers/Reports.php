@@ -96,29 +96,53 @@ class Reports extends Controller
                 $orderPaid  += (float) $paid->amount;
                 $totalPaids += (float) $paid->amount;
 
+                // ✅ حماية created_at
+                $paidDate = '—';
+                if ($paid->created_at) {
+                    try {
+                        $paidDate = ($paid->created_at instanceof Carbon
+                            ? $paid->created_at
+                            : Carbon::parse($paid->created_at))->format('Y-m-d');
+                    } catch (\Throwable $e) {
+                        $paidDate = '—';
+                    }
+                }
+
                 $paidsDetails[] = [
                     'order_id'   => $order->id,
                     'order_name' => '#'.$order->id,
                     'customer'   => $order->customer->name ?? '—',
                     'amount'     => number_format((float) $paid->amount, 2),
-                    'date'       => $paid->created_at->format('Y-m-d'),
+                    'date'       => $paidDate,
                 ];
             }
 
             $remaining = max(0, $sellingPrice - $orderPaid);
             $totalRemaining += $remaining;
 
+            // ✅ حماية created_at
+            $orderDate = '—';
+            if ($order->created_at) {
+                try {
+                    $orderDate = ($order->created_at instanceof Carbon
+                        ? $order->created_at
+                        : Carbon::parse($order->created_at))->format('Y-m-d');
+                } catch (\Throwable $e) {
+                    $orderDate = '—';
+                }
+            }
+
             $ordersDetails[] = [
                 'id'            => $order->id,
                 'name'          => '#'.$order->id,
                 'customer'      => $order->customer->name ?? '—',
-                'model'         => $order->model->name ?? '—',
+                'model'         => $order->model->name    ?? '—',
                 'quantity'      => $order->total ?? 0,
                 'selling_price' => number_format($sellingPrice, 2),
                 'cost_price'    => number_format($costPrice, 2),
                 'total_paid'    => number_format($orderPaid, 2),
                 'remaining'     => number_format($remaining, 2),
-                'date'          => $order->created_at->format('Y-m-d'),
+                'date'          => $orderDate,
             ];
         }
 
@@ -130,15 +154,27 @@ class Reports extends Controller
 
         foreach ($purchases as $p) {
             $totalPurchases += (float) $p->total_price;
+
+            $purchaseDate = '—';
+            if ($p->purchase_date) {
+                try {
+                    $purchaseDate = ($p->purchase_date instanceof Carbon
+                        ? $p->purchase_date
+                        : Carbon::parse($p->purchase_date))->format('Y-m-d');
+                } catch (\Throwable $e) {
+                    $purchaseDate = (string) $p->purchase_date;
+                }
+            }
+
             $purchasesDetails[] = [
                 'id'          => $p->id,
                 'material'    => $p->material->name ?? '—',
                 'supplier'    => $p->supplier->name ?? '—',
-                'unit'        => $p->unit->name ?? '—',
+                'unit'        => $p->unit->name     ?? '—',
                 'quantity'    => $p->quantity,
                 'unit_price'  => number_format((float) $p->unit_price, 2),
                 'total_price' => number_format((float) $p->total_price, 2),
-                'date'        => $p->purchase_date,
+                'date'        => $purchaseDate,
             ];
         }
 
@@ -150,11 +186,23 @@ class Reports extends Controller
 
         foreach ($expenses as $e) {
             $totalExpenses += (float) $e->amount;
+
+            $expenseDate = '—';
+            if ($e->expense_date) {
+                try {
+                    $expenseDate = ($e->expense_date instanceof Carbon
+                        ? $e->expense_date
+                        : Carbon::parse($e->expense_date))->format('Y-m-d');
+                } catch (\Throwable $ex) {
+                    $expenseDate = (string) $e->expense_date;
+                }
+            }
+
             $expensesDetails[] = [
                 'id'     => $e->id,
                 'type'   => $e->type_expense->name ?? '—',
                 'amount' => number_format((float) $e->amount, 2),
-                'date'   => $e->expense_date,
+                'date'   => $expenseDate,
                 'notes'  => $e->notes ?? '',
             ];
         }
@@ -232,12 +280,10 @@ class Reports extends Controller
         $units = DB::table('jaber_sewing_purchases as p')
             ->join('jaber_sewing_units as u', 'u.id', '=', 'p.unit_id')
             ->whereNotNull('p.material_id')
-            ->whereIn('p.id', function ($q) {
-                $q->select(DB::raw('MAX(id)'))
-                  ->from('jaber_sewing_purchases')
-                  ->whereNotNull('material_id')
-                  ->groupBy('material_id');
-            })
+            ->whereRaw('p.id = (
+                SELECT MAX(id) FROM jaber_sewing_purchases
+                WHERE material_id = p.material_id
+            )')
             ->select('p.material_id', 'u.name as unit_name')
             ->get()
             ->keyBy('material_id');
@@ -418,47 +464,100 @@ class Reports extends Controller
     }
 
     // ================================================================
-    //  الرسم البياني
+    //  الرسم البياني (تجميع ذكي: يومي/شهري/سنوي)
     // ================================================================
     protected function buildChart($orders, $purchases, $expenses, $start, $end)
     {
+        // ✅ تحديد وضع التجميع حسب طول الفترة
+        $days = $start->diffInDays($end);
+
+        $byYear  = $days > 365;
+        $byMonth = !$byYear && $days > 62;
+
         $labels = $sales = $costs = $paids = $purchasesData = $expensesData = [];
 
-        $cursor = $start->copy();
-        while ($cursor <= $end) {
-            $key = $cursor->format('Y-m-d');
-            $labels[$key]        = $cursor->format('d');
-            $sales[$key]         = 0;
-            $costs[$key]         = 0;
-            $paids[$key]         = 0;
-            $purchasesData[$key] = 0;
-            $expensesData[$key]  = 0;
-            $cursor->addDay();
+        if ($byYear) {
+            // تجميع سنوي
+            $cursor   = $start->copy()->startOfYear();
+            $lastYear = (int) $end->format('Y');
+
+            while ((int) $cursor->format('Y') <= $lastYear) {
+                $key = $cursor->format('Y');
+                $labels[$key]        = $key;
+                $sales[$key]         = 0;
+                $costs[$key]         = 0;
+                $paids[$key]         = 0;
+                $purchasesData[$key] = 0;
+                $expensesData[$key]  = 0;
+                $cursor->addYear();
+            }
+            $keyFormat = 'Y';
+
+        } elseif ($byMonth) {
+            // تجميع شهري
+            $cursor = $start->copy()->startOfMonth();
+            while ($cursor <= $end) {
+                $key = $cursor->format('Y-m');
+                $labels[$key]        = $cursor->format('M Y');
+                $sales[$key]         = 0;
+                $costs[$key]         = 0;
+                $paids[$key]         = 0;
+                $purchasesData[$key] = 0;
+                $expensesData[$key]  = 0;
+                $cursor->addMonth();
+            }
+            $keyFormat = 'Y-m';
+
+        } else {
+            // تجميع يومي
+            $cursor = $start->copy();
+            while ($cursor <= $end) {
+                $key = $cursor->format('Y-m-d');
+                $labels[$key]        = $cursor->format('d/m');
+                $sales[$key]         = 0;
+                $costs[$key]         = 0;
+                $paids[$key]         = 0;
+                $purchasesData[$key] = 0;
+                $expensesData[$key]  = 0;
+                $cursor->addDay();
+            }
+            $keyFormat = 'Y-m-d';
         }
 
+        // ✅ دالة مساعدة: تحويل أي تاريخ إلى key آمن
+        $toKey = function ($date) use ($keyFormat) {
+            if (!$date) return null;
+            try {
+                $c = $date instanceof Carbon ? $date : Carbon::parse($date);
+                return $c->format($keyFormat);
+            } catch (\Throwable $e) {
+                return null;
+            }
+        };
+
         foreach ($orders as $order) {
-            $key = $order->created_at->format('Y-m-d');
-            if (!isset($sales[$key])) continue;
+            $key = $toKey($order->created_at);
+            if (!$key || !isset($sales[$key])) continue;
 
             $sales[$key] += (float) ($order->selling_price ?? 0);
             $costs[$key] += (float) ($order->total_price   ?? 0);
 
             foreach ($order->paids as $paid) {
-                $k = $paid->created_at->format('Y-m-d');
-                if (!isset($paids[$k])) continue;
+                $k = $toKey($paid->created_at);
+                if (!$k || !isset($paids[$k])) continue;
                 $paids[$k] += (float) $paid->amount;
             }
         }
 
         foreach ($purchases as $p) {
-            $k = Carbon::parse($p->purchase_date)->format('Y-m-d');
-            if (!isset($purchasesData[$k])) continue;
+            $k = $toKey($p->purchase_date);
+            if (!$k || !isset($purchasesData[$k])) continue;
             $purchasesData[$k] += (float) $p->total_price;
         }
 
         foreach ($expenses as $e) {
-            $k = Carbon::parse($e->expense_date)->format('Y-m-d');
-            if (!isset($expensesData[$k])) continue;
+            $k = $toKey($e->expense_date);
+            if (!$k || !isset($expensesData[$k])) continue;
             $expensesData[$k] += (float) $e->amount;
         }
 
