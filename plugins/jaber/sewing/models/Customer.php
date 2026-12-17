@@ -34,12 +34,12 @@ class Customer extends Model
         'notes'   => 'nullable|string|max:1000',
     ];
 
-        public $hasMany = [
-    'orders' => [
-        \Jaber\Sewing\Models\Order::class,
-        'key' => 'customer_id',
-    ],
-];
+//         public $hasMany = [
+//     'orders' => [
+//         \Jaber\Sewing\Models\Order::class,
+//         'key' => 'customer_id',
+//     ],
+// ];
 
 
                             /**
@@ -47,14 +47,14 @@ class Customer extends Model
      *
      * @throws \ValidationException
      */
-    public function beforeDelete()
-    {
-        foreach ($this->hasMany as $relation => $details) {
-            if ($this->{$relation}->count() > 0) {
-                throw new \ValidationException(['name' => trans('jaber.sewing::lang.plugin.message_delete')]);
-            }
-        }
-    }
+    // public function beforeDelete()
+    // {
+    //     foreach ($this->hasMany as $relation => $details) {
+    //         if ($this->{$relation}->count() > 0) {
+    //             throw new \ValidationException(['name' => trans('jaber.sewing::lang.plugin.message_delete')]);
+    //         }
+    //     }
+    // }
    
 
 

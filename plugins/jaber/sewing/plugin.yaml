@@ -22,12 +22,12 @@ permissions:
     categories:
         tab: 'jaber.sewing::lang.plugin.sewing'
         label: 'jaber.sewing::lang.plugin.categories'
-    orders:
+    stocks:
         tab: 'jaber.sewing::lang.plugin.sewing'
-        label: 'jaber.sewing::lang.plugin.orders'
-    order_items:
+        label: 'jaber.sewing::lang.plugin.stocks'
+    model_items:
         tab: 'jaber.sewing::lang.plugin.sewing'
-        label: 'jaber.sewing::lang.plugin.order_items'
+        label: 'jaber.sewing::lang.plugin.model_items'
     type_expenses:
         tab: 'jaber.sewing::lang.plugin.sewing'
         label: 'jaber.sewing::lang.plugin.type_expenses'
@@ -47,8 +47,14 @@ permissions:
         tab: 'jaber.sewing::lang.plugin.sewing'
         label: 'jaber.sewing::lang.plugin.paids'
     reports:
-        tab: 'jaber.sewing::lang.plugin.printer'
+        tab: 'jaber.sewing::lang.plugin.sewing'
         label: 'jaber.sewing::lang.plugin.reports'
+    orders:
+        tab: 'jaber.sewing::lang.plugin.sewing'
+        label: 'jaber.sewing::lang.plugin.orders'
+    stocks_purchases:
+        tab: 'jaber.sewing::lang.plugin.sewing'
+        label: 'jaber.sewing::lang.plugin.stocks_purchases'
 navigation:
     sewing:
         label: 'jaber.sewing::lang.plugin.sewing'
@@ -111,10 +117,16 @@ navigation:
                 icon: icon-square
                 permissions:
                     - sewing_models
+            stocks:
+                label: 'jaber.sewing::lang.plugin.stocks'
+                url: jaber/sewing/stocks
+                icon: icon-file-text-o
+                permissions:
+                    - stocks
             orders:
                 label: 'jaber.sewing::lang.plugin.orders'
                 url: jaber/sewing/orders
-                icon: icon-file-text-o
+                icon: icon-sort
                 permissions:
                     - orders
             reports:

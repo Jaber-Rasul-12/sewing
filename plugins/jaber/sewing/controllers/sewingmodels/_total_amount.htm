@@ -3,9 +3,9 @@
 <h1 id="budget_amount_spent" class="text-4xl font-bold text-green-600 bg-gray-100 p-4 rounded-lg shadow-md text-center price-box">
 
 <?php
-$formModel->load('orderItems');
+$formModel->load('model_items');
 echo "<span style='color: black;'>". trans('jaber.sewing::lang.plugin.total_price') ." :  </span>";
-echo    $formModel->orderItems->sum('total') ." $ " ; ?>
+echo    $formModel->model_items->sum('total') ." $ " ; ?>
 </h1>
 
 

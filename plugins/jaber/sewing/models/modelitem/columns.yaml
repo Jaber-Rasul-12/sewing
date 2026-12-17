@@ -1,0 +1,24 @@
+columns:
+    id:
+        label: 'jaber.sewing::lang.model.modelitem.id'
+        type: number
+    material:
+        label: 'jaber.sewing::lang.model.modelitem.material'
+        relation: material
+        select: name
+    unit:
+        label: 'jaber.sewing::lang.model.modelitem.unit'
+        relation: unit
+        select: name
+    quantity:
+        label: 'jaber.sewing::lang.model.modelitem.quantity'
+        type: number
+    total:
+        label: 'jaber.sewing::lang.model.modelitem.total'
+        type: text
+    created_at:
+        label: 'jaber.sewing::lang.model.modelitem.created_at'
+        type: datetime
+    updated_at:
+        label: 'jaber.sewing::lang.model.modelitem.updated_at'
+        type: datetime

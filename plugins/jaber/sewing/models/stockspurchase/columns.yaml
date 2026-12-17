@@ -1,0 +1,37 @@
+columns:
+    id:
+        label: 'jaber.sewing::lang.model.stockspurchase.id'
+        type: number
+   
+    material:
+        label: 'jaber.sewing::lang.model.stockspurchase.material'
+        relation: material
+        select: name
+    unit:
+        label: 'jaber.sewing::lang.model.stockspurchase.unit'
+        relation: unit
+        select: name
+    purchase[FullQualityName]:
+        label: 'jaber.sewing::lang.model.stockspurchase.purchase'
+
+    unit_price:
+        label: 'jaber.sewing::lang.model.stockspurchase.unit_price'
+        type: text
+    quantity:
+        label: 'jaber.sewing::lang.model.stockspurchase.quantity'
+        type: text
+    status:
+        label: 'jaber.sewing::lang.model.stockspurchase.status'
+        type: jaber-list-switch
+        icon: true
+        text-color: true
+        font-size: 20
+    total:
+        label: 'jaber.sewing::lang.model.stockspurchase.total'
+        type: text
+    created_at:
+        label: 'jaber.sewing::lang.model.stockspurchase.created_at'
+        type: datetime
+    updated_at:
+        label: 'jaber.sewing::lang.model.stockspurchase.updated_at'
+        type: datetime

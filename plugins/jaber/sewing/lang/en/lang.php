@@ -11,8 +11,8 @@ return [
         'units' => 'Units',
         'purchases' => 'Purchases',
         'categories' => 'Categories',
-        'orders' => 'Orders',
-        'order_items' => 'Order items',
+        'stocks' => 'Stocks',
+        'model_items' => 'Stock items',
         'type_expenses' => 'Type expenses',
         'expenses' => 'Expenses',
         'materials' => 'Materials',
@@ -22,8 +22,13 @@ return [
         'select' => 'Select',
         'total_price' => 'Total price',
         'paids' => 'Paids',
-        'reports'=>'Reports',
+        'orders' => 'Orders',
+        'prices' => 'Prices',
+        'StocksPurchase'=>'Stocks purchase',
+        'reports' => 'Reports',
         'message_delete' => 'You cannot delete this product because it has points',
+        'selling_unit_price_require' => 'Selling unit price is required',
+        'stocks_purchases'=>'Stocks purchases',
     ],
     'model' => [
         'productionstage' => [
@@ -86,27 +91,31 @@ return [
             'created_at' => 'Created at',
             'updated_at' => 'Updated at',
         ],
-        'order' => [
+        'stock' => [
             'id' => 'Id',
             'customer' => 'Customer',
             'model' => 'Model',
-            'order_date' => 'Order date',
+            'stock_date' => 'Stock date',
             'due_date' => 'Due date',
             'status' => 'Status',
             'total' => 'Total',
-            'avilable_quantity'=>'Avilable quantity',
+            'avilable_quantity' => 'Avilable quantity',
             'ready' => 'Ready',
-            'selling_price'=>'Selling price',
+            'selling_price' => 'Selling price',
             'total_price' => 'Total price',
+            'selling_unit_price' => 'Selling unit price',
+            'unit_price' => 'Unit price',
             'delivered' => 'Delivered',
+            'StocksPurchase'=>'Stocks purchase',
+            'prices' => 'Prices',
             'cancelled' => 'Cancelled',
             'deleted_at' => 'Deleted at',
             'created_at' => 'Created at',
             'updated_at' => 'Updated at',
         ],
-        'orderitem' => [
+        'modelitem' => [
             'id' => 'Id',
-            'order' => 'Order',
+            'stock' => 'Stock',
             'model' => 'Model',
             'material' => 'Material',
             'unit' => 'Unit',
@@ -155,6 +164,42 @@ return [
             'created_at' => 'Created at',
             'updated_at' => 'Updated at',
         ],
+        'order' => [
+            'id' => 'Id',
+            'customer_id' => 'Customer id',
+            'stock_id' => 'Stock id',
+            'model_id' => 'Model id',
+            'stock_date' => 'Stock date',
+            'due_date' => 'Due date',
+            'stock' => 'Stock',
+            'total' => 'Total',
+            'total_price' => 'Total price',
+            'selling_price' => 'Selling price',
+            'created_at' => 'Created at',
+            'updated_at' => 'Updated at',
+        ],
+        'price' => [
+            'id' => 'Id',
+            'stock' => 'Stock',
+            'selling_price' => 'Selling price',
+            'selling_unit_price' => 'Selling unit price',
+            'status' => 'Status',
+            'created_at' => 'Created at',
+            'updated_at' => 'Updated at',
+        ],
+        'stockspurchase' => [
+            'id' => 'Id',
+            'stock' => 'Stock',
+            'material' => 'Material',
+            'unit' => 'Unit',
+            'purchase' => 'Purchase',
+            'quantity' => 'Quantity',
+            'unit_price'=>'Unit price',
+            'status' => 'Status',
+            'total' => 'Total',
+            'created_at' => 'Created at',
+            'updated_at' => 'Updated at',
+        ],
     ],
     'controller' => [
         'productionstages' => [
@@ -175,11 +220,11 @@ return [
         'categories' => [
             'categories' => 'Categories',
         ],
-        'orders' => [
-            'orders' => 'Orders',
+        'stocks' => [
+            'stocks' => 'Stocks',
         ],
-        'orderitems' => [
-            'orderitems' => 'Orderitems',
+        'modelitems' => [
+            'modelitems' => 'Model tems',
         ],
         'typeexpenses' => [
             'typeexpenses' => 'Typeexpenses',
@@ -192,6 +237,12 @@ return [
         ],
         'sewingmodels' => [
             'sewingmodels' => 'Sewingmodels',
+        ],
+        'orders' => [
+            'orders' => 'Orders',
+        ],
+        'prices' => [
+            'prices' => 'Prices',
         ],
     ],
 ];

@@ -34,14 +34,40 @@ class Purchase extends Model
         'uuid'          => 'nullable|string|max:36|unique:jaber_sewing_purchases,uuid',
     ];
 
-      public function getFullQualityNameAttribute()
-  {
-    $this->load('material');
-    $this->load('unit');
-    $this->load('supplier');
+public function getFullQualityNameAttribute()
+{
+    $this->load('material', 'unit', 'supplier');
 
-    return $this->material->name  . ' - '. $this->unit->name . ' - ' . $this->supplier->name . ' - (' .  $this->quantity . ' ) ( ' . $this->total_price .  ')';
-  }
+    $remaining = $this->remaining_quantity;
+
+    // إذا كانت الفاتورة مستهلكة بالكامل، أظهر ذلك بوضوح
+    $remainingLabel = $remaining > 0
+        ? 'المتبقي: ' . $remaining
+        : 'مستهلكة بالكامل';
+
+    return sprintf(
+        '%s - %s - %s - (الكمية: %s) (%s) (%s)',
+        $this->material->name ?? '',
+        $this->unit->name ?? '',
+        $this->supplier->name ?? '',
+        $this->quantity,
+        $remainingLabel,
+        $this->total_price
+    );
+}
+
+/**
+ * الكمية المتبقية من الفاتورة
+ * = الكمية الأصلية − مجموع الكميات المستهلكة في StocksPurchase المؤكدة
+ */
+public function getRemainingQuantityAttribute()
+{
+    $used = \Jaber\Sewing\Models\StocksPurchase::where('purchase_id', $this->id)
+        ->where('status', 1)
+        ->sum('quantity');
+
+    return max(0, (float) $this->quantity - (float) $used);
+}
 
       public $belongsTo = [
         'material' => [
@@ -107,8 +133,12 @@ public function filterFields($fields, $context = null)
      * @var array Relations
      */
     public $hasMany = [
-        'orderItems' => [
-            \Jaber\Sewing\Models\OrderItem::class,
+        'model_items' => [
+            \Jaber\Sewing\Models\ModelItem::class,
+            'key' => 'purchase_id',
+        ],
+                                'StocksPurchase' => [
+            \Jaber\Sewing\Models\StocksPurchase::class,
             'key' => 'purchase_id',
         ],
     ];

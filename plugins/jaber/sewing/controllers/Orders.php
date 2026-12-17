@@ -2,18 +2,15 @@
 
 use Backend\Classes\Controller;
 use BackendMenu;
-use Jaber\Sewing\Models\SewingModel;
 
 class Orders extends Controller
 {
-    public $implement = [        'Backend\Behaviors\ListController',        'Backend\Behaviors\FormController'  , \Backend\Behaviors\RelationController::class  ];
+    public $implement = [        'Backend\Behaviors\ListController',        'Backend\Behaviors\FormController'   , \Backend\Behaviors\RelationController::class   ];
     
     public $listConfig = 'config_list.yaml';
     public $formConfig = 'config_form.yaml';
-
     public $relationConfig = 'relation_config.yaml';
    
-
     public $requiredPermissions = [
         'orders' 
     ];
@@ -23,25 +20,8 @@ class Orders extends Controller
         parent::__construct();
         BackendMenu::setContext('Jaber.Sewing', 'sewing', 'orders');
     }
-                 public function formGetRedirectUrl($context = null, $model = null)
-    {
-        $url = post('url');
 
-
-        if (($url == 'create') && !empty($url)) {
-            return "jaber/sewing/orders/create";
-        }else if (($url == 'preview') && !empty($url)) {
-            return "jaber/sewing/orders/$url/$model->id";
-        }else {
-            if ((post("close") == 1) && !empty(post("close"))) {
-                return "jaber/sewing/orders";
-            } else {
-                return "jaber/sewing/orders/update/$model->id";
-            }
-        }
-    }
-
-    public function relationExtendRefreshResults($field)
+        public function relationExtendRefreshResults($field)
     {
 
 
@@ -66,6 +46,4 @@ class Orders extends Controller
 
         return [];
     }
-
-   
 }

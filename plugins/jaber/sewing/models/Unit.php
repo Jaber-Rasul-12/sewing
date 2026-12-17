@@ -42,8 +42,12 @@ class Unit extends Model
             \Jaber\Sewing\Models\Purchase::class,
             'key' => 'unit_id',
         ],
-                'orderItems' => [
-            \Jaber\Sewing\Models\OrderItem::class,
+                'model_items' => [
+            \Jaber\Sewing\Models\ModelItem::class,
+            'key' => 'unit_id',
+        ],
+                        'StocksPurchase' => [
+            \Jaber\Sewing\Models\StocksPurchase::class,
             'key' => 'unit_id',
         ],
     ];

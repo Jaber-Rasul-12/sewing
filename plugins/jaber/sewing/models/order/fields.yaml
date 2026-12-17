@@ -3,7 +3,6 @@ fields:
         label: 'jaber.sewing::lang.model.order.customer'
         span: auto
         type: relation
-        select: name
         placeholder: 'jaber.sewing::lang.plugin.select'
     model:
         label: 'jaber.sewing::lang.model.order.model'
@@ -11,44 +10,36 @@ fields:
         type: relation
         nameFrom: full_name
         placeholder: 'jaber.sewing::lang.plugin.select'
-    avilable_quantity:
-        label: 'jaber.sewing::lang.model.order.avilable_quantity'
+    stock_id:
+        label: 'jaber.sewing::lang.model.order.stock'
         span: auto
-        type: number
-        readOnly: true
-        dependsOn:
-            - model
-    order_date:
-        label: 'jaber.sewing::lang.model.order.order_date'
-        span: auto
-        type: datepicker
-        mode: date
-        ignoreTimezone: true
+        type: dropdown
+        dependsOn: model
+        placeholder: 'jaber.sewing::lang.plugin.select'
     due_date:
         label: 'jaber.sewing::lang.model.order.due_date'
         span: auto
         type: datepicker
-        mode: date
         ignoreTimezone: true
-
+        mode: date
     total:
         label: 'jaber.sewing::lang.model.order.total'
         span: auto
         type: number
-    total_price: 
+    total_price:
         label: 'jaber.sewing::lang.model.order.total_price'
         span: auto
         type: number
-        dependsOn: 
-            -  model
-            -  total
-
-    selling_price: 
+        dependsOn:
+            - total
+            - stock_id
+    selling_price:
         label: 'jaber.sewing::lang.model.order.selling_price'
         span: auto
         type: number
-
-            
+        dependsOn:
+            - total
+            - stock_id
     result:
         type: partial
         path: result_manager
@@ -58,7 +49,6 @@ fields:
         type: relationmanager
         span: auto
         context: ['update', 'preview']
-
     _logbook@update:
             type: jacob_logbook_log
             limitPerPage: 10 

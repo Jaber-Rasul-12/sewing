@@ -1,0 +1,44 @@
+fields:
+    material:
+        label: 'jaber.sewing::lang.model.stockspurchase.material'
+        span: auto
+        type: relation
+        select: name
+        placeholder: 'jaber.sewing::lang.plugin.select'
+    unit_id:
+        label: 'jaber.sewing::lang.model.stockspurchase.unit'
+        span: auto
+        type: dropdown
+        dependsOn: material
+        placeholder: 'jaber.sewing::lang.plugin.select'
+    purchase_id:
+        label: 'jaber.sewing::lang.model.stockspurchase.purchase'
+        span: auto
+        type: dropdown
+        placeholder: 'jaber.sewing::lang.plugin.select'
+        dependsOn:
+            - material
+            - unit_id
+    unit_price:
+        label: 'jaber.sewing::lang.model.stockspurchase.unit_price'
+        span: auto
+        type: text
+        dependsOn:
+            - material
+            - unit_id   
+            - purchase_id
+    quantity:
+        label: 'jaber.sewing::lang.model.stockspurchase.quantity'
+        span: auto
+        type: number
+    total:
+        label: 'jaber.sewing::lang.model.stockspurchase.total'
+        span: auto
+        type: number
+        dependsOn:
+            - unit_price
+            - quantity   
+    status:
+        label: 'jaber.sewing::lang.model.stockspurchase.status'
+        span: auto
+        type: switch

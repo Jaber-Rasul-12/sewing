@@ -1,0 +1,24 @@
+# ===================================
+#  Relation Behavior Config
+# ===================================
+
+
+
+prices:
+    label: 'jaber.sewing::lang.plugin.prices'
+    view:
+        list: $/jaber/sewing/models/price/columns.yaml
+        toolbarButtons: create|delete
+    manage:
+        list: $/jaber/sewing/models/price/columns.yaml
+        form: $/jaber/sewing/models/price/fields.yaml
+StocksPurchase:
+    label: 'jaber.sewing::lang.plugin.StocksPurchase'
+    view:
+        list: $/jaber/sewing/models/stockspurchase/columns.yaml
+        toolbarButtons: create|delete
+    manage:
+        list: $/jaber/sewing/models/stockspurchase/columns.yaml
+        form: $/jaber/sewing/models/stockspurchase/fields.yaml
+
+        

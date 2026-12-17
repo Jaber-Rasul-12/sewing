@@ -2,11 +2,11 @@
 #  Relation Behavior Config
 # ===================================
 
-orderItems:
-    label: 'jaber.sewing::lang.plugin.order_items'
+model_items:
+    label: 'jaber.sewing::lang.plugin.model_items'
     view:
-        list: $/jaber/sewing/models/orderitem/columns.yaml
+        list: $/jaber/sewing/models/modelitem/columns.yaml
         toolbarButtons: create|delete
     manage:
-        list: $/jaber/sewing/models/orderitem/columns.yaml
-        form: $/jaber/sewing/models/orderitem/fields.yaml
+        list: $/jaber/sewing/models/modelitem/columns.yaml
+        form: $/jaber/sewing/models/modelitem/fields.yaml

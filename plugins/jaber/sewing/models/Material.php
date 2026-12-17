@@ -45,8 +45,12 @@ class Material extends Model
             \Jaber\Sewing\Models\Purchase::class,
             'key' => 'material_id',
         ],
-                'orderItems' => [
-            \Jaber\Sewing\Models\OrderItem::class,
+                'model_items' => [
+            \Jaber\Sewing\Models\ModelItem::class,
+            'key' => 'material_id',
+        ],
+                'StocksPurchase' => [
+            \Jaber\Sewing\Models\StocksPurchase::class,
             'key' => 'material_id',
         ],
     ];

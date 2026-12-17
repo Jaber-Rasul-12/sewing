@@ -6,28 +6,19 @@ use Model;
 /**
  * Model
  */
-use \Winter\Storm\Database\Traits\Purgeable;
+
 use Jacob\Logbook\Traits\LogChanges;
 class Order extends Model
 {
     use \Winter\Storm\Database\Traits\Validation;
-
-    use Purgeable;
-    protected $purgeable = ['avilable_quantity' ];
     
+            use LogChanges;
 
-        use LogChanges;
   public $logBookModelName = 'jaber.sewing::lang.plugin.orders';
   public static function changeLogBookDisplayColumn($column)
   {
     return 'jaber.sewing::lang.model.order.' . $column;
   }
-    
-
-
-
-
-
 
 
     /**
@@ -35,25 +26,24 @@ class Order extends Model
      */
     public $table = 'jaber_sewing_orders';
 
-    /**
+       /**
      * @var array Validation rules
      */
     public $rules = [
-        'customer_id'  => 'required|integer|exists:jaber_sewing_customers,id',
-        'model_id'     => 'required|integer|exists:jaber_sewing_models,id',
-        'order_date'   => 'required|date',
-        'due_date'     => 'nullable|date|after_or_equal:order_date',
-        
-        'total'        => 'nullable|numeric',
-        'total_price' =>'nullable|numeric',
-        'selling_price'=>'nullable|numeric'
+        'customer_id'   => 'required|integer|exists:jaber_sewing_customers,id',
+        'model_id'      => 'required|integer|exists:jaber_sewing_models,id',
+        'stock_id'      => 'required|integer|exists:jaber_sewing_stocks,id',
+       
+        'due_date'      => 'nullable|date|after_or_equal:stock_date',
+        'total'         => 'required|numeric|min:0',
+        'total_price'   => 'required|numeric|min:0',
+        'selling_price' => 'required|numeric|min:0',
     ];
 
-
-
-   
-
-  public $belongsTo = [
+     /**
+     * @var array Relations
+     */
+    public $belongsTo = [
         'customer' => [
             \Jaber\Sewing\Models\Customer::class,
             'key' => 'customer_id',
@@ -74,156 +64,130 @@ class Order extends Model
             /**
      * المدفوعات = مجموع amount لكل paids
      */
-    public function getTotalPaidAttribute()
-    {
-        return  $this->paids()->sum('amount');
-    }
+     public function getTotalPaidAttribute()
+     {
+         return  $this->paids()->sum('amount');
+     }
+         public function getRemainingAmountAttribute()
+     {
+         if (!$this->selling_price) {
+             return 0;
+         }
+         return max(0,  $this->selling_price - $this->total_paid);
+     }
 
-        public function getRemainingAmountAttribute()
-    {
-        if (!$this->selling_price) {
-            return 0;
-        }
-        return max(0,  $this->selling_price - $this->total_paid);
-    }
-/* -------------------- Backend filterFields -------------------- */
+     
 
-/* -------------------- Backend filterFields -------------------- */
 
-public function filterFields($fields, $context = null)
+
+    public function filterFields($fields, $context = null)
 {
-    $modelId = $fields->model->value ?? null;
-    $qty     = (float) ($fields->total->value ?? 0);
 
-    // حساب التكلفة الإجمالية
-    if ($modelId && $qty > 0 && $model = SewingModel::find($modelId)) {
-        $unitCost = (float) $model->orderItems()->sum('total');
-        $fields->total_price->value = round($unitCost * $qty, 2);
+    if(isset($fields->total->value) && !empty($fields->total->value) && isset($fields->stock_id->value) && !empty($fields->stock_id->value)) {
+        $stock = Stock::with(['prices'])->find($fields->stock_id->value);
+        $fields->total_price->value  = (float) $stock->unit_price * (float) $fields->total->value;
+        $fields->selling_price->value  = (float)  $stock->prices()->where('status' , true)->first()->selling_unit_price * (float) $fields->total->value;
+
+        
     } else {
         $fields->total_price->value = 0;
+        $fields->selling_price->value  = 0;
     }
 
-    // الكمية المتاحة للموديل المختار
-    $fields->avilable_quantity->value = $modelId
-        ? $this->getAvailableQtyForModel((int) $modelId)
-        : 0;
+
+
+       
+
 }
 
 
-/* -------------------- Validation -------------------- */
-
-public function beforeValidate()
+public function getStockIdOptions()
 {
-    $this->validatePurchasedStock();
-}
+    // معرف النموذج المختار في الحقل model (إن وجد)
+    $modelId = $formData['model'] ?? null;
 
-protected function validatePurchasedStock()
-{
-    if (!$this->model_id || !$this->total || (float) $this->total <= 0) {
-        return;
+    // جلب المخزونات المرتبطة بالنموذج المختار فقط
+    $query = \Jaber\Sewing\Models\Stock::with('model');
+    if ($modelId) {
+        $query->where('model_id', $modelId);
     }
+    $stocks = $query->get();
 
-    $bomPerMaterial = OrderItem::where('model_id', $this->model_id)
-        ->whereNotNull('material_id')
-        ->groupBy('material_id')
-        ->select('material_id', \Db::raw('SUM(quantity) as qty_per_piece'))
-        ->pluck('qty_per_piece', 'material_id');
-
-    if ($bomPerMaterial->isEmpty()) {
-        return;
-    }
-
-    $orderQty = (float) $this->total;
-    $errors   = [];
-
-    foreach ($bomPerMaterial as $materialId => $qtyPerPiece) {
-        $required  = (float) $qtyPerPiece * $orderQty;
-        $available = $this->getMaterialAvailableQty($materialId);
-
-        if ($required > $available + 1e-6) {
-            $materialName = optional(Material::find($materialId))->name
-                ?: "#{$materialId}";
-
-            $errors[] = sprintf(
-                'المادة (%s) غير كافية — مطلوب: %s / متوفر: %s',
-                $materialName,
-                round($required, 3),
-                round($available, 3)
-            );
-        }
-    }
-
-    if (!empty($errors)) {
-        throw new \ValidationException(['total' => $errors]);
-    }
-}
-
-/* -------------------- Helpers -------------------- */
-
-protected function getMaterialAvailableQty($materialId)
-{
-    $purchased = (float) Purchase::where('material_id', $materialId)->sum('quantity');
-    $consumed  = 0.0;
-
-    $bomPerModel = OrderItem::where('material_id', $materialId)
-        ->groupBy('model_id')
-        ->select('model_id', \Db::raw('SUM(quantity) as qty_per_piece'))
-        ->pluck('qty_per_piece', 'model_id');
-
-    foreach ($bomPerModel as $modelId => $qtyPerPiece) {
-        $otherOrdersQty = (float) self::where('model_id', $modelId)
-            ->where('id', '!=', (int) $this->id)
-            ->where('total', '>', 0)
+    $options = [];
+    foreach ($stocks as $stock) {
+        // حساب الكمية المستهلكة من هذا المخزون في الطلبات الأخرى (باستثناء الطلب الحالي إن كان تعديلًا)
+        $used = \Jaber\Sewing\Models\Order::where('stock_id', $stock->id)
+            ->when($this->id, function ($q) {
+                $q->where('id', '!=', $this->id); // استثناء الطلب الحالي عند التعديل
+            })
             ->sum('total');
 
-        $consumed += (float) $qtyPerPiece * $otherOrdersQty;
+        $remaining = (float) $stock->total - (float) $used;
+
+        // عرض المخزون فقط إذا كانت الكمية المتبقية أكبر من صفر
+        if ($remaining > 0) {
+            // يمكنك تخصيص النص المعروض كما تشاء
+            $label = sprintf(
+                '%s — متبقي: %s',
+                $stock->full_name, // يستخدم الـ accessor الموجود في Stock
+                $remaining
+            );
+            $options[$stock->id] = $label;
+        }
     }
 
-    return $purchased - $consumed;
+    return $options;
 }
 
-public function getAvailableQtyForModel($modelId)
+    public function beforeValidate()
 {
-    $bomPerMaterial = OrderItem::where('model_id', $modelId)
-        ->whereNotNull('material_id')
-        ->groupBy('material_id')
-        ->select('material_id', \Db::raw('SUM(quantity) as qty_per_piece'))
-        ->pluck('qty_per_piece', 'material_id');
-
-    if ($bomPerMaterial->isEmpty()) {
-        return 0;
+    // إذا لم يكن stock_id أو total محددين، لا حاجة للتحقق
+    if (!$this->stock_id || !$this->total) {
+        return;
     }
 
-    $minPieces = null;
-
-    foreach ($bomPerMaterial as $materialId => $qtyPerPiece) {
-        $qtyPerPiece = (float) $qtyPerPiece;
-        if ($qtyPerPiece <= 0) {
-            continue;
-        }
-
-        $available = $this->getMaterialAvailableQty($materialId);
-        $pieces    = max(0, (int) floor($available / $qtyPerPiece));
-
-        if ($minPieces === null || $pieces < $minPieces) {
-            $minPieces = $pieces;
-        }
+    $stock = \Jaber\Sewing\Models\Stock::find($this->stock_id);
+    if (!$stock) {
+        return;
     }
 
-    return $minPieces ?? 0;
+    // حساب الكمية المستهلكة من هذا المخزون في الطلبات الأخرى (باستثناء الطلب الحالي)
+    $used = \Jaber\Sewing\Models\Order::where('stock_id', $this->stock_id)
+        ->when($this->id, function ($q) {
+            $q->where('id', '!=', $this->id);
+        })
+        ->sum('total');
+
+    $remaining = (float) $stock->total - (float) $used;
+
+    if ((float) $this->total > $remaining) {
+        // إضافة خطأ تحقق مرتبط بحقل total
+        $this->errors()->add(
+            'total',
+            sprintf(
+                'الكمية المطلوبة (%s) أكبر من الكمية المتبقية في المخزون (%s).',
+                $this->total,
+                $remaining
+            )
+        );
+    }
 }
+
+
 
                             /**
      * Perform actions before deleting 
      *
      * @throws \ValidationException
      */
-    public function beforeDelete()
-    {
-        foreach ($this->hasMany as $relation => $details) {
-            if ($this->{$relation}->count() > 0) {
-                throw new \ValidationException(['name' => trans('jaber.sewing::lang.plugin.message_delete')]);
-            }
-        }
-    }
+     public function beforeDelete()
+     {
+         foreach ($this->hasMany as $relation => $details) {
+             if ($this->{$relation}->count() > 0) {
+                 throw new \ValidationException(['name' => trans('jaber.sewing::lang.plugin.message_delete')]);
+             }
+         }
+     }
+
+
 }

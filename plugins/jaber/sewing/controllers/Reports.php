@@ -243,7 +243,7 @@ class Reports extends Controller
             ->keyBy('material_id');
 
         // 3) المستهلك من كل الطلبات (BOM × كمية الطلب)
-        $consumed = DB::table('jaber_sewing_order_items as oi')
+        $consumed = DB::table('jaber_sewing_model_items as oi')
             ->join('jaber_sewing_orders as o', 'o.model_id', '=', 'oi.model_id')
             ->whereNotNull('oi.material_id')
             ->where('o.total', '>', 0)

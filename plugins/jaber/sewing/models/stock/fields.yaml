@@ -1,0 +1,61 @@
+fields:
+    model:
+        label: 'jaber.sewing::lang.model.stock.model'
+        span: auto
+        type: relation
+        nameFrom: full_name
+        placeholder: 'jaber.sewing::lang.plugin.select'
+    stock_date:
+        label: 'jaber.sewing::lang.model.stock.stock_date'
+        span: auto
+        type: datepicker
+        mode: date
+        ignoreTimezone: true
+
+
+    total:
+        label: 'jaber.sewing::lang.model.stock.total'
+        span: auto
+        type: number
+    unit_price:
+        label: 'jaber.sewing::lang.model.stock.unit_price'
+        span: auto
+        type: number
+        dependsOn: 
+            -  model
+    total_price: 
+        label: 'jaber.sewing::lang.model.stock.total_price'
+        span: auto
+        type: number
+        dependsOn: 
+            -  model
+            -  total
+    selling_unit_price:
+        label: 'jaber.sewing::lang.model.stock.selling_unit_price'
+        span: auto
+        context: 'create'
+        type: number
+
+            
+    result:
+        type: partial
+        path: result_manager
+        context: ['update', 'preview']
+
+    prices:
+        label: 'jaber.sewing::lang.model.stock.prices'
+        type: relationmanager
+        span: auto
+        context: ['update', 'preview']
+    StocksPurchase:
+        label: 'jaber.sewing::lang.model.stock.StocksPurchase'
+        type: relationmanager
+        span: auto
+        context: ['update', 'preview']
+    _logbook@update:
+            type: jacob_logbook_log
+            limitPerPage: 10 
+            startPage: 1 
+            permissions: log_changes_sewing
+            showUndoChangesButton: true 
+            refreshFormAfterUndo: true 

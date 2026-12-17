@@ -58,8 +58,8 @@ class SewingModel extends Model
         \Jaber\Sewing\Models\Order::class,
         'key' => 'model_id',
     ],
-        'orderItems' => [
-            \Jaber\Sewing\Models\OrderItem::class,
+        'model_items' => [
+            \Jaber\Sewing\Models\ModelItem::class,
             'key' => 'model_id',
         ],
     ];
@@ -86,6 +86,12 @@ class SewingModel extends Model
 
     return $fullName;
 }
+
+         public function getTotalPriceAttribute()
+     {
+     
+         return $this->model_items->sum('total');
+     }
 
 
                             /**

@@ -12,8 +12,8 @@ class BuilderTableCreateJaberSewingOrders extends Migration
             $table->engine = 'InnoDB';
             $table->increments('id')->unsigned();
             $table->integer('customer_id')->unsigned();
+            $table->integer('stock_id')->unsigned();
             $table->integer('model_id')->unsigned();
-            $table->date('order_date');
             $table->date('due_date')->nullable();
             $table->decimal('total' , 15, 2);
             $table->decimal('total_price' , 15, 2);
@@ -22,6 +22,10 @@ class BuilderTableCreateJaberSewingOrders extends Migration
             
             $table->timestamp('created_at')->nullable();
             $table->timestamp('updated_at')->nullable();
+            $table->foreign('stock_id')
+                    ->references('id')
+                    ->on('jaber_sewing_stocks')
+                    ->onDelete('cascade')->onUpdate('cascade');
             $table->foreign('customer_id')
                     ->references('id')
                     ->on('jaber_sewing_customers')

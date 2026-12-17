@@ -1,0 +1,19 @@
+columns:
+    id:
+        label: 'jaber.sewing::lang.model.price.id'
+        type: number
+    selling_unit_price:
+        label: 'jaber.sewing::lang.model.price.selling_unit_price'
+        type: text
+    status:
+        label: 'jaber.sewing::lang.model.price.status'
+        type: jaber-list-switch
+        icon: true
+        text-color: true
+        font-size: 20
+    created_at:
+        label: 'jaber.sewing::lang.model.price.created_at'
+        type: datetime
+    updated_at:
+        label: 'jaber.sewing::lang.model.price.updated_at'
+        type: datetime

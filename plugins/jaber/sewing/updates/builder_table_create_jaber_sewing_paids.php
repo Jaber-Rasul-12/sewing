@@ -16,10 +16,10 @@ class BuilderTableCreateJaberSewingPaids extends Migration
             $table->timestamp('created_at')->nullable();
             $table->timestamp('updated_at')->nullable();
 
-            $table->foreign('order_id')
-                    ->references('id')
-                    ->on('jaber_sewing_orders')
-                    ->onDelete('cascade')->onUpdate('cascade');
+            // $table->foreign('order_id')
+            //         ->references('id')
+            //         ->on('jaber_sewing_orders')
+            //         ->onDelete('cascade')->onUpdate('cascade');
         });
     }
     

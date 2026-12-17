@@ -1,0 +1,16 @@
+fields:
+    selling_unit_price:
+        label: 'jaber.sewing::lang.model.price.selling_unit_price'
+        span: auto
+        type: number
+    status:
+        label: 'jaber.sewing::lang.model.price.status'
+        span: auto
+        type: switch
+    _logbook@update:
+        type: jacob_logbook_log
+        limitPerPage: 10 
+        startPage: 1 
+        permissions: log_changes_statsion
+        showUndoChangesButton: true 
+        refreshFormAfterUndo: true 

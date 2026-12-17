@@ -1,0 +1,10 @@
+name: 'jaber.sewing::lang.controller.stocks.stocks'
+form: $/jaber/sewing/models/stock/fields.yaml
+modelClass: Jaber\Sewing\Models\Stock
+defaultRedirect: jaber/sewing/stocks
+create:
+    redirect: 'jaber/sewing/stocks/update/:id'
+    redirectClose: jaber/sewing/stocks
+update:
+    redirect: jaber/sewing/stocks
+    redirectClose: jaber/sewing/stocks

@@ -41,14 +41,14 @@ class SewingModels extends Controller
      public function relationExtendRefreshResults($field)
     {
 
-        if (($field == 'orderItems') ) {
+        if (($field == 'model_items') ) {
             $model = $this->formGetModel();
             if (!$model || ($model->type == 'SewingModel' && !$model->exists)) {
                 return ['#result' => 'Error: Model not found!'];
             }
-            $model->reloadRelations('orderItems');
+            $model->reloadRelations('model_items');
 
-            $total = $model->orderItems->sum('total');
+            $total = $model->model_items->sum('total');
 
             $result =  "<span style='color: black;'>" . trans('jaber.sewing::lang.plugin.total_price') . " :  </span>" . $total . ' ' . ' $ ';
 

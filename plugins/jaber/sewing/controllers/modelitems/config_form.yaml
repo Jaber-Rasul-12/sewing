@@ -1,0 +1,10 @@
+name: 'jaber.sewing::lang.controller.modelitems.modelitems'
+form: $/jaber/sewing/models/modelitem/fields.yaml
+modelClass: Jaber\Sewing\Models\ModelItem
+defaultRedirect: jaber/sewing/modelitems
+create:
+    redirect: 'jaber/sewing/modelitems/update/:id'
+    redirectClose: jaber/sewing/modelitems
+update:
+    redirect: jaber/sewing/modelitems
+    redirectClose: jaber/sewing/modelitems

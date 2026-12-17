@@ -25,11 +25,11 @@
     - 'Created table jaber_sewing_models'
     - builder_table_create_jaber_sewing_models.php
 1.0.10:
-    - 'Created table jaber_sewing_orders'
-    - builder_table_create_jaber_sewing_orders.php
+    - 'Created table jaber_sewing_Stocks'
+    - builder_table_create_jaber_sewing_stocks.php
 1.0.11:
-    - 'Created table jaber_sewing_order_items'
-    - builder_table_create_jaber_sewing_order_items.php
+    - 'Created table jaber_sewing_model_items'
+    - builder_table_create_jaber_sewing_model_items.php
 1.0.12:
     - 'Created table jaber_sewing_type_expenses'
     - builder_table_create_jaber_sewing_type_expenses.php
@@ -37,5 +37,14 @@
     - 'Created table jaber_sewing_expenses'
     - builder_table_create_jaber_sewing_expenses.php
 1.0.14:
+    - 'Created table builder_table_create_jaber_sewing_orders'
+    - builder_table_create_jaber_sewing_orders.php
+1.0.15:
     - 'Created table jaber_sewing_paids'
     - builder_table_create_jaber_sewing_paids.php
+1.0.16:
+    - 'Created table builder_table_create_jaber_sewing_prices'
+    - builder_table_create_jaber_sewing_prices.php
+1.0.17:
+    - 'Created table jaber_sewing_stocks_purchases'
+    - builder_table_create_jaber_sewing_stocks_purchases.php
