@@ -11,6 +11,6 @@ fields:
         type: jacob_logbook_log
         limitPerPage: 10 
         startPage: 1 
-        permissions: log_changes_statsion
+        permissions: log_changes_sewing
         showUndoChangesButton: true 
         refreshFormAfterUndo: true 
