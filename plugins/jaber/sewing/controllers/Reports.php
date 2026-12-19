@@ -67,11 +67,14 @@ class Reports extends Controller
             ->orderBy('expense_date', 'desc')
             ->get();
 
-        // ----- Payroll (يعمل فقط مع monthly / yearly) -----
+        // ----- Payroll -----
         $salariesData = $this->getPayrollData($type);
 
-        // ----- Stock (snapshot — لا يتأثر بفلتر الفترة) -----
+        // ----- Raw Materials (StocksPurchase) -----
         $stockData = $this->getStockData();
+
+        // ----- Finished Goods (Stock) -----
+        $finishedData = $this->getFinishedGoodsData();
 
         // ============================================================
         //  Orders aggregation
@@ -96,16 +99,13 @@ class Reports extends Controller
                 $orderPaid  += (float) $paid->amount;
                 $totalPaids += (float) $paid->amount;
 
-                // ✅ حماية created_at
                 $paidDate = '—';
                 if ($paid->created_at) {
                     try {
                         $paidDate = ($paid->created_at instanceof Carbon
                             ? $paid->created_at
                             : Carbon::parse($paid->created_at))->format('Y-m-d');
-                    } catch (\Throwable $e) {
-                        $paidDate = '—';
-                    }
+                    } catch (\Throwable $e) { $paidDate = '—'; }
                 }
 
                 $paidsDetails[] = [
@@ -120,16 +120,13 @@ class Reports extends Controller
             $remaining = max(0, $sellingPrice - $orderPaid);
             $totalRemaining += $remaining;
 
-            // ✅ حماية created_at
             $orderDate = '—';
             if ($order->created_at) {
                 try {
                     $orderDate = ($order->created_at instanceof Carbon
                         ? $order->created_at
                         : Carbon::parse($order->created_at))->format('Y-m-d');
-                } catch (\Throwable $e) {
-                    $orderDate = '—';
-                }
+                } catch (\Throwable $e) { $orderDate = '—'; }
             }
 
             $ordersDetails[] = [
@@ -161,9 +158,7 @@ class Reports extends Controller
                     $purchaseDate = ($p->purchase_date instanceof Carbon
                         ? $p->purchase_date
                         : Carbon::parse($p->purchase_date))->format('Y-m-d');
-                } catch (\Throwable $e) {
-                    $purchaseDate = (string) $p->purchase_date;
-                }
+                } catch (\Throwable $e) { $purchaseDate = (string) $p->purchase_date; }
             }
 
             $purchasesDetails[] = [
@@ -193,9 +188,7 @@ class Reports extends Controller
                     $expenseDate = ($e->expense_date instanceof Carbon
                         ? $e->expense_date
                         : Carbon::parse($e->expense_date))->format('Y-m-d');
-                } catch (\Throwable $ex) {
-                    $expenseDate = (string) $e->expense_date;
-                }
+                } catch (\Throwable $ex) { $expenseDate = (string) $e->expense_date; }
             }
 
             $expensesDetails[] = [
@@ -231,40 +224,57 @@ class Reports extends Controller
                     'end'   => $end->toDateString(),
                 ],
                 'summary' => [
+                    // المبيعات
                     'total_sales'       => number_format($totalSales, 2),
                     'total_costs'       => number_format($totalCosts, 2),
                     'total_paids'       => number_format($totalPaids, 2),
                     'total_remaining'   => number_format($totalRemaining, 2),
+
+                    // المصروفات
                     'total_purchases'   => number_format($totalPurchases, 2),
                     'total_expenses'    => number_format($totalExpenses, 2),
                     'total_salaries'    => number_format($totalSalaries, 2),
+
+                    // المواد الخام (StocksPurchase)
+                    'total_stock_value' => number_format($stockData['total_value'], 2),
+                    'stock_count'       => $stockData['count'],
+
+                    // البضاعة الجاهزة (جديد)
+                    'finished_produced_qty'          => number_format($finishedData['total_produced_qty'], 0),
+                    'finished_sold_qty'              => number_format($finishedData['total_sold_qty'], 0),
+                    'finished_remaining_qty'         => number_format($finishedData['total_remaining_qty'], 0),
+                    'finished_remaining_selling_value' => number_format($finishedData['total_remaining_selling_value'], 2),
+                    'finished_remaining_cost_value'    => number_format($finishedData['total_remaining_cost_value'], 2),
+
+                    // الربح
                     'gross_profit'      => number_format($grossProfit, 2),
                     'net_profit'        => number_format($netProfit, 2),
                     'profit_margin'     => number_format($profitMargin, 1),
+
+                    // العدادات
                     'orders_count'      => $orders->count(),
                     'purchases_count'   => $purchases->count(),
                     'expenses_count'    => $expenses->count(),
                     'salaries_count'    => count($salariesList),
-                    'total_stock_value' => number_format($stockData['total_value'], 2),
-                    'stock_count'       => $stockData['count'],
                 ],
-                'orders'    => $ordersDetails,
-                'paids'     => $paidsDetails,
-                'purchases' => $purchasesDetails,
-                'expenses'  => $expensesDetails,
-                'salaries'  => $salariesList,
-                'stock'     => $stockData['rows'],
-                'chart'     => $chart,
+                'orders'          => $ordersDetails,
+                'paids'           => $paidsDetails,
+                'purchases'       => $purchasesDetails,
+                'expenses'        => $expensesDetails,
+                'salaries'        => $salariesList,
+                'stock'           => $stockData['rows'],
+                'finished_goods'  => $finishedData['rows'],
+                'chart'           => $chart,
             ],
         ];
     }
 
     // ================================================================
-    //  المخزون المتبقي (snapshot - لا يتأثر بفلتر الفترة)
+    //  ✅ المواد الخام — تعتمد StocksPurchase المؤكدة (status = 1)
     // ================================================================
     protected function getStockData()
     {
-        // 1) المشتريات مجمّعة حسب المادة (كمية + تكلفة)
+        // 1) المشتريات مجمّعة حسب المادة
         $purchases = DB::table('jaber_sewing_purchases')
             ->select(
                 'material_id',
@@ -276,7 +286,7 @@ class Reports extends Controller
             ->get()
             ->keyBy('material_id');
 
-        // 2) آخر وحدة مستخدمة لكل مادة (للعرض فقط)
+        // 2) آخر وحدة لكل مادة
         $units = DB::table('jaber_sewing_purchases as p')
             ->join('jaber_sewing_units as u', 'u.id', '=', 'p.unit_id')
             ->whereNotNull('p.material_id')
@@ -288,18 +298,27 @@ class Reports extends Controller
             ->get()
             ->keyBy('material_id');
 
-        // 3) المستهلك من كل الطلبات (BOM × كمية الطلب)
-        $consumed = DB::table('jaber_sewing_model_items as oi')
-            ->join('jaber_sewing_orders as o', 'o.model_id', '=', 'oi.model_id')
-            ->whereNotNull('oi.material_id')
-            ->where('o.total', '>', 0)
-            ->select('oi.material_id', DB::raw('SUM(oi.quantity * o.total) as used_qty'))
-            ->groupBy('oi.material_id')
+        // 3) ✅ المستهلك الفعلي = مجموع StocksPurchase المؤكدة
+        $consumed = DB::table('jaber_sewing_stocks_purchases')
+            ->select('material_id', DB::raw('SUM(quantity) as used_qty'))
+            ->where('status', 1)
+            ->whereNotNull('material_id')
+            ->groupBy('material_id')
+            ->get()
+            ->keyBy('material_id');
+
+        // 4) ✅ المحجوز (معلق) = StocksPurchase غير المؤكدة
+        $pending = DB::table('jaber_sewing_stocks_purchases')
+            ->select('material_id', DB::raw('SUM(quantity) as pending_qty'))
+            ->where('status', 0)
+            ->whereNotNull('material_id')
+            ->groupBy('material_id')
             ->get()
             ->keyBy('material_id');
 
         $materialIds = $purchases->keys()
             ->merge($consumed->keys())
+            ->merge($pending->keys())
             ->unique()
             ->values();
 
@@ -318,7 +337,10 @@ class Reports extends Controller
             $purchasedQty = (float) ($purchases[$matId]->total_qty ?? 0);
             $totalCost    = (float) ($purchases[$matId]->total_cost ?? 0);
             $usedQty      = (float) ($consumed[$matId]->used_qty ?? 0);
-            $remainingQty = $purchasedQty - $usedQty;
+            $pendingQty   = (float) ($pending[$matId]->pending_qty ?? 0);
+
+            $remainingQty = $purchasedQty - $usedQty; // متبقي فعلي في المخزن
+            $availableQty = $remainingQty - $pendingQty; // متاح للحجز
 
             $avgPrice       = $purchasedQty > 0 ? $totalCost / $purchasedQty : 0;
             $remainingValue = $remainingQty * $avgPrice;
@@ -333,6 +355,8 @@ class Reports extends Controller
                 'unit'            => $units[$matId]->unit_name ?? '—',
                 'purchased_qty'   => number_format($purchasedQty, 3),
                 'used_qty'        => number_format($usedQty, 3),
+                'pending_qty'     => number_format($pendingQty, 3),
+                'available_qty'   => number_format($availableQty, 3),
                 'remaining_qty'   => number_format($remainingQty, 3),
                 'avg_price'       => number_format($avgPrice, 2),
                 'remaining_value' => number_format($remainingValue, 2),
@@ -352,7 +376,90 @@ class Reports extends Controller
     }
 
     // ================================================================
-    //  الرواتب (يعمل فقط مع monthly / yearly)
+    //  ✅ البضاعة الجاهزة (Stock) — جديد
+    // ================================================================
+    protected function getFinishedGoodsData()
+    {
+        $stocks = \Jaber\Sewing\Models\Stock::with(['model', 'prices', 'orders'])->get();
+
+        $totalProducedQty       = 0;
+        $totalSoldQty           = 0;
+        $totalRemainingQty      = 0;
+        $totalRemainingCost     = 0.0;
+        $totalRemainingSelling  = 0.0;
+
+        $rows = [];
+
+        foreach ($stocks as $stock) {
+            $producedQty = (float) ($stock->total ?? 0);
+
+            // المباع فعليًا = مجموع total من الطلبات المرتبطة بهذا المخزون
+            $soldQty = (float) $stock->orders->sum('total');
+            $soldValue = (float) $stock->orders->sum('selling_price');
+
+            $remainingQty = max(0, $producedQty - $soldQty);
+
+            // سعر التكلفة للوحدة
+            $costUnitPrice = (float) ($stock->unit_price ?? 0);
+            if ($costUnitPrice == 0 && $producedQty > 0) {
+                $costUnitPrice = (float) ($stock->total_price ?? 0) / $producedQty;
+            }
+
+            // سعر البيع للوحدة (من prices النشط)
+            $activePrice = $stock->prices->where('status', true)->first();
+            $sellingUnitPrice = (float) ($activePrice->selling_unit_price ?? 0);
+
+            $remainingCostValue    = $remainingQty * $costUnitPrice;
+            $remainingSellingValue = $remainingQty * $sellingUnitPrice;
+
+            $totalProducedQty      += $producedQty;
+            $totalSoldQty          += $soldQty;
+            $totalRemainingQty     += $remainingQty;
+            $totalRemainingCost    += $remainingCostValue;
+            $totalRemainingSelling += $remainingSellingValue;
+
+            $stockDate = '—';
+            if ($stock->stock_date) {
+                try {
+                    $stockDate = ($stock->stock_date instanceof Carbon
+                        ? $stock->stock_date
+                        : Carbon::parse($stock->stock_date))->format('Y-m-d');
+                } catch (\Throwable $e) { $stockDate = (string) $stock->stock_date; }
+            }
+
+            $rows[] = [
+                'id'                      => $stock->id,
+                'model'                   => $stock->model->name ?? ('#'.$stock->id),
+                'date'                    => $stockDate,
+                'produced_qty'            => number_format($producedQty, 0),
+                'sold_qty'                => number_format($soldQty, 0),
+                'remaining_qty'           => number_format($remainingQty, 0),
+                'cost_unit_price'         => number_format($costUnitPrice, 2),
+                'selling_unit_price'      => number_format($sellingUnitPrice, 2),
+                'sold_value'              => number_format($soldValue, 2),
+                'remaining_cost_value'    => number_format($remainingCostValue, 2),
+                'remaining_selling_value' => number_format($remainingSellingValue, 2),
+            ];
+        }
+
+        // ترتيب حسب قيمة المتبقي (تنازلي)
+        usort($rows, function ($a, $b) {
+            return (float) str_replace(',', '', $b['remaining_selling_value'])
+                 - (float) str_replace(',', '', $a['remaining_selling_value']);
+        });
+
+        return [
+            'rows'                          => $rows,
+            'total_produced_qty'            => $totalProducedQty,
+            'total_sold_qty'                => $totalSoldQty,
+            'total_remaining_qty'           => $totalRemainingQty,
+            'total_remaining_cost_value'    => $totalRemainingCost,
+            'total_remaining_selling_value' => $totalRemainingSelling,
+        ];
+    }
+
+    // ================================================================
+    //  الرواتب
     // ================================================================
     protected function getPayrollData($type)
     {
@@ -464,11 +571,10 @@ class Reports extends Controller
     }
 
     // ================================================================
-    //  الرسم البياني (تجميع ذكي: يومي/شهري/سنوي)
+    //  الرسم البياني
     // ================================================================
     protected function buildChart($orders, $purchases, $expenses, $start, $end)
     {
-        // ✅ تحديد وضع التجميع حسب طول الفترة
         $days = $start->diffInDays($end);
 
         $byYear  = $days > 365;
@@ -477,62 +583,41 @@ class Reports extends Controller
         $labels = $sales = $costs = $paids = $purchasesData = $expensesData = [];
 
         if ($byYear) {
-            // تجميع سنوي
             $cursor   = $start->copy()->startOfYear();
             $lastYear = (int) $end->format('Y');
-
             while ((int) $cursor->format('Y') <= $lastYear) {
                 $key = $cursor->format('Y');
-                $labels[$key]        = $key;
-                $sales[$key]         = 0;
-                $costs[$key]         = 0;
-                $paids[$key]         = 0;
-                $purchasesData[$key] = 0;
-                $expensesData[$key]  = 0;
+                $labels[$key] = $key;
+                $sales[$key] = $costs[$key] = $paids[$key] = $purchasesData[$key] = $expensesData[$key] = 0;
                 $cursor->addYear();
             }
             $keyFormat = 'Y';
-
         } elseif ($byMonth) {
-            // تجميع شهري
             $cursor = $start->copy()->startOfMonth();
             while ($cursor <= $end) {
                 $key = $cursor->format('Y-m');
-                $labels[$key]        = $cursor->format('M Y');
-                $sales[$key]         = 0;
-                $costs[$key]         = 0;
-                $paids[$key]         = 0;
-                $purchasesData[$key] = 0;
-                $expensesData[$key]  = 0;
+                $labels[$key] = $cursor->format('M Y');
+                $sales[$key] = $costs[$key] = $paids[$key] = $purchasesData[$key] = $expensesData[$key] = 0;
                 $cursor->addMonth();
             }
             $keyFormat = 'Y-m';
-
         } else {
-            // تجميع يومي
             $cursor = $start->copy();
             while ($cursor <= $end) {
                 $key = $cursor->format('Y-m-d');
-                $labels[$key]        = $cursor->format('d/m');
-                $sales[$key]         = 0;
-                $costs[$key]         = 0;
-                $paids[$key]         = 0;
-                $purchasesData[$key] = 0;
-                $expensesData[$key]  = 0;
+                $labels[$key] = $cursor->format('d/m');
+                $sales[$key] = $costs[$key] = $paids[$key] = $purchasesData[$key] = $expensesData[$key] = 0;
                 $cursor->addDay();
             }
             $keyFormat = 'Y-m-d';
         }
 
-        // ✅ دالة مساعدة: تحويل أي تاريخ إلى key آمن
         $toKey = function ($date) use ($keyFormat) {
             if (!$date) return null;
             try {
                 $c = $date instanceof Carbon ? $date : Carbon::parse($date);
                 return $c->format($keyFormat);
-            } catch (\Throwable $e) {
-                return null;
-            }
+            } catch (\Throwable $e) { return null; }
         };
 
         foreach ($orders as $order) {
