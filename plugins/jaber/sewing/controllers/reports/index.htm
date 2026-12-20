@@ -16,7 +16,7 @@
             <div class="rpt-header-icon"><i class="icon icon-scissors"></i></div>
             <div>
                 <h1>تقارير الخياطة</h1>
-                <p>تحليل شامل للطلبات والمبيعات والتكاليف والمشتريات والمصاريف والرواتب والدفعات والنقدية والديون والتوقعات المالية</p>
+                <p>تحليل شامل للطلبات والمبيعات والتكاليف والنقدية والديون والتوقعات المالية</p>
             </div>
         </div>
         <div class="rpt-header-actions">
@@ -28,6 +28,40 @@
             </button>
         </div>
     </header>
+
+    <!-- ✅ النقد المتوفر الآن في الورشة (Hero Card) -->
+    <section class="rpt-cash-hero">
+        <div class="rpt-cash-hero-main">
+            <div class="rpt-cash-hero-icon">
+                <i class="icon icon-vault"></i>
+            </div>
+            <div class="rpt-cash-hero-body">
+                <div class="rpt-cash-hero-label">💵 الأموال المتوفرة الآن في الورشة</div>
+                <div class="rpt-cash-hero-value" id="cashOnHandNow">0.00 $</div>
+                <div class="rpt-cash-hero-hint">
+                    النقد الداخل (كل الفترات): <strong id="cashInAllTime">0.00 $</strong>
+                    — النقد الخارج: <strong id="cashOutAllTime">0.00 $</strong>
+                </div>
+            </div>
+        </div>
+        <div class="rpt-cash-hero-breakdown">
+            <div class="rpt-cash-bd-item">
+                <span class="rpt-cash-bd-icon">🛒</span>
+                <span class="rpt-cash-bd-label">المشتريات</span>
+                <span class="rpt-cash-bd-value" id="cashOutPurchases">0.00 $</span>
+            </div>
+            <div class="rpt-cash-bd-item">
+                <span class="rpt-cash-bd-icon">🧾</span>
+                <span class="rpt-cash-bd-label">المصاريف</span>
+                <span class="rpt-cash-bd-value" id="cashOutExpenses">0.00 $</span>
+            </div>
+            <div class="rpt-cash-bd-item">
+                <span class="rpt-cash-bd-icon">👥</span>
+                <span class="rpt-cash-bd-label">الرواتب</span>
+                <span class="rpt-cash-bd-value" id="cashOutSalaries">0.00 $</span>
+            </div>
+        </div>
+    </section>
 
     <!-- Filters -->
     <section class="rpt-filters">
@@ -100,7 +134,7 @@
         </div>
     </section>
 
-    <!-- ✅ KPIs Row 1b: النقدية والديون -->
+    <!-- KPIs Row 1b: النقدية والديون -->
     <section class="rpt-kpis rpt-kpis-cash">
         <div class="rpt-kpi">
             <div class="rpt-kpi-top"><span class="rpt-kpi-label">النقد المستلم في الفترة</span><span class="rpt-kpi-icon rpt-emerald"><i class="icon icon-money-bill"></i></span></div>
@@ -124,7 +158,7 @@
         </div>
     </section>
 
-    <!-- ✅ KPIs: التوقعات المالية (كل الفترات - بغض النظر عن الفلتر) -->
+    <!-- KPIs: التوقعات المالية -->
     <section class="rpt-kpis rpt-kpis-projection">
         <div class="rpt-kpi">
             <div class="rpt-kpi-top">
@@ -184,7 +218,7 @@
         </div>
     </section>
 
-    <!-- ✅ KPIs Row 3: البضاعة الجاهزة -->
+    <!-- KPIs Row 3: البضاعة الجاهزة -->
     <section class="rpt-kpis rpt-kpis-goods">
         <div class="rpt-kpi">
             <div class="rpt-kpi-top"><span class="rpt-kpi-label">الكمية المنتجة</span><span class="rpt-kpi-icon rpt-blue"><i class="icon icon-industry"></i></span></div>
@@ -236,7 +270,7 @@
         </div>
     </section>
 
-    <!-- ✅ جدول التوقعات المالية -->
+    <!-- جدول التوقعات المالية -->
     <section class="rpt-card">
         <div class="rpt-card-head">
             <h3><i class="icon icon-calculator"></i> التوقعات المالية (كل الفترات - بغض النظر عن الفلتر)</h3>
@@ -312,7 +346,7 @@
         </div>
     </section>
 
-    <!-- ✅ البضاعة الجاهزة -->
+    <!-- البضاعة الجاهزة -->
     <section class="rpt-card">
         <div class="rpt-card-head">
             <h3><i class="icon icon-industry"></i> البضاعة الجاهزة في المخزن</h3>
@@ -363,7 +397,7 @@
         </div>
     </section>
 
-    <!-- Paids (طلبات الفترة) -->
+    <!-- Paids -->
     <section class="rpt-card">
         <div class="rpt-card-head">
             <h3><i class="icon icon-wallet"></i> الدفعات على طلبات الفترة</h3>
@@ -379,7 +413,7 @@
         </div>
     </section>
 
-    <!-- ✅ سندات القبض (دفعات مستلمة في الفترة) -->
+    <!-- Cash Receipts -->
     <section class="rpt-card">
         <div class="rpt-card-head">
             <h3><i class="icon icon-money-bill"></i> سندات القبض خلال الفترة</h3>
@@ -449,7 +483,7 @@
         </div>
     </section>
 
-    <!-- ✅ Raw Materials (StocksPurchase) -->
+    <!-- Raw Materials -->
     <section class="rpt-card">
         <div class="rpt-card-head">
             <h3><i class="icon icon-boxes-stacked"></i> المواد الخام في المستودع</h3>
@@ -548,6 +582,23 @@ window.reports = {
     render: function (data) {
         var s = data.summary;
 
+        // ✅ النقد في الورشة (Hero)
+        $('#cashOnHandNow').text(reports.money(s.cash_on_hand_now || '0'));
+        $('#cashInAllTime').text(reports.money(s.cash_in_all_time || '0'));
+        $('#cashOutAllTime').text(reports.money(s.cash_out_all_time || '0'));
+        $('#cashOutPurchases').text(reports.money(s.cash_out_purchases || '0'));
+        $('#cashOutExpenses').text(reports.money(s.cash_out_expenses || '0'));
+        $('#cashOutSalaries').text(reports.money(s.cash_out_salaries || '0'));
+
+        // لون النقد في الورشة حسب القيمة
+        var cashNow = reports.num(s.cash_on_hand_now || '0');
+        var heroMain = $('.rpt-cash-hero-main');
+        if (cashNow < 0) {
+            heroMain.addClass('rpt-cash-hero-negative').removeClass('rpt-cash-hero-positive');
+        } else {
+            heroMain.addClass('rpt-cash-hero-positive').removeClass('rpt-cash-hero-negative');
+        }
+
         // KPIs Row 1: المبيعات
         $('#totalSales').text(reports.money(s.total_sales));
         $('#totalCosts').text(reports.money(s.total_costs));
@@ -567,7 +618,7 @@ window.reports = {
         $('#netProfit').text(reports.money(s.net_profit));
         $('#profitMargin').text(s.profit_margin + '%');
 
-        // KPIs Row 2: المصروفات والمواد الخام
+        // KPIs Row 2
         $('#totalPurchases').text(reports.money(s.total_purchases));
         $('#totalExpenses').text(reports.money(s.total_expenses));
         $('#totalSalaries').text(reports.money(s.total_salaries));
@@ -580,7 +631,7 @@ window.reports = {
         $('#finishedRemainingValue').text(reports.money(s.finished_remaining_selling_value || '0'));
         $('#finishedRemainingCostValue').text(reports.money(s.finished_remaining_cost_value || '0'));
 
-        // ✅ التوقعات المالية
+        // التوقعات المالية
         $('#projBookedProfit').text(reports.money(s.proj_booked_profit || '0'));
         $('#projPotentialProfit').text(reports.money(s.proj_potential_profit || '0'));
         $('#projGrandTotalProfit').text(reports.money(s.proj_grand_total_profit || '0'));
@@ -596,7 +647,7 @@ window.reports = {
         $('#projGrandTotalCOGS').html('<strong>' + reports.money(s.proj_grand_total_cogs || '0') + '</strong>');
         $('#projGrandTotalProfit2').html('<strong>' + reports.money(s.proj_grand_total_profit || '0') + '</strong>');
 
-        // لون أحمر إذا كانت الخسارة
+        // لون بطاقة الربح المتوقع
         var grandProfit = reports.num(s.proj_grand_total_profit || '0');
         var grandCard = $('#projGrandTotalProfit').closest('.rpt-kpi');
         if (grandProfit < 0) {
@@ -868,6 +919,7 @@ window.reports = {
         var now = new Date().toLocaleString('en-GB');
         var period = data.period.start + ' → ' + data.period.end;
         var netNeg = parseFloat(String(s.net_profit).replace(/,/g, '')) < 0;
+        var cashNeg = parseFloat(String(s.cash_on_hand_now || '0').replace(/,/g, '')) < 0;
 
         var M = reports.money;
 
@@ -889,7 +941,26 @@ window.reports = {
                 '</div>' +
             '</header>';
 
-        // Hero
+        // ✅ Cash on Hand NOW (first thing shown)
+        html +=
+            '<div class="rpt-doc-cash-hero' + (cashNeg ? ' cash-neg' : '') + '">' +
+                '<div class="cash-hero-top">' +
+                    '<div class="cash-hero-icon">💵</div>' +
+                    '<div>' +
+                        '<div class="cash-hero-label">PEREYÊN LI KARGEHÊ NÎHA</div>' +
+                        '<div class="cash-hero-sub">Hemû Pereyên Hatî − Hemû Pereyên Çûyî</div>' +
+                    '</div>' +
+                '</div>' +
+                '<div class="cash-hero-value">' + M(s.cash_on_hand_now || '0') + '</div>' +
+                '<div class="cash-hero-breakdown">' +
+                    '<div class="cash-bd-cell"><span>Hatî</span><strong>' + M(s.cash_in_all_time || '0') + '</strong></div>' +
+                    '<div class="cash-bd-cell"><span>Kirîn</span><strong>' + M(s.cash_out_purchases || '0') + '</strong></div>' +
+                    '<div class="cash-bd-cell"><span>Mesref</span><strong>' + M(s.cash_out_expenses || '0') + '</strong></div>' +
+                    '<div class="cash-bd-cell"><span>Fon</span><strong>' + M(s.cash_out_salaries || '0') + '</strong></div>' +
+                '</div>' +
+            '</div>';
+
+        // Hero (net profit)
         html +=
             '<div class="rpt-doc-hero' + (netNeg ? ' hero-neg' : '') + '">' +
                 '<div>' +
@@ -916,7 +987,7 @@ window.reports = {
         // Cash & Debt Section
         html +=
             '<section class="rpt-doc-section">' +
-                '<h4 class="rpt-doc-title"><i class="icon icon-money-bill"></i> Pere û Deyn</h4>' +
+                '<h4 class="rpt-doc-title"><i class="icon icon-money-bill"></i> Pere û Deyn (Vê Heyamê)</h4>' +
                 '<div class="rpt-doc-kpis">' +
                     '<div class="rpt-kpi-card kpi-profit"><span class="kpi-lbl">Pere Hat (Vê Heyamê)</span><strong class="kpi-val">' + M(s.total_cash_in_period || '0') + '</strong></div>' +
                     '<div class="rpt-kpi-card kpi-cost"><span class="kpi-lbl">Pere Çû</span><strong class="kpi-val">' + M(s.total_cash_out || '0') + '</strong></div>' +
@@ -925,7 +996,7 @@ window.reports = {
                 '</div>' +
             '</section>';
 
-        // ✅ Projections Section
+        // Projections Section
         html +=
             '<section class="rpt-doc-section">' +
                 '<h4 class="rpt-doc-title"><i class="icon icon-calculator"></i> Pêşbîniyên Darayî (Hemû Dem)</h4>' +
@@ -1104,6 +1175,18 @@ window.reports = {
             '.rpt-doc-brand p { margin:2px 0 0; font-size:9.5px; color:#6b7280; text-transform:uppercase; letter-spacing:.05em; }',
             '.rpt-doc-meta h3 { margin:0 0 5px; font-size:14px; }',
             '.rpt-doc-meta-row { font-size:10px; color:#6b7280; display:flex; flex-direction:column; gap:3px; text-align:left; }',
+            // ✅ Cash hero (print)
+            '.rpt-doc-cash-hero { background:linear-gradient(135deg,#0f766e,#0d9488); color:#fff; padding:18px 22px; border-radius:12px; margin-bottom:16px; box-shadow:0 4px 14px rgba(15,118,110,.3); }',
+            '.rpt-doc-cash-hero.cash-neg { background:linear-gradient(135deg,#991b1b,#dc2626); }',
+            '.cash-hero-top { display:flex; align-items:center; gap:12px; margin-bottom:10px; }',
+            '.cash-hero-icon { font-size:26px; line-height:1; }',
+            '.cash-hero-label { font-size:11px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; }',
+            '.cash-hero-sub { font-size:9px; opacity:.85; margin-top:2px; }',
+            '.cash-hero-value { font-size:32px; font-weight:900; letter-spacing:-.02em; margin:8px 0 12px; }',
+            '.cash-hero-breakdown { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; border-top:1px solid rgba(255,255,255,.25); padding-top:10px; }',
+            '.cash-bd-cell { display:flex; flex-direction:column; gap:2px; }',
+            '.cash-bd-cell span { font-size:8.5px; text-transform:uppercase; letter-spacing:.05em; opacity:.8; }',
+            '.cash-bd-cell strong { font-size:12px; font-weight:800; }',
             '.rpt-doc-hero { background:linear-gradient(135deg,#065f46,#047857); color:#fff; padding:16px 20px; border-radius:10px; margin-bottom:18px; display:flex; justify-content:space-between; align-items:center; }',
             '.rpt-doc-hero.hero-neg { background:linear-gradient(135deg,#991b1b,#dc2626); }',
             '.rpt-doc-hero .hero-label { font-size:10px; text-transform:uppercase; letter-spacing:.1em; opacity:.85; }',
@@ -1138,7 +1221,7 @@ window.reports = {
             '.rpt-doc-final tbody tr.row-ref-out { background:linear-gradient(90deg,#fef2f2 0%,#fee2e2 100%) !important; border-bottom:2px solid #dc2626 !important; }',
             '.rpt-doc-final tbody tr.row-ref-out .ref-val { color:#991b1b; border-right:3px solid #dc2626; }',
             '.rpt-doc-foot { display:flex; justify-content:space-between; margin-top:16px; padding-top:8px; border-top:1px solid #e5e7eb; font-size:9px; color:#9ca3af; }',
-            '@media print { body { -webkit-print-color-adjust:exact !important; print-color-adjust:exact !important; } .rpt-doc-section { page-break-inside:avoid; } }',
+            '@media print { body { -webkit-print-color-adjust:exact !important; print-color-adjust:exact !important; } .rpt-doc-section { page-break-inside:avoid; } .rpt-doc-cash-hero { page-break-inside:avoid; } }',
             '',
         ].join('\n');
     },
@@ -1148,8 +1231,12 @@ window.reports = {
         if (!data) { this.toast('لا توجد بيانات', 'error'); return; }
 
         var M = reports.money;
+        var s = data.summary || {};
 
         var rows = [['النوع', 'الطلب/المادة', 'العميل/المورد', 'التفاصيل', 'الكمية', 'المبلغ', 'التاريخ']];
+
+        // ✅ Cash on Hand
+        rows.push(['النقد المتوفر الآن في الورشة', '', '', 'داخل: ' + M(s.cash_in_all_time) + ' | مشتريات: ' + M(s.cash_out_purchases) + ' | مصاريف: ' + M(s.cash_out_expenses) + ' | رواتب: ' + M(s.cash_out_salaries), '', M(s.cash_on_hand_now), '']);
 
         $.each(data.finished_goods || [], function (i, r) {
             rows.push([
@@ -1287,6 +1374,110 @@ reports.init();
 .rpt-btn-ghost { background: #fff; color: var(--rpt-text); border-color: var(--rpt-border); }
 .rpt-btn-ghost:hover { background: #f9fafb; }
 
+/* ✅ Cash on Hand Hero (screen) */
+.rpt-cash-hero {
+    background: linear-gradient(135deg, #0f766e 0%, #0d9488 50%, #14b8a6 100%);
+    color: #fff;
+    border-radius: var(--rpt-radius);
+    padding: 24px 28px;
+    margin-bottom: 24px;
+    box-shadow: 0 12px 32px rgba(15, 118, 110, 0.35);
+    position: relative;
+    overflow: hidden;
+}
+.rpt-cash-hero::before {
+    content: '';
+    position: absolute;
+    top: -50%; right: -10%;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(255,255,255,.12), transparent 70%);
+    pointer-events: none;
+}
+.rpt-cash-hero-main {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 20px;
+    position: relative;
+    z-index: 1;
+}
+.rpt-cash-hero-icon {
+    width: 68px; height: 68px;
+    border-radius: 16px;
+    background: rgba(255,255,255,.2);
+    backdrop-filter: blur(6px);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 32px;
+    border: 2px solid rgba(255,255,255,.3);
+}
+.rpt-cash-hero-body { flex: 1; }
+.rpt-cash-hero-label {
+    font-size: 14px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .08em;
+    opacity: .92;
+    margin-bottom: 6px;
+}
+.rpt-cash-hero-value {
+    font-size: 44px;
+    font-weight: 900;
+    letter-spacing: -.02em;
+    line-height: 1.05;
+    text-shadow: 0 2px 8px rgba(0,0,0,.15);
+    margin-bottom: 8px;
+}
+.rpt-cash-hero-hint {
+    font-size: 13px;
+    opacity: .92;
+}
+.rpt-cash-hero-hint strong {
+    color: #fff;
+    font-weight: 700;
+    background: rgba(255,255,255,.18);
+    padding: 2px 8px;
+    border-radius: 5px;
+}
+.rpt-cash-hero-breakdown {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(255,255,255,.25);
+    position: relative;
+    z-index: 1;
+}
+.rpt-cash-bd-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 14px;
+    background: rgba(255,255,255,.12);
+    border-radius: 9px;
+    backdrop-filter: blur(6px);
+}
+.rpt-cash-bd-icon { font-size: 18px; }
+.rpt-cash-bd-label {
+    font-size: 12px;
+    opacity: .85;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    flex: 1;
+}
+.rpt-cash-bd-value {
+    font-size: 15px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+/* ✅ حالة سالبة */
+.rpt-cash-hero-main.rpt-cash-hero-negative .rpt-cash-hero-icon { background: rgba(220,38,38,.3); border-color: rgba(220,38,38,.5); }
+.rpt-cash-hero-negative .rpt-cash-hero-value { color: #fecaca; }
+.rpt-cash-hero:has(.rpt-cash-hero-negative) {
+    background: linear-gradient(135deg, #991b1b 0%, #dc2626 50%, #b91c1c 100%);
+    box-shadow: 0 12px 32px rgba(220, 38, 38, 0.35);
+}
+
 .rpt-filters {
     display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
     gap: 14px; background: var(--rpt-surface); padding: 18px 20px;
@@ -1351,18 +1542,15 @@ reports.init();
 }
 .rpt-kpi-hint { font-size: 12px; color: var(--rpt-muted); margin-top: 4px; }
 
-/* ✅ صف النقدية والديون */
 .rpt-kpis-cash .rpt-kpi::before { background: linear-gradient(90deg, #10b981, #059669) !important; }
 .rpt-kpis-cash .rpt-kpi:nth-child(2)::before { background: linear-gradient(90deg, #f59e0b, #d97706) !important; }
 .rpt-kpis-cash .rpt-kpi:nth-child(3)::before { background: linear-gradient(90deg, #7c3aed, #6366f1) !important; }
 .rpt-kpis-cash .rpt-kpi:nth-child(4)::before { background: linear-gradient(90deg, #10b981, #059669) !important; }
 
-/* ✅ صف التوقعات المالية */
 .rpt-kpis-projection .rpt-kpi::before {
     background: linear-gradient(90deg, #10b981, #059669) !important;
 }
 
-/* ✅ KPI البطاقة الذهبية - إجمالي الربح المتوقع */
 .rpt-kpi-grand {
     background: linear-gradient(135deg, #dcfce7 0%, #a7f3d0 100%) !important;
     border: 2px solid #10b981 !important;
@@ -1383,7 +1571,6 @@ reports.init();
     font-weight: 700 !important;
 }
 
-/* ✅ حالة الخسارة */
 .rpt-kpi-loss {
     background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%) !important;
     border: 2px solid #dc2626 !important;
@@ -1403,7 +1590,6 @@ reports.init();
     font-weight: 700 !important;
 }
 
-/* ✅ صف البضاعة الجاهزة */
 .rpt-kpis-goods .rpt-kpi::before { background: linear-gradient(90deg, #3b82f6, #6366f1) !important; }
 .rpt-kpi-goods-value::before { background: linear-gradient(90deg, #10b981, #059669) !important; }
 
@@ -1467,7 +1653,6 @@ reports.init();
 .rpt-table tbody tr:last-child td { border-bottom: none; }
 .rpt-empty { text-align: center !important; padding: 40px !important; color: var(--rpt-muted); }
 
-/* ✅ جدول التوقعات */
 .rpt-table-projection td {
     padding: 10px 14px !important;
     font-size: 13.5px;
@@ -1506,11 +1691,21 @@ reports.init();
     .rpt-table { font-size: 12px; }
     .rpt-table th, .rpt-table td { padding: 9px 10px; }
     .rpt-table-projection td { padding: 8px 10px !important; font-size: 12px; }
+
+    /* Cash Hero - responsive */
+    .rpt-cash-hero { padding: 18px 20px; }
+    .rpt-cash-hero-main { flex-direction: column; align-items: flex-start; gap: 12px; }
+    .rpt-cash-hero-icon { width: 52px; height: 52px; font-size: 26px; }
+    .rpt-cash-hero-value { font-size: 34px; }
+    .rpt-cash-hero-breakdown { grid-template-columns: 1fr; gap: 8px; }
+    .rpt-cash-bd-item { padding: 8px 12px; }
 }
 @media (max-width: 480px) {
     .rpt-kpis, .rpt-kpis-profit { grid-template-columns: 1fr; }
     .rpt-table th, .rpt-table td { padding: 7px 6px; font-size: 11px; }
     .rpt-table-projection td { padding: 6px 8px !important; font-size: 11px; }
+
+    .rpt-cash-hero-value { font-size: 28px; }
 }
 @media print {
     body { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }

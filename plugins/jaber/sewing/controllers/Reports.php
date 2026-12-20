@@ -78,6 +78,11 @@ class Reports extends Controller
         $finishedData = $this->getFinishedGoodsData();
 
         // ============================================================
+        //  ✅ NEW: Cash on Hand NOW (all-time, ALL customers)
+        // ============================================================
+        $cashOnHand = $this->getCashOnHandNow();
+
+        // ============================================================
         //  Cash receipts in period (paid.created_at)
         // ============================================================
         $paidsInPeriodQuery = Paid::with(['order.customer'])
@@ -138,8 +143,7 @@ class Reports extends Controller
         }
 
         // ============================================================
-        //  ✅ Financial Projections (all-time, ALL customers)
-        //  Independent of date & customer filter — business snapshot
+        //  Financial Projections (all-time, ALL customers)
         // ============================================================
         $projOrderRows = DB::table('jaber_sewing_orders as o')
             ->leftJoin('jaber_sewing_paids as p', 'p.order_id', '=', 'o.id')
@@ -332,6 +336,14 @@ class Reports extends Controller
                     'end'   => $end->toDateString(),
                 ],
                 'summary' => [
+                    // ✅ النقد في الورشة (جديد)
+                    'cash_on_hand_now'    => number_format($cashOnHand['cash_on_hand'], 2),
+                    'cash_in_all_time'    => number_format($cashOnHand['cash_in'], 2),
+                    'cash_out_all_time'   => number_format($cashOnHand['cash_out'], 2),
+                    'cash_out_purchases'  => number_format($cashOnHand['purchases_out'], 2),
+                    'cash_out_expenses'   => number_format($cashOnHand['expenses_out'], 2),
+                    'cash_out_salaries'   => number_format($cashOnHand['salaries_out'], 2),
+
                     // المبيعات (period)
                     'total_sales'       => number_format($totalSales, 2),
                     'total_costs'       => number_format($totalCosts, 2),
@@ -366,7 +378,7 @@ class Reports extends Controller
                     'net_profit'        => number_format($netProfit, 2),
                     'profit_margin'     => number_format($profitMargin, 1),
 
-                    // ✅ التوقعات المالية (all-time, ALL customers)
+                    // التوقعات المالية (all-time)
                     'proj_total_invoiced'        => number_format($projTotalInvoiced, 2),
                     'proj_total_cogs'            => number_format($projTotalCOGS, 2),
                     'proj_total_paid'            => number_format($projTotalPaid, 2),
@@ -398,6 +410,38 @@ class Reports extends Controller
                 'finished_goods'  => $finishedData['rows'],
                 'chart'           => $chart,
             ],
+        ];
+    }
+
+    // ================================================================
+    //  ✅ النقد المتوفر الآن في الورشة (all-time, ALL customers)
+    // ================================================================
+    protected function getCashOnHandNow()
+    {
+        // كل الدفعات المستلمة من العملاء (كل الفترات)
+        $cashIn = (float) DB::table('jaber_sewing_paids')->sum('amount');
+
+        // كل المشتريات (كل الفترات)
+        $purchasesOut = (float) DB::table('jaber_sewing_purchases')->sum('total_price');
+
+        // كل المصاريف (كل الفترات)
+        $expensesOut = (float) DB::table('jaber_sewing_expenses')->sum('amount');
+
+        // كل الرواتب المدفوعة (إن وُجد جدول الرواتب)
+        $salariesOut = 0.0;
+        if (Schema::hasTable('jaber_hr_payrolls')) {
+            $salariesOut = (float) DB::table('jaber_hr_payrolls')->sum('net_salary');
+        }
+
+        $cashOut = $purchasesOut + $expensesOut + $salariesOut;
+
+        return [
+            'cash_in'       => $cashIn,
+            'cash_out'      => $cashOut,
+            'purchases_out' => $purchasesOut,
+            'expenses_out'  => $expensesOut,
+            'salaries_out'  => $salariesOut,
+            'cash_on_hand'  => $cashIn - $cashOut,
         ];
     }
 
