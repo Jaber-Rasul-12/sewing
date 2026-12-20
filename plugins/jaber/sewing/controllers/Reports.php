@@ -78,7 +78,7 @@ class Reports extends Controller
         $finishedData = $this->getFinishedGoodsData();
 
         // ============================================================
-        //  ✅ NEW: Cash on Hand NOW (all-time, ALL customers)
+        //  Cash on Hand NOW (all-time, ALL customers)
         // ============================================================
         $cashOnHand = $this->getCashOnHandNow();
 
@@ -336,7 +336,7 @@ class Reports extends Controller
                     'end'   => $end->toDateString(),
                 ],
                 'summary' => [
-                    // ✅ النقد في الورشة (جديد)
+                    // النقد في الورشة
                     'cash_on_hand_now'    => number_format($cashOnHand['cash_on_hand'], 2),
                     'cash_in_all_time'    => number_format($cashOnHand['cash_in'], 2),
                     'cash_out_all_time'   => number_format($cashOnHand['cash_out'], 2),
@@ -378,6 +378,12 @@ class Reports extends Controller
                     'net_profit'        => number_format($netProfit, 2),
                     'profit_margin'     => number_format($profitMargin, 1),
 
+                    // ✅ حصة رئيس الورشة (25%)
+                    'manager_share_net_profit'   => number_format($netProfit * 0.25, 2),
+                    'net_profit_after_manager'   => number_format($netProfit * 0.75, 2),
+                    'manager_share_grand_profit' => number_format($projGrandTotalProfit * 0.25, 2),
+                    'grand_profit_after_manager' => number_format($projGrandTotalProfit * 0.75, 2),
+
                     // التوقعات المالية (all-time)
                     'proj_total_invoiced'        => number_format($projTotalInvoiced, 2),
                     'proj_total_cogs'            => number_format($projTotalCOGS, 2),
@@ -414,20 +420,16 @@ class Reports extends Controller
     }
 
     // ================================================================
-    //  ✅ النقد المتوفر الآن في الورشة (all-time, ALL customers)
+    //  النقد المتوفر الآن في الورشة (all-time, ALL customers)
     // ================================================================
     protected function getCashOnHandNow()
     {
-        // كل الدفعات المستلمة من العملاء (كل الفترات)
         $cashIn = (float) DB::table('jaber_sewing_paids')->sum('amount');
 
-        // كل المشتريات (كل الفترات)
         $purchasesOut = (float) DB::table('jaber_sewing_purchases')->sum('total_price');
 
-        // كل المصاريف (كل الفترات)
         $expensesOut = (float) DB::table('jaber_sewing_expenses')->sum('amount');
 
-        // كل الرواتب المدفوعة (إن وُجد جدول الرواتب)
         $salariesOut = 0.0;
         if (Schema::hasTable('jaber_hr_payrolls')) {
             $salariesOut = (float) DB::table('jaber_hr_payrolls')->sum('net_salary');
