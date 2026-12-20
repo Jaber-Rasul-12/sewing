@@ -1123,52 +1123,8 @@ window.reports = {
                 '</tbody></table>' +
             '</section>';
 
-        // Stocka Berhemên Amade (detail)
-        if (data.finished_goods && data.finished_goods.length) {
-            html +=
-                '<section class="rpt-doc-section">' +
-                    '<h4 class="rpt-doc-title"><i class="icon icon-industry"></i> Berhemên Amade (Detail)</h4>' +
-                    '<table class="rpt-doc-table rpt-doc-detail">' +
-                        '<thead><tr>' +
-                            '<th>#</th><th>Model</th><th>Hilberandin</th><th>Firotin</th>' +
-                            '<th>Mayî</th><th>Nirx (Firotan)</th>' +
-                        '</tr></thead><tbody>';
-            $.each(data.finished_goods, function (i, r) {
-                html += '<tr>' +
-                    '<td>' + (i + 1) + '</td>' +
-                    '<td>' + reports.e(r.model) + '</td>' +
-                    '<td>' + r.produced_qty + '</td>' +
-                    '<td>' + r.sold_qty + '</td>' +
-                    '<td class="cell-pos">' + r.remaining_qty + '</td>' +
-                    '<td class="cell-pos">' + M(r.remaining_selling_value) + '</td>' +
-                '</tr>';
-            });
-            html +=
-                '<tr style="background:#f0fdf4;border-top:2px solid #111827;font-weight:800;">' +
-                    '<td colspan="5" style="text-align:left;">Pere GİŞTÎ YA BERHEMÊN MAYÎ</td>' +
-                    '<td class="cell-pos" style="font-size:12px;">' + M(s.finished_remaining_selling_value || '0') + '</td>' +
-                '</tr>';
-            html += '</tbody></table></section>';
-        }
-
-        // Cash Receipts
-        if (data.cash_receipts && data.cash_receipts.length) {
-            html +=
-                '<section class="rpt-doc-section">' +
-                    '<h4 class="rpt-doc-title"><i class="icon icon-money-bill"></i> Pereyên Hatî (Vê Heyamê)</h4>' +
-                    '<table class="rpt-doc-table rpt-doc-detail">' +
-                        '<thead><tr><th>#</th><th>Ferman</th><th>Mişterî</th><th>Biha</th><th>Dîrok</th></tr></thead><tbody>';
-            $.each(data.cash_receipts, function (i, r) {
-                html += '<tr>' +
-                    '<td>' + (i + 1) + '</td>' +
-                    '<td>' + reports.e(r.order_name) + '</td>' +
-                    '<td>' + reports.e(r.customer) + '</td>' +
-                    '<td class="cell-pos">' + M(r.amount) + '</td>' +
-                    '<td>' + reports.e(r.date) + '</td>' +
-                '</tr>';
-            });
-            html += '</tbody></table></section>';
-        }
+      
+       
 
         // Stock (raw materials)
         html +=
