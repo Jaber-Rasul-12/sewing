@@ -71,14 +71,14 @@ class Reports extends Controller
         // ----- Payroll -----
         $salariesData = $this->getPayrollData($type);
 
-        // ----- Raw Materials (StocksPurchase confirmed) -----
+        // ----- Raw Materials -----
         $stockData = $this->getStockData();
 
-        // ----- Finished Goods (Stock) -----
+        // ----- Finished Goods -----
         $finishedData = $this->getFinishedGoodsData();
 
         // ============================================================
-        //  ✅ NEW: Cash receipts in period (paid.created_at based)
+        //  Cash receipts in period (paid.created_at)
         // ============================================================
         $paidsInPeriodQuery = Paid::with(['order.customer'])
             ->whereBetween('created_at', [$start, $end]);
@@ -117,7 +117,7 @@ class Reports extends Controller
         }
 
         // ============================================================
-        //  ✅ NEW: Total outstanding debt (all-time, current state)
+        //  Outstanding debt (all-time, current state, respects filter)
         // ============================================================
         $allOrdersQuery = Order::with(['paids']);
         if ($customerId) {
@@ -138,7 +138,48 @@ class Reports extends Controller
         }
 
         // ============================================================
-        //  Orders aggregation (cohort: period orders, all payments)
+        //  ✅ Financial Projections (all-time, ALL customers)
+        //  Independent of date & customer filter — business snapshot
+        // ============================================================
+        $projOrderRows = DB::table('jaber_sewing_orders as o')
+            ->leftJoin('jaber_sewing_paids as p', 'p.order_id', '=', 'o.id')
+            ->select(
+                'o.selling_price',
+                'o.total_price',
+                DB::raw('COALESCE(SUM(p.amount), 0) as total_paid')
+            )
+            ->groupBy('o.id', 'o.selling_price', 'o.total_price')
+            ->get();
+
+        $projTotalInvoiced = 0;
+        $projTotalCOGS     = 0;
+        $projTotalPaid     = 0;
+        $projTotalDebt     = 0;
+
+        foreach ($projOrderRows as $row) {
+            $selling = (float) $row->selling_price;
+            $cost    = (float) $row->total_price;
+            $paid    = (float) $row->total_paid;
+
+            $projTotalInvoiced += $selling;
+            $projTotalCOGS     += $cost;
+            $projTotalPaid     += $paid;
+            $projTotalDebt     += max(0, $selling - $paid);
+        }
+
+        $projBookedProfit     = $projTotalInvoiced - $projTotalCOGS;
+        $projRemainingSelling = (float) $finishedData['total_remaining_selling_value'];
+        $projRemainingCost    = (float) $finishedData['total_remaining_cost_value'];
+        $projPotentialProfit  = $projRemainingSelling - $projRemainingCost;
+
+        $projCashAfterCollection = $projTotalPaid + $projTotalDebt;
+        $projGrandTotalRevenue   = $projTotalInvoiced + $projRemainingSelling;
+        $projGrandTotalCOGS      = $projTotalCOGS + $projRemainingCost;
+        $projGrandTotalProfit    = $projGrandTotalRevenue - $projGrandTotalCOGS;
+        $projExpectedCash        = $projCashAfterCollection + $projRemainingSelling;
+
+        // ============================================================
+        //  Orders aggregation (period)
         // ============================================================
         $totalSales     = 0;
         $totalCosts     = 0;
@@ -268,13 +309,13 @@ class Reports extends Controller
         $salariesList  = $salariesData['rows'];
 
         // ============================================================
-        //  ✅ NEW: Cash Flow (net cash position in period)
+        //  Cash Flow (period)
         // ============================================================
         $totalCashOut = $totalPurchases + $totalExpenses + $totalSalaries;
         $netCashFlow  = $totalCashInPeriod - $totalCashOut;
 
         // ============================================================
-        //  Profit (accrual-based)
+        //  Profit (period, accrual)
         // ============================================================
         $grossProfit  = $totalSales - $totalCosts;
         $netProfit    = $grossProfit - $totalExpenses - $totalSalaries;
@@ -291,7 +332,7 @@ class Reports extends Controller
                     'end'   => $end->toDateString(),
                 ],
                 'summary' => [
-                    // المبيعات (accrual)
+                    // المبيعات (period)
                     'total_sales'       => number_format($totalSales, 2),
                     'total_costs'       => number_format($totalCosts, 2),
                     'total_paids'       => number_format($totalPaids, 2),
@@ -302,7 +343,7 @@ class Reports extends Controller
                     'total_expenses'    => number_format($totalExpenses, 2),
                     'total_salaries'    => number_format($totalSalaries, 2),
 
-                    // ✅ النقدية (جديد)
+                    // النقدية (period)
                     'total_cash_in_period'   => number_format($totalCashInPeriod, 2),
                     'total_cash_out'         => number_format($totalCashOut, 2),
                     'net_cash_flow'          => number_format($netCashFlow, 2),
@@ -320,16 +361,31 @@ class Reports extends Controller
                     'finished_remaining_selling_value' => number_format($finishedData['total_remaining_selling_value'], 2),
                     'finished_remaining_cost_value'    => number_format($finishedData['total_remaining_cost_value'], 2),
 
-                    // الربح
+                    // الربح (period)
                     'gross_profit'      => number_format($grossProfit, 2),
                     'net_profit'        => number_format($netProfit, 2),
                     'profit_margin'     => number_format($profitMargin, 1),
 
+                    // ✅ التوقعات المالية (all-time, ALL customers)
+                    'proj_total_invoiced'        => number_format($projTotalInvoiced, 2),
+                    'proj_total_cogs'            => number_format($projTotalCOGS, 2),
+                    'proj_total_paid'            => number_format($projTotalPaid, 2),
+                    'proj_total_debt'            => number_format($projTotalDebt, 2),
+                    'proj_booked_profit'         => number_format($projBookedProfit, 2),
+                    'proj_remaining_selling'     => number_format($projRemainingSelling, 2),
+                    'proj_remaining_cost'        => number_format($projRemainingCost, 2),
+                    'proj_potential_profit'      => number_format($projPotentialProfit, 2),
+                    'proj_cash_after_collection' => number_format($projCashAfterCollection, 2),
+                    'proj_grand_total_revenue'   => number_format($projGrandTotalRevenue, 2),
+                    'proj_grand_total_cogs'      => number_format($projGrandTotalCOGS, 2),
+                    'proj_grand_total_profit'    => number_format($projGrandTotalProfit, 2),
+                    'proj_expected_cash'         => number_format($projExpectedCash, 2),
+
                     // العدادات
-                    'orders_count'      => $orders->count(),
-                    'purchases_count'   => $purchases->count(),
-                    'expenses_count'    => $expenses->count(),
-                    'salaries_count'    => count($salariesList),
+                    'orders_count'        => $orders->count(),
+                    'purchases_count'     => $purchases->count(),
+                    'expenses_count'      => $expenses->count(),
+                    'salaries_count'      => count($salariesList),
                     'cash_receipts_count' => $paidsInPeriod->count(),
                 ],
                 'orders'          => $ordersDetails,
@@ -346,7 +402,7 @@ class Reports extends Controller
     }
 
     // ================================================================
-    //  المواد الخام — StocksPurchase المؤكدة (status = 1)
+    //  المواد الخام
     // ================================================================
     protected function getStockData()
     {
@@ -448,7 +504,7 @@ class Reports extends Controller
     }
 
     // ================================================================
-    //  البضاعة الجاهزة (Stock) — الحالة الحالية
+    //  البضاعة الجاهزة
     // ================================================================
     protected function getFinishedGoodsData()
     {
@@ -467,7 +523,6 @@ class Reports extends Controller
         foreach ($stocks as $stock) {
             $producedQty = (float) ($stock->total ?? 0);
 
-            // المباع فعليًا = مجموع كميات الطلبات على هذا المخزون
             $soldQty     = (float) $stock->orders->sum('total');
             $soldRevenue = (float) $stock->orders->sum('selling_price');
             $soldCost    = (float) $stock->orders->sum('total_price');
