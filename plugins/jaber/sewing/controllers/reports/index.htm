@@ -947,7 +947,7 @@ window.reports = {
                 '<div class="cash-hero-top">' +
                     '<div class="cash-hero-icon">💵</div>' +
                     '<div>' +
-                        '<div class="cash-hero-label">PEREYÊN LI KARGEHÊ NÎHA</div>' +
+                        '<div class="cash-hero-label">PEREYÊN LI Terzixane NÎHA</div>' +
                         '<div class="cash-hero-sub">Hemû Pereyên Hatî − Hemû Pereyên Çûyî</div>' +
                     '</div>' +
                 '</div>' +
@@ -999,24 +999,24 @@ window.reports = {
         // Projections Section
         html +=
             '<section class="rpt-doc-section">' +
-                '<h4 class="rpt-doc-title"><i class="icon icon-calculator"></i> Pêşbîniyên Darayî (Hemû Dem)</h4>' +
+                '<h4 class="rpt-doc-title"><i class="icon icon-calculator"></i> Pêşbîniyên Pere (Hemû Dem)</h4>' +
                 '<div class="rpt-doc-kpis">' +
-                    '<div class="rpt-kpi-card kpi-profit"><span class="kpi-lbl">Qezenca Qedandî</span><strong class="kpi-val">' + M(s.proj_booked_profit || '0') + '</strong></div>' +
-                    '<div class="rpt-kpi-card kpi-info"><span class="kpi-lbl">Qezenca Potansiyel</span><strong class="kpi-val">' + M(s.proj_potential_profit || '0') + '</strong></div>' +
-                    '<div class="rpt-kpi-card kpi-profit"><span class="kpi-lbl">⭐ Qezenca Giştî</span><strong class="kpi-val">' + M(s.proj_grand_total_profit || '0') + '</strong></div>' +
-                    '<div class="rpt-kpi-card kpi-violet"><span class="kpi-lbl">Pereyê Çaverêkirî</span><strong class="kpi-val">' + M(s.proj_expected_cash || '0') + '</strong></div>' +
+                    '<div class="rpt-kpi-card kpi-profit"><span class="kpi-lbl">FEYDA DAWÎ</span><strong class="kpi-val">' + M(s.proj_booked_profit || '0') + '</strong></div>' +
+                    '<div class="rpt-kpi-card kpi-info"><span class="kpi-lbl">Pereyên ku dikarin FEYDA</span><strong class="kpi-val">' + M(s.proj_potential_profit || '0') + '</strong></div>' +
+                    '<div class="rpt-kpi-card kpi-profit"><span class="kpi-lbl">⭐ FEYDA DAWÎ</span><strong class="kpi-val">' + M(s.proj_grand_total_profit || '0') + '</strong></div>' +
+                    '<div class="rpt-kpi-card kpi-violet"><span class="kpi-lbl">pereyê ku were </span><strong class="kpi-val">' + M(s.proj_expected_cash || '0') + '</strong></div>' +
                 '</div>' +
                 '<table class="rpt-doc-table rpt-doc-final" style="margin-top:10px;">' +
                     '<thead><tr><th>Hêman</th><th>Biha</th><th>Rave</th></tr></thead><tbody>' +
                     '<tr><td>💵 Pereyê Hatî</td><td class="cell-pos">' + M(s.proj_total_paid || '0') + '</td><td>Ji bo fermanên hatine dayîn</td></tr>' +
                     '<tr><td>📄 Deyn</td><td class="cell-neg">' + M(s.proj_total_debt || '0') + '</td><td>Hêj nehatiye berhevkirin</td></tr>' +
-                    '<tr style="background:#f0fdf4;"><td><strong>💰 Pereyê Piştî Berhevkirinê</strong></td><td class="cell-pos"><strong>' + M(s.proj_cash_after_collection || '0') + '</strong></td><td>1 + 2</td></tr>' +
-                    '<tr><td>📦 Nirxa Stocka Mayî</td><td class="cell-pos">' + M(s.proj_remaining_selling || '0') + '</td><td>Heke were firotin</td></tr>' +
-                    '<tr style="background:#dcfce7;"><td><strong>💰 Pereyê Giştî yê Çaverêkirî</strong></td><td class="cell-pos"><strong>' + M(s.proj_expected_cash || '0') + '</strong></td><td>3 + 4</td></tr>' +
+                    '<tr style="background:#f0fdf4;"><td><strong>💰 Pereyê Piştî deny da</strong></td><td class="cell-pos"><strong>' + M(s.proj_cash_after_collection || '0') + '</strong></td><td>1 + 2</td></tr>' +
+                    '<tr><td>📦 Pereyê mayî di Terzixane (Nefirotin)</td><td class="cell-pos">' + M(s.proj_remaining_selling || '0') + '</td><td>Heke were firotin</td></tr>' +
+                    '<tr style="background:#dcfce7;"><td><strong>💰 Pereyê Giştî Piştî firotin û deyn </strong></td><td class="cell-pos"><strong>' + M(s.proj_expected_cash || '0') + '</strong></td><td>3 + 4</td></tr>' +
                     '<tr><td>🏭 Mesrefa Firotanê (COGS)</td><td class="cell-neg">' + M(s.proj_total_cogs || '0') + '</td><td>Mesrefa wan</td></tr>' +
                     '<tr><td>🏭 Mesrefa Mayî</td><td class="cell-neg">' + M(s.proj_remaining_cost || '0') + '</td><td>Mesrefa wan ên mayî</td></tr>' +
                     '<tr style="background:#fef3c7;"><td><strong>🏭 Mesrefa Giştî</strong></td><td class="cell-neg"><strong>' + M(s.proj_grand_total_cogs || '0') + '</strong></td><td>6 + 7</td></tr>' +
-                    '<tr style="background:#10b981;color:#fff;"><td><strong>⭐ Qezenca Giştî</strong></td><td><strong>' + M(s.proj_grand_total_profit || '0') + '</strong></td><td>5 − 8</td></tr>' +
+                    '<tr style="background:#10b981;color:#fff;"><td><strong>⭐ FEYDA DAWÎ Giştî</strong></td><td><strong>' + M(s.proj_grand_total_profit || '0') + '</strong></td><td>5 − 8</td></tr>' +
                 '</tbody></table>' +
             '</section>';
 
@@ -1027,7 +1027,7 @@ window.reports = {
                     '<div class="rpt-kpi-card kpi-info"><span class="kpi-lbl">Tiştan dikirin</span><strong class="kpi-val">' + M(s.total_purchases) + '</strong></div>' +
                     '<div class="rpt-kpi-card kpi-violet"><span class="kpi-lbl">Mesrefên Giştî</span><strong class="kpi-val">' + M(s.total_expenses) + '</strong></div>' +
                     '<div class="rpt-kpi-card kpi-cost"><span class="kpi-lbl">Fon</span><strong class="kpi-val">' + M(s.total_salaries) + '</strong></div>' +
-                    '<div class="rpt-kpi-card kpi-profit"><span class="kpi-lbl">Nirxa Madeyên Xav</span><strong class="kpi-val">' + M(s.total_stock_value) + '</strong></div>' +
+                    '<div class="rpt-kpi-card kpi-profit"><span class="kpi-lbl">Pere Madeyên Xav</span><strong class="kpi-val">' + M(s.total_stock_value) + '</strong></div>' +
                 '</div>' +
             '</section>';
 
@@ -1038,8 +1038,8 @@ window.reports = {
                 '<div class="rpt-doc-kpis">' +
                     '<div class="rpt-kpi-card kpi-info"><span class="kpi-lbl">Berhemên Hilberandin</span><strong class="kpi-val">' + (s.finished_produced_qty || '0') + '</strong></div>' +
                     '<div class="rpt-kpi-card kpi-violet"><span class="kpi-lbl">Hat Firotin</span><strong class="kpi-val">' + (s.finished_sold_qty || '0') + '</strong></div>' +
-                    '<div class="rpt-kpi-card kpi-cost"><span class="kpi-lbl">Mayî li Stockê</span><strong class="kpi-val">' + (s.finished_remaining_qty || '0') + '</strong></div>' +
-                    '<div class="rpt-kpi-card kpi-profit"><span class="kpi-lbl">Nirxa Mayî (Firotan)</span><strong class="kpi-val">' + M(s.finished_remaining_selling_value || '0') + '</strong></div>' +
+                    '<div class="rpt-kpi-card kpi-cost"><span class="kpi-lbl">Mayî li Terzixane</span><strong class="kpi-val">' + (s.finished_remaining_qty || '0') + '</strong></div>' +
+                    '<div class="rpt-kpi-card kpi-profit"><span class="kpi-lbl">Pere Mayî (Firotan)</span><strong class="kpi-val">' + M(s.finished_remaining_selling_value || '0') + '</strong></div>' +
                 '</div>' +
             '</section>';
 
@@ -1048,7 +1048,7 @@ window.reports = {
             '<section class="rpt-doc-section">' +
                 '<h4 class="rpt-doc-title"><i class="icon icon-coins"></i> Hesabê Dawî</h4>' +
                 '<table class="rpt-doc-table rpt-doc-final">' +
-                    '<thead><tr><th>Hêman</th><th>Dahat</th><th>Mesref</th><th>Feyda</th></tr></thead><tbody>' +
+                    '<thead><tr><th>Nav</th><th>hat</th><th>Mesref</th><th>Feyda</th></tr></thead><tbody>' +
                     '<tr><td><strong>Firotan</strong></td><td class="cell-pos">' + M(s.total_sales) + '</td><td>—</td><td class="cell-pos">' + M(s.gross_profit) + '</td></tr>' +
                     '<tr><td><strong>Mesrefa</strong></td><td>—</td><td class="cell-neg">' + M(s.total_costs) + '</td><td class="cell-neg">-' + M(s.total_costs) + '</td></tr>' +
                     '<tr><td><strong>Mesrefên Giştî</strong></td><td>—</td><td class="cell-neg">' + M(s.total_expenses) + '</td><td class="cell-neg">-' + M(s.total_expenses) + '</td></tr>' +
@@ -1087,7 +1087,7 @@ window.reports = {
             });
             html +=
                 '<tr style="background:#f0fdf4;border-top:2px solid #111827;font-weight:800;">' +
-                    '<td colspan="5" style="text-align:left;">NIRXA GİŞTÎ YA BERHEMÊN MAYÎ</td>' +
+                    '<td colspan="5" style="text-align:left;">Pere GİŞTÎ YA BERHEMÊN MAYÎ</td>' +
                     '<td class="cell-pos" style="font-size:12px;">' + M(s.finished_remaining_selling_value || '0') + '</td>' +
                 '</tr>';
             html += '</tbody></table></section>';
@@ -1120,7 +1120,7 @@ window.reports = {
                     '<thead><tr>' +
                         '<th>#</th><th>Made</th><th>Yekîne</th>' +
                         '<th>Kirîn</th><th>Bikarhatin</th><th>Mayî</th>' +
-                        '<th>Nirx</th><th>Nirxa Mayî</th>' +
+                        '<th>Nirx</th><th>Pere Mayî</th>' +
                     '</tr></thead><tbody>';
 
         if (data.stock && data.stock.length) {
@@ -1138,7 +1138,7 @@ window.reports = {
             });
             html +=
                 '<tr style="background:#f0fdf4;border-top:2px solid #111827;font-weight:800;">' +
-                    '<td colspan="7" style="text-align:left;">NIRXA GİŞTÎ YA STOCKÊ</td>' +
+                    '<td colspan="7" style="text-align:left;">Pere GİŞTÎ YA Terzixane</td>' +
                     '<td class="cell-pos" style="font-size:12px;">' + M(s.total_stock_value) + '</td>' +
                 '</tr>';
         } else {
