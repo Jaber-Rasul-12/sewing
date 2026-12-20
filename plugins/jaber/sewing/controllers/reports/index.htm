@@ -16,7 +16,7 @@
             <div class="rpt-header-icon"><i class="icon icon-scissors"></i></div>
             <div>
                 <h1>تقارير الخياطة</h1>
-                <p>تحليل شامل للطلبات والمبيعات والتكاليف والمشتريات والمصاريف والرواتب والدفعات</p>
+                <p>تحليل شامل للطلبات والمبيعات والتكاليف والمشتريات والمصاريف والرواتب والدفعات والنقدية والديون</p>
             </div>
         </div>
         <div class="rpt-header-actions">
@@ -81,7 +81,7 @@
         <div class="rpt-kpi">
             <div class="rpt-kpi-top"><span class="rpt-kpi-label">إجمالي المبيعات</span><span class="rpt-kpi-icon rpt-blue"><i class="icon icon-coins"></i></span></div>
             <div class="rpt-kpi-value" id="totalSales">0.00 $</div>
-            <div class="rpt-kpi-hint">قيمة البضاعة المباعة</div>
+            <div class="rpt-kpi-hint">قيمة البضاعة المباعة (بالفواتير)</div>
         </div>
         <div class="rpt-kpi">
             <div class="rpt-kpi-top"><span class="rpt-kpi-label">التكاليف (BOM)</span><span class="rpt-kpi-icon rpt-rose"><i class="icon icon-cube"></i></span></div>
@@ -91,12 +91,36 @@
         <div class="rpt-kpi">
             <div class="rpt-kpi-top"><span class="rpt-kpi-label">الدفعات المستلمة</span><span class="rpt-kpi-icon rpt-indigo"><i class="icon icon-wallet"></i></span></div>
             <div class="rpt-kpi-value" id="totalPaids">0.00 $</div>
-            <div class="rpt-kpi-hint">مجموع المدفوعات</div>
+            <div class="rpt-kpi-hint">مجموع المدفوعات على طلبات الفترة</div>
         </div>
         <div class="rpt-kpi">
             <div class="rpt-kpi-top"><span class="rpt-kpi-label">المتبقي على العملاء</span><span class="rpt-kpi-icon rpt-amber"><i class="icon icon-clock"></i></span></div>
             <div class="rpt-kpi-value" id="totalRemaining">0.00 $</div>
-            <div class="rpt-kpi-hint">سعر البيع − المدفوع</div>
+            <div class="rpt-kpi-hint">سعر البيع − المدفوع (طلبات الفترة)</div>
+        </div>
+    </section>
+
+    <!-- ✅ KPIs Row 1b: النقدية والديون (جديد) -->
+    <section class="rpt-kpis rpt-kpis-cash">
+        <div class="rpt-kpi">
+            <div class="rpt-kpi-top"><span class="rpt-kpi-label">النقد المستلم في الفترة</span><span class="rpt-kpi-icon rpt-emerald"><i class="icon icon-money-bill"></i></span></div>
+            <div class="rpt-kpi-value" id="totalCashInPeriod">0.00 $</div>
+            <div class="rpt-kpi-hint">سندات القبض خلال الفترة</div>
+        </div>
+        <div class="rpt-kpi">
+            <div class="rpt-kpi-top"><span class="rpt-kpi-label">إجمالي الديون المستحقة</span><span class="rpt-kpi-icon rpt-amber"><i class="icon icon-file-invoice"></i></span></div>
+            <div class="rpt-kpi-value" id="totalOutstandingDebt">0.00 $</div>
+            <div class="rpt-kpi-hint">كل الطلبات غير المسددة — <span id="ordersWithDebtCount">0</span> طلب</div>
+        </div>
+        <div class="rpt-kpi">
+            <div class="rpt-kpi-top"><span class="rpt-kpi-label">التدفق النقدي الصافي</span><span class="rpt-kpi-icon rpt-violet"><i class="icon icon-chart-line"></i></span></div>
+            <div class="rpt-kpi-value" id="netCashFlow">0.00 $</div>
+            <div class="rpt-kpi-hint">داخل: <span id="totalCashInPeriod2">0.00 $</span> — خارج: <span id="totalCashOut">0.00 $</span></div>
+        </div>
+        <div class="rpt-kpi rpt-kpi-profit">
+            <div class="rpt-kpi-top"><span class="rpt-kpi-label">صافي الربح</span><span class="rpt-kpi-icon rpt-emerald"><i class="icon icon-arrow-trend-up"></i></span></div>
+            <div class="rpt-kpi-value" id="netProfit">0.00 $</div>
+            <div class="rpt-kpi-hint">هامش: <span id="profitMargin">0%</span> — إجمالي: <span id="grossProfit">0.00 $</span></div>
         </div>
     </section>
 
@@ -124,7 +148,7 @@
         </div>
     </section>
 
-    <!-- ✅ KPIs Row 3: البضاعة الجاهزة (جديد) -->
+    <!-- ✅ KPIs Row 3: البضاعة الجاهزة -->
     <section class="rpt-kpis rpt-kpis-goods">
         <div class="rpt-kpi">
             <div class="rpt-kpi-top"><span class="rpt-kpi-label">الكمية المنتجة</span><span class="rpt-kpi-icon rpt-blue"><i class="icon icon-industry"></i></span></div>
@@ -145,15 +169,6 @@
             <div class="rpt-kpi-top"><span class="rpt-kpi-label">قيمة البضاعة المتبقية</span><span class="rpt-kpi-icon rpt-emerald"><i class="icon icon-coins"></i></span></div>
             <div class="rpt-kpi-value" id="finishedRemainingValue">0.00 $</div>
             <div class="rpt-kpi-hint">قيمة بيع — تكلفة: <span id="finishedRemainingCostValue">0.00 $</span></div>
-        </div>
-    </section>
-
-    <!-- KPIs Row 4: صافي الربح -->
-    <section class="rpt-kpis rpt-kpis-profit">
-        <div class="rpt-kpi rpt-kpi-profit">
-            <div class="rpt-kpi-top"><span class="rpt-kpi-label">صافي الربح</span><span class="rpt-kpi-icon rpt-emerald"><i class="icon icon-arrow-trend-up"></i></span></div>
-            <div class="rpt-kpi-value" id="netProfit">0.00 $</div>
-            <div class="rpt-kpi-hint">هامش: <span id="profitMargin">0%</span> — إجمالي: <span id="grossProfit">0.00 $</span></div>
         </div>
     </section>
 
@@ -185,7 +200,7 @@
         </div>
     </section>
 
-    <!-- ✅ البضاعة الجاهزة (جديد) -->
+    <!-- ✅ البضاعة الجاهزة -->
     <section class="rpt-card">
         <div class="rpt-card-head">
             <h3><i class="icon icon-industry"></i> البضاعة الجاهزة في المخزن</h3>
@@ -203,12 +218,14 @@
                         <th>المتبقي</th>
                         <th>سعر التكلفة</th>
                         <th>سعر البيع</th>
+                        <th>المبيعات</th>
+                        <th>COGS</th>
                         <th>قيمة المتبقي (تكلفة)</th>
                         <th>قيمة المتبقي (بيع)</th>
                     </tr>
                 </thead>
                 <tbody id="finishedBody">
-                    <tr><td colspan="10" class="rpt-empty">لا توجد بيانات</td></tr>
+                    <tr><td colspan="12" class="rpt-empty">لا توجد بيانات</td></tr>
                 </tbody>
             </table>
         </div>
@@ -234,10 +251,10 @@
         </div>
     </section>
 
-    <!-- Paids -->
+    <!-- Paids (طلبات الفترة) -->
     <section class="rpt-card">
         <div class="rpt-card-head">
-            <h3><i class="icon icon-wallet"></i> الدفعات</h3>
+            <h3><i class="icon icon-wallet"></i> الدفعات على طلبات الفترة</h3>
             <span class="rpt-pill" id="paidsPill">0 سجل</span>
         </div>
         <div class="rpt-table-wrap">
@@ -246,6 +263,22 @@
                     <tr><th>#</th><th>الطلب</th><th>العميل</th><th>المبلغ</th><th>التاريخ</th></tr>
                 </thead>
                 <tbody id="paidsBody"><tr><td colspan="5" class="rpt-empty">لا توجد بيانات</td></tr></tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- ✅ سندات القبض (دفعات مستلمة في الفترة) -->
+    <section class="rpt-card">
+        <div class="rpt-card-head">
+            <h3><i class="icon icon-money-bill"></i> سندات القبض خلال الفترة</h3>
+            <span class="rpt-pill" id="cashReceiptsPill">0 سجل</span>
+        </div>
+        <div class="rpt-table-wrap">
+            <table class="rpt-table">
+                <thead>
+                    <tr><th>#</th><th>الطلب</th><th>العميل</th><th>المبلغ</th><th>التاريخ</th></tr>
+                </thead>
+                <tbody id="cashReceiptsBody"><tr><td colspan="5" class="rpt-empty">لا توجد بيانات</td></tr></tbody>
             </table>
         </div>
     </section>
@@ -403,18 +436,29 @@ window.reports = {
     render: function (data) {
         var s = data.summary;
 
-        // المبيعات
+        // KPIs Row 1: المبيعات
         $('#totalSales').text(reports.money(s.total_sales));
         $('#totalCosts').text(reports.money(s.total_costs));
         $('#totalPaids').text(reports.money(s.total_paids));
         $('#totalRemaining').text(reports.money(s.total_remaining));
 
-        // المصروفات
+        // ✅ KPIs Row 1b: النقدية والديون
+        $('#totalCashInPeriod').text(reports.money(s.total_cash_in_period || '0'));
+        $('#totalCashInPeriod2').text(reports.money(s.total_cash_in_period || '0'));
+        $('#totalCashOut').text(reports.money(s.total_cash_out || '0'));
+        $('#netCashFlow').text(reports.money(s.net_cash_flow || '0'));
+        $('#totalOutstandingDebt').text(reports.money(s.total_outstanding_debt || '0'));
+        $('#ordersWithDebtCount').text(s.orders_with_debt_count || '0');
+
+        // الربح
+        $('#grossProfit').text(reports.money(s.gross_profit));
+        $('#netProfit').text(reports.money(s.net_profit));
+        $('#profitMargin').text(s.profit_margin + '%');
+
+        // KPIs Row 2: المصروفات والمواد الخام
         $('#totalPurchases').text(reports.money(s.total_purchases));
         $('#totalExpenses').text(reports.money(s.total_expenses));
         $('#totalSalaries').text(reports.money(s.total_salaries));
-
-        // المواد الخام
         $('#totalStockValue').text(reports.money(s.total_stock_value));
 
         // ✅ البضاعة الجاهزة
@@ -424,20 +468,17 @@ window.reports = {
         $('#finishedRemainingValue').text(reports.money(s.finished_remaining_selling_value || '0'));
         $('#finishedRemainingCostValue').text(reports.money(s.finished_remaining_cost_value || '0'));
 
-        // الربح
-        $('#grossProfit').text(reports.money(s.gross_profit));
-        $('#netProfit').text(reports.money(s.net_profit));
-        $('#profitMargin').text(s.profit_margin + '%');
-
         // العدادات
         $('#ordersCount2').text(s.orders_count);
         $('#purchasesCount').text(s.purchases_count);
         $('#expensesCount').text(s.expenses_count);
         $('#salariesCount').text(s.salaries_count);
 
+        // الجداول
         this.renderFinished(data.finished_goods || []);
         this.renderOrders(data.orders);
         this.renderPaids(data.paids);
+        this.renderCashReceipts(data.cash_receipts || []);
         this.renderPurchases(data.purchases);
         this.renderExpenses(data.expenses);
         this.renderSalaries(data.salaries);
@@ -450,7 +491,7 @@ window.reports = {
         var tbody = $('#finishedBody');
         $('#finishedPill').text(rows.length + ' موديل');
         if (!rows.length) {
-            tbody.html('<tr><td colspan="10" class="rpt-empty">لا توجد بيانات</td></tr>');
+            tbody.html('<tr><td colspan="12" class="rpt-empty">لا توجد بيانات</td></tr>');
             return;
         }
         var html = '';
@@ -466,6 +507,8 @@ window.reports = {
                 '<td style="color:' + color + ';font-weight:700;">' + r.remaining_qty + '</td>' +
                 '<td>' + reports.money(r.cost_unit_price) + '</td>' +
                 '<td>' + reports.money(r.selling_unit_price) + '</td>' +
+                '<td>' + reports.money(r.sold_revenue || '0') + '</td>' +
+                '<td style="color:#dc2626;">' + reports.money(r.sold_cost || '0') + '</td>' +
                 '<td>' + reports.money(r.remaining_cost_value) + '</td>' +
                 '<td style="color:' + color + ';font-weight:700;">' + reports.money(r.remaining_selling_value) + '</td>' +
             '</tr>';
@@ -501,6 +544,27 @@ window.reports = {
     renderPaids: function (rows) {
         var tbody = $('#paidsBody');
         $('#paidsPill').text(rows.length + ' سجل');
+        if (!rows.length) {
+            tbody.html('<tr><td colspan="5" class="rpt-empty">لا توجد بيانات</td></tr>');
+            return;
+        }
+        var html = '';
+        $.each(rows, function (i, r) {
+            html += '<tr>' +
+                '<td>' + (i + 1) + '</td>' +
+                '<td>' + reports.e(r.order_name) + '</td>' +
+                '<td>' + reports.e(r.customer) + '</td>' +
+                '<td style="color:#059669;"><strong>' + reports.money(r.amount) + '</strong></td>' +
+                '<td>' + reports.e(r.date) + '</td>' +
+            '</tr>';
+        });
+        tbody.html(html);
+    },
+
+    // ✅ سندات القبض
+    renderCashReceipts: function (rows) {
+        var tbody = $('#cashReceiptsBody');
+        $('#cashReceiptsPill').text(rows.length + ' سجل');
         if (!rows.length) {
             tbody.html('<tr><td colspan="5" class="rpt-empty">لا توجد بيانات</td></tr>');
             return;
@@ -675,6 +739,7 @@ window.reports = {
 
         var html = '<div class="rpt-doc" dir="ltr">';
 
+        // Header
         html +=
             '<header class="rpt-doc-head">' +
                 '<div class="rpt-doc-brand">' +
@@ -690,6 +755,7 @@ window.reports = {
                 '</div>' +
             '</header>';
 
+        // Hero
         html +=
             '<div class="rpt-doc-hero' + (netNeg ? ' hero-neg' : '') + '">' +
                 '<div>' +
@@ -710,6 +776,18 @@ window.reports = {
                     '<div class="rpt-kpi-card kpi-cost"><span class="kpi-lbl">Mesrefa</span><strong class="kpi-val">' + M(s.total_costs) + '</strong></div>' +
                     '<div class="rpt-kpi-card kpi-profit"><span class="kpi-lbl">Pere Hat</span><strong class="kpi-val">' + M(s.total_paids) + '</strong></div>' +
                     '<div class="rpt-kpi-card kpi-violet"><span class="kpi-lbl">Pereyên deynê mayî</span><strong class="kpi-val">' + M(s.total_remaining) + '</strong></div>' +
+                '</div>' +
+            '</section>';
+
+        // ✅ Cash & Debt Section
+        html +=
+            '<section class="rpt-doc-section">' +
+                '<h4 class="rpt-doc-title"><i class="icon icon-money-bill"></i> Pere û Deyn</h4>' +
+                '<div class="rpt-doc-kpis">' +
+                    '<div class="rpt-kpi-card kpi-profit"><span class="kpi-lbl">Pere Hat (Vê Heyamê)</span><strong class="kpi-val">' + M(s.total_cash_in_period || '0') + '</strong></div>' +
+                    '<div class="rpt-kpi-card kpi-cost"><span class="kpi-lbl">Pere Çû</span><strong class="kpi-val">' + M(s.total_cash_out || '0') + '</strong></div>' +
+                    '<div class="rpt-kpi-card kpi-info"><span class="kpi-lbl">Herikîna Pere</span><strong class="kpi-val">' + M(s.net_cash_flow || '0') + '</strong></div>' +
+                    '<div class="rpt-kpi-card kpi-violet"><span class="kpi-lbl">Deyn Giştî</span><strong class="kpi-val">' + M(s.total_outstanding_debt || '0') + '</strong></div>' +
                 '</div>' +
             '</section>';
 
@@ -749,11 +827,11 @@ window.reports = {
                     '<tr class="row-total"><td><strong>GİŞTÎ</strong></td><td class="cell-pos"><strong>' + M(s.total_sales) + '</strong></td><td class="cell-neg"><strong>' + M(s.total_costs) + '</strong></td><td class="cell-final"><strong>' + M(s.net_profit) + '</strong></td></tr>' +
                     '<tr class="row-ref row-ref-in">' +
                         '<td colspan="2"><strong>💵 Pereyê Hatî</strong> <span class="ref-tag">(Vê heyamê hate)</span></td>' +
-                        '<td colspan="2" class="cell-pos ref-val">' + M(s.total_paids) + '</td>' +
+                        '<td colspan="2" class="cell-pos ref-val">' + M(s.total_cash_in_period || s.total_paids) + '</td>' +
                     '</tr>' +
                     '<tr class="row-ref row-ref-out">' +
                         '<td colspan="2"><strong>📋 PEREYÊN DEYNÊ MAYÎ</strong> <span class="ref-tag">(Hêj nehatiye)</span></td>' +
-                        '<td colspan="2" class="cell-neg ref-val">' + M(s.total_remaining) + '</td>' +
+                        '<td colspan="2" class="cell-neg ref-val">' + M(s.total_outstanding_debt || s.total_remaining) + '</td>' +
                     '</tr>' +
                 '</tbody></table>' +
             '</section>';
@@ -783,6 +861,25 @@ window.reports = {
                     '<td colspan="5" style="text-align:left;">NIRXA GİŞTÎ YA BERHEMÊN MAYÎ</td>' +
                     '<td class="cell-pos" style="font-size:12px;">' + M(s.finished_remaining_selling_value || '0') + '</td>' +
                 '</tr>';
+            html += '</tbody></table></section>';
+        }
+
+        // ✅ Cash Receipts
+        if (data.cash_receipts && data.cash_receipts.length) {
+            html +=
+                '<section class="rpt-doc-section">' +
+                    '<h4 class="rpt-doc-title"><i class="icon icon-money-bill"></i> Pereyên Hatî (Vê Heyamê)</h4>' +
+                    '<table class="rpt-doc-table rpt-doc-detail">' +
+                        '<thead><tr><th>#</th><th>Ferman</th><th>Mişterî</th><th>Biha</th><th>Dîrok</th></tr></thead><tbody>';
+            $.each(data.cash_receipts, function (i, r) {
+                html += '<tr>' +
+                    '<td>' + (i + 1) + '</td>' +
+                    '<td>' + reports.e(r.order_name) + '</td>' +
+                    '<td>' + reports.e(r.customer) + '</td>' +
+                    '<td class="cell-pos">' + M(r.amount) + '</td>' +
+                    '<td>' + reports.e(r.date) + '</td>' +
+                '</tr>';
+            });
             html += '</tbody></table></section>';
         }
 
@@ -906,7 +1003,10 @@ window.reports = {
             rows.push(['طلب', r.name, r.customer, r.model, r.quantity, M(r.selling_price), r.date]);
         });
         $.each(data.paids, function (i, r) {
-            rows.push(['دفعة', r.order_name, r.customer, '', '', M(r.amount), r.date]);
+            rows.push(['دفعة (طلبات الفترة)', r.order_name, r.customer, '', '', M(r.amount), r.date]);
+        });
+        $.each(data.cash_receipts || [], function (i, r) {
+            rows.push(['سند قبض (خلال الفترة)', r.order_name, r.customer, '', '', M(r.amount), r.date]);
         });
         $.each(data.purchases, function (i, r) {
             rows.push(['مشتريات', r.material, r.supplier, r.unit, r.quantity, M(r.total_price), r.date]);
@@ -1087,6 +1187,12 @@ reports.init();
     white-space: nowrap;
 }
 .rpt-kpi-hint { font-size: 12px; color: var(--rpt-muted); margin-top: 4px; }
+
+/* ✅ صف النقدية والديون */
+.rpt-kpis-cash .rpt-kpi::before { background: linear-gradient(90deg, #10b981, #059669) !important; }
+.rpt-kpis-cash .rpt-kpi:nth-child(2)::before { background: linear-gradient(90deg, #f59e0b, #d97706) !important; }
+.rpt-kpis-cash .rpt-kpi:nth-child(3)::before { background: linear-gradient(90deg, #7c3aed, #6366f1) !important; }
+.rpt-kpis-cash .rpt-kpi:nth-child(4)::before { background: linear-gradient(90deg, #10b981, #059669) !important; }
 
 /* ✅ صف البضاعة الجاهزة */
 .rpt-kpis-goods .rpt-kpi::before { background: linear-gradient(90deg, #3b82f6, #6366f1) !important; }

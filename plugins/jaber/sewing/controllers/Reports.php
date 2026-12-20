@@ -5,6 +5,7 @@ use BackendMenu;
 use Jaber\Sewing\Models\Order;
 use Jaber\Sewing\Models\Purchase;
 use Jaber\Sewing\Models\Expense;
+use Jaber\Sewing\Models\Paid;
 use Jaber\Sewing\Models\Customer;
 use Carbon\Carbon;
 use DB;
@@ -70,14 +71,74 @@ class Reports extends Controller
         // ----- Payroll -----
         $salariesData = $this->getPayrollData($type);
 
-        // ----- Raw Materials (StocksPurchase) -----
+        // ----- Raw Materials (StocksPurchase confirmed) -----
         $stockData = $this->getStockData();
 
         // ----- Finished Goods (Stock) -----
         $finishedData = $this->getFinishedGoodsData();
 
         // ============================================================
-        //  Orders aggregation
+        //  ✅ NEW: Cash receipts in period (paid.created_at based)
+        // ============================================================
+        $paidsInPeriodQuery = Paid::with(['order.customer'])
+            ->whereBetween('created_at', [$start, $end]);
+
+        if ($customerId) {
+            $paidsInPeriodQuery->whereHas('order', function ($q) use ($customerId) {
+                $q->where('customer_id', $customerId);
+            });
+        }
+
+        $paidsInPeriod = $paidsInPeriodQuery->orderBy('created_at', 'desc')->get();
+
+        $totalCashInPeriod = 0;
+        $cashReceiptsDetails = [];
+
+        foreach ($paidsInPeriod as $p) {
+            $amount = (float) $p->amount;
+            $totalCashInPeriod += $amount;
+
+            $paidDate = '—';
+            if ($p->created_at) {
+                try {
+                    $paidDate = ($p->created_at instanceof Carbon
+                        ? $p->created_at
+                        : Carbon::parse($p->created_at))->format('Y-m-d');
+                } catch (\Throwable $e) { $paidDate = '—'; }
+            }
+
+            $cashReceiptsDetails[] = [
+                'order_id'   => $p->order_id,
+                'order_name' => $p->order_id ? ('#'.$p->order_id) : '—',
+                'customer'   => $p->order->customer->name ?? '—',
+                'amount'     => number_format($amount, 2),
+                'date'       => $paidDate,
+            ];
+        }
+
+        // ============================================================
+        //  ✅ NEW: Total outstanding debt (all-time, current state)
+        // ============================================================
+        $allOrdersQuery = Order::with(['paids']);
+        if ($customerId) {
+            $allOrdersQuery->where('customer_id', $customerId);
+        }
+        $allOrders = $allOrdersQuery->get();
+
+        $totalOutstandingDebt = 0;
+        $ordersWithDebtCount  = 0;
+
+        foreach ($allOrders as $o) {
+            $paid = (float) $o->paids->sum('amount');
+            $rem  = max(0, (float) $o->selling_price - $paid);
+            if ($rem > 0) {
+                $totalOutstandingDebt += $rem;
+                $ordersWithDebtCount++;
+            }
+        }
+
+        // ============================================================
+        //  Orders aggregation (cohort: period orders, all payments)
         // ============================================================
         $totalSales     = 0;
         $totalCosts     = 0;
@@ -207,7 +268,13 @@ class Reports extends Controller
         $salariesList  = $salariesData['rows'];
 
         // ============================================================
-        //  Profit
+        //  ✅ NEW: Cash Flow (net cash position in period)
+        // ============================================================
+        $totalCashOut = $totalPurchases + $totalExpenses + $totalSalaries;
+        $netCashFlow  = $totalCashInPeriod - $totalCashOut;
+
+        // ============================================================
+        //  Profit (accrual-based)
         // ============================================================
         $grossProfit  = $totalSales - $totalCosts;
         $netProfit    = $grossProfit - $totalExpenses - $totalSalaries;
@@ -224,7 +291,7 @@ class Reports extends Controller
                     'end'   => $end->toDateString(),
                 ],
                 'summary' => [
-                    // المبيعات
+                    // المبيعات (accrual)
                     'total_sales'       => number_format($totalSales, 2),
                     'total_costs'       => number_format($totalCosts, 2),
                     'total_paids'       => number_format($totalPaids, 2),
@@ -235,14 +302,21 @@ class Reports extends Controller
                     'total_expenses'    => number_format($totalExpenses, 2),
                     'total_salaries'    => number_format($totalSalaries, 2),
 
-                    // المواد الخام (StocksPurchase)
+                    // ✅ النقدية (جديد)
+                    'total_cash_in_period'   => number_format($totalCashInPeriod, 2),
+                    'total_cash_out'         => number_format($totalCashOut, 2),
+                    'net_cash_flow'          => number_format($netCashFlow, 2),
+                    'total_outstanding_debt' => number_format($totalOutstandingDebt, 2),
+                    'orders_with_debt_count' => $ordersWithDebtCount,
+
+                    // المواد الخام
                     'total_stock_value' => number_format($stockData['total_value'], 2),
                     'stock_count'       => $stockData['count'],
 
-                    // البضاعة الجاهزة (جديد)
-                    'finished_produced_qty'          => number_format($finishedData['total_produced_qty'], 0),
-                    'finished_sold_qty'              => number_format($finishedData['total_sold_qty'], 0),
-                    'finished_remaining_qty'         => number_format($finishedData['total_remaining_qty'], 0),
+                    // البضاعة الجاهزة
+                    'finished_produced_qty'            => number_format($finishedData['total_produced_qty'], 0),
+                    'finished_sold_qty'                => number_format($finishedData['total_sold_qty'], 0),
+                    'finished_remaining_qty'           => number_format($finishedData['total_remaining_qty'], 0),
                     'finished_remaining_selling_value' => number_format($finishedData['total_remaining_selling_value'], 2),
                     'finished_remaining_cost_value'    => number_format($finishedData['total_remaining_cost_value'], 2),
 
@@ -256,9 +330,11 @@ class Reports extends Controller
                     'purchases_count'   => $purchases->count(),
                     'expenses_count'    => $expenses->count(),
                     'salaries_count'    => count($salariesList),
+                    'cash_receipts_count' => $paidsInPeriod->count(),
                 ],
                 'orders'          => $ordersDetails,
                 'paids'           => $paidsDetails,
+                'cash_receipts'   => $cashReceiptsDetails,
                 'purchases'       => $purchasesDetails,
                 'expenses'        => $expensesDetails,
                 'salaries'        => $salariesList,
@@ -270,11 +346,10 @@ class Reports extends Controller
     }
 
     // ================================================================
-    //  ✅ المواد الخام — تعتمد StocksPurchase المؤكدة (status = 1)
+    //  المواد الخام — StocksPurchase المؤكدة (status = 1)
     // ================================================================
     protected function getStockData()
     {
-        // 1) المشتريات مجمّعة حسب المادة
         $purchases = DB::table('jaber_sewing_purchases')
             ->select(
                 'material_id',
@@ -286,7 +361,6 @@ class Reports extends Controller
             ->get()
             ->keyBy('material_id');
 
-        // 2) آخر وحدة لكل مادة
         $units = DB::table('jaber_sewing_purchases as p')
             ->join('jaber_sewing_units as u', 'u.id', '=', 'p.unit_id')
             ->whereNotNull('p.material_id')
@@ -298,7 +372,6 @@ class Reports extends Controller
             ->get()
             ->keyBy('material_id');
 
-        // 3) ✅ المستهلك الفعلي = مجموع StocksPurchase المؤكدة
         $consumed = DB::table('jaber_sewing_stocks_purchases')
             ->select('material_id', DB::raw('SUM(quantity) as used_qty'))
             ->where('status', 1)
@@ -307,7 +380,6 @@ class Reports extends Controller
             ->get()
             ->keyBy('material_id');
 
-        // 4) ✅ المحجوز (معلق) = StocksPurchase غير المؤكدة
         $pending = DB::table('jaber_sewing_stocks_purchases')
             ->select('material_id', DB::raw('SUM(quantity) as pending_qty'))
             ->where('status', 0)
@@ -339,8 +411,8 @@ class Reports extends Controller
             $usedQty      = (float) ($consumed[$matId]->used_qty ?? 0);
             $pendingQty   = (float) ($pending[$matId]->pending_qty ?? 0);
 
-            $remainingQty = $purchasedQty - $usedQty; // متبقي فعلي في المخزن
-            $availableQty = $remainingQty - $pendingQty; // متاح للحجز
+            $remainingQty = $purchasedQty - $usedQty;
+            $availableQty = $remainingQty - $pendingQty;
 
             $avgPrice       = $purchasedQty > 0 ? $totalCost / $purchasedQty : 0;
             $remainingValue = $remainingQty * $avgPrice;
@@ -376,7 +448,7 @@ class Reports extends Controller
     }
 
     // ================================================================
-    //  ✅ البضاعة الجاهزة (Stock) — جديد
+    //  البضاعة الجاهزة (Stock) — الحالة الحالية
     // ================================================================
     protected function getFinishedGoodsData()
     {
@@ -387,26 +459,27 @@ class Reports extends Controller
         $totalRemainingQty      = 0;
         $totalRemainingCost     = 0.0;
         $totalRemainingSelling  = 0.0;
+        $totalSoldRevenue       = 0.0;
+        $totalCogs              = 0.0;
 
         $rows = [];
 
         foreach ($stocks as $stock) {
             $producedQty = (float) ($stock->total ?? 0);
 
-            // المباع فعليًا = مجموع total من الطلبات المرتبطة بهذا المخزون
-            $soldQty = (float) $stock->orders->sum('total');
-            $soldValue = (float) $stock->orders->sum('selling_price');
+            // المباع فعليًا = مجموع كميات الطلبات على هذا المخزون
+            $soldQty     = (float) $stock->orders->sum('total');
+            $soldRevenue = (float) $stock->orders->sum('selling_price');
+            $soldCost    = (float) $stock->orders->sum('total_price');
 
             $remainingQty = max(0, $producedQty - $soldQty);
 
-            // سعر التكلفة للوحدة
             $costUnitPrice = (float) ($stock->unit_price ?? 0);
             if ($costUnitPrice == 0 && $producedQty > 0) {
                 $costUnitPrice = (float) ($stock->total_price ?? 0) / $producedQty;
             }
 
-            // سعر البيع للوحدة (من prices النشط)
-            $activePrice = $stock->prices->where('status', true)->first();
+            $activePrice      = $stock->prices->where('status', true)->first();
             $sellingUnitPrice = (float) ($activePrice->selling_unit_price ?? 0);
 
             $remainingCostValue    = $remainingQty * $costUnitPrice;
@@ -417,6 +490,8 @@ class Reports extends Controller
             $totalRemainingQty     += $remainingQty;
             $totalRemainingCost    += $remainingCostValue;
             $totalRemainingSelling += $remainingSellingValue;
+            $totalSoldRevenue      += $soldRevenue;
+            $totalCogs             += $soldCost;
 
             $stockDate = '—';
             if ($stock->stock_date) {
@@ -436,13 +511,13 @@ class Reports extends Controller
                 'remaining_qty'           => number_format($remainingQty, 0),
                 'cost_unit_price'         => number_format($costUnitPrice, 2),
                 'selling_unit_price'      => number_format($sellingUnitPrice, 2),
-                'sold_value'              => number_format($soldValue, 2),
+                'sold_revenue'            => number_format($soldRevenue, 2),
+                'sold_cost'               => number_format($soldCost, 2),
                 'remaining_cost_value'    => number_format($remainingCostValue, 2),
                 'remaining_selling_value' => number_format($remainingSellingValue, 2),
             ];
         }
 
-        // ترتيب حسب قيمة المتبقي (تنازلي)
         usort($rows, function ($a, $b) {
             return (float) str_replace(',', '', $b['remaining_selling_value'])
                  - (float) str_replace(',', '', $a['remaining_selling_value']);
@@ -455,6 +530,8 @@ class Reports extends Controller
             'total_remaining_qty'           => $totalRemainingQty,
             'total_remaining_cost_value'    => $totalRemainingCost,
             'total_remaining_selling_value' => $totalRemainingSelling,
+            'total_sold_revenue'            => $totalSoldRevenue,
+            'total_cogs'                    => $totalCogs,
         ];
     }
 
