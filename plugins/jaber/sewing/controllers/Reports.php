@@ -7,6 +7,8 @@ use Jaber\Sewing\Models\Purchase;
 use Jaber\Sewing\Models\Expense;
 use Jaber\Sewing\Models\Paid;
 use Jaber\Sewing\Models\Customer;
+use Jaber\Sewing\Models\Stock;
+use Jaber\Sewing\Models\SewingModel;
 use Carbon\Carbon;
 use DB;
 use Schema;
@@ -46,8 +48,8 @@ class Reports extends Controller
 
         [$start, $end] = $this->resolvePeriod($type);
 
-        // ----- Orders -----
-        $ordersQuery = Order::with(['customer', 'model', 'paids'])
+        // ----- Orders (بدون علاقة model — سنجلب اسم الموديل عبر stock.model_id) -----
+        $ordersQuery = Order::with(['customer', 'paids'])
             ->whereBetween('created_at', [$start, $end]);
 
         if ($customerId) {
@@ -55,6 +57,17 @@ class Reports extends Controller
         }
 
         $orders = $ordersQuery->orderBy('created_at', 'desc')->get();
+
+        // Prefetch: stocks المرتبطة بالطلبات → ثم SewingModels المرتبطة بتلك المخزونات
+        $orderStockIds = $orders->pluck('stock_id')->filter()->unique()->values();
+        $orderStocks = $orderStockIds->isEmpty()
+            ? collect()
+            : Stock::whereIn('id', $orderStockIds)->get()->keyBy('id');
+
+        $orderModelIds = $orderStocks->pluck('model_id')->filter()->unique()->values();
+        $orderSewingModels = $orderModelIds->isEmpty()
+            ? collect()
+            : SewingModel::whereIn('id', $orderModelIds)->get()->keyBy('id');
 
         // ----- Purchases -----
         $purchases = Purchase::with(['material', 'supplier', 'unit'])
@@ -235,11 +248,18 @@ class Reports extends Controller
                 } catch (\Throwable $e) { $orderDate = '—'; }
             }
 
+            // ✅ اسم الموديل عبر stock.model_id (العلاقة المباشرة أُزيلت من Order)
+            $orderStock   = $orderStocks[$order->stock_id] ?? null;
+            $sewingModel  = ($orderStock && $orderStock->model_id)
+                ? ($orderSewingModels[$orderStock->model_id] ?? null)
+                : null;
+            $modelName = $sewingModel ? $sewingModel->name : '—';
+
             $ordersDetails[] = [
                 'id'            => $order->id,
                 'name'          => '#'.$order->id,
                 'customer'      => $order->customer->name ?? '—',
-                'model'         => $order->model->name    ?? '—',
+                'model'         => $modelName,
                 'quantity'      => $order->total ?? 0,
                 'selling_price' => number_format($sellingPrice, 2),
                 'cost_price'    => number_format($costPrice, 2),
@@ -550,11 +570,32 @@ class Reports extends Controller
     }
 
     // ================================================================
-    //  البضاعة الجاهزة
+    //  البضاعة الجاهزة — ✅ الآن تعتمد على StocksPurchase للكلفة وعلى model_id لاسم الموديل
     // ================================================================
     protected function getFinishedGoodsData()
     {
-        $stocks = \Jaber\Sewing\Models\Stock::with(['model', 'prices', 'orders'])->get();
+        // لا توجد علاقة model على Stock — نعتمد على model_id
+        $stocks = Stock::with(['prices', 'orders'])->get();
+
+        // ---- Prefetch: أسماء الموديلات ----
+        $modelIds = $stocks->pluck('model_id')->filter()->unique()->values();
+        $sewingModels = $modelIds->isEmpty()
+            ? collect()
+            : SewingModel::whereIn('id', $modelIds)->get()->keyBy('id');
+
+        // ---- Prefetch: الكلفة الإجمالية لكل stock من StocksPurchase المؤكدة ----
+        // (بدل N+1 عبر accessor unit_cost)
+        $stockIds = $stocks->pluck('id')->values();
+        $costsByStock = $stockIds->isEmpty()
+            ? collect()
+            : DB::table('jaber_sewing_stocks_purchases')
+                ->select('stock_id', DB::raw('SUM(total) as total_cost'))
+                ->whereIn('stock_id', $stockIds)
+                ->where('status', 1)
+                ->whereNotNull('purchase_id')
+                ->groupBy('stock_id')
+                ->get()
+                ->keyBy('stock_id');
 
         $totalProducedQty       = 0;
         $totalSoldQty           = 0;
@@ -575,9 +616,17 @@ class Reports extends Controller
 
             $remainingQty = max(0, $producedQty - $soldQty);
 
-            $costUnitPrice = (float) ($stock->unit_price ?? 0);
-            if ($costUnitPrice == 0 && $producedQty > 0) {
-                $costUnitPrice = (float) ($stock->total_price ?? 0) / $producedQty;
+            // ✅ كلفة القطعة من StocksPurchase المؤكدة (total_cost / stock.total)
+            $totalStockCost = (float) ($costsByStock[$stock->id]->total_cost ?? 0);
+            $costUnitPrice  = $producedQty > 0 ? $totalStockCost / $producedQty : 0;
+
+            // Fallback للحقول القديمة إذا لم تكن هناك مشتريات مؤكدة بعد
+            if ($costUnitPrice == 0) {
+                $legacyUnit = (float) ($stock->unit_price ?? 0);
+                if ($legacyUnit == 0 && $producedQty > 0) {
+                    $legacyUnit = (float) ($stock->total_price ?? 0) / $producedQty;
+                }
+                $costUnitPrice = $legacyUnit;
             }
 
             $activePrice      = $stock->prices->where('status', true)->first();
@@ -594,6 +643,12 @@ class Reports extends Controller
             $totalSoldRevenue      += $soldRevenue;
             $totalCogs             += $soldCost;
 
+            // ✅ اسم الموديل من SewingModel (عبر stock.model_id)
+            $sm = $stock->model_id ? ($sewingModels[$stock->model_id] ?? null) : null;
+            $modelName = $sm
+                ? trim(($sm->name ?? '') . ' - ' . ($sm->code ?? ''), ' -')
+                : ('#' . $stock->id);
+
             $stockDate = '—';
             if ($stock->stock_date) {
                 try {
@@ -605,7 +660,7 @@ class Reports extends Controller
 
             $rows[] = [
                 'id'                      => $stock->id,
-                'model'                   => $stock->model->name ?? ('#'.$stock->id),
+                'model'                   => $modelName,
                 'date'                    => $stockDate,
                 'produced_qty'            => number_format($producedQty, 0),
                 'sold_qty'                => number_format($soldQty, 0),
