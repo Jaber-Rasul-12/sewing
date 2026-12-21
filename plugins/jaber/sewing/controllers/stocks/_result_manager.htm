@@ -5,7 +5,7 @@
     $isComplete = $formModel->exists ? $formModel->is_cost_complete : false;
 ?>
 
-{{-- التكلفة الإجمالية --}}
+
 <h1 id="budget_amount" class="price-box">
     <span class="price-label">التكلفة الإجمالية :</span>
     <span class="price-value <?= $totalCost > 0 ? '' : 'price-empty' ?>">
@@ -13,7 +13,7 @@
     </span>
 </h1>
 
-{{-- سعر / تكلفة القطعة الواحدة --}}
+
 <h1 id="unit_cost_amount" class="price-box">
     <span class="price-label">تكلفة القطعة الواحدة :</span>
     <span class="price-value <?= $unitCost > 0 ? '' : 'price-empty' ?>">
@@ -21,7 +21,7 @@
     </span>
 </h1>
 
-{{-- تنبيه إن لم تكتمل تسعيرة كل العناصر --}}
+
 <?php if ($formModel->exists && !$isComplete): ?>
     <div class="cost-warning">
         ⚠️ لم يتم تسعير جميع عناصر المخزون بعد. التكلفة المعروضة مؤقتة
