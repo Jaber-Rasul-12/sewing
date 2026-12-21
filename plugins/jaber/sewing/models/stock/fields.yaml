@@ -1,10 +1,8 @@
 fields:
-    model:
+    name:
         label: 'jaber.sewing::lang.model.stock.model'
         span: auto
-        type: relation
-        nameFrom: full_name
-        placeholder: 'jaber.sewing::lang.plugin.select'
+        type: text
     stock_date:
         label: 'jaber.sewing::lang.model.stock.stock_date'
         span: auto
@@ -17,19 +15,6 @@ fields:
         label: 'jaber.sewing::lang.model.stock.total'
         span: auto
         type: number
-    unit_price:
-        label: 'jaber.sewing::lang.model.stock.unit_price'
-        span: auto
-        type: number
-        dependsOn: 
-            -  model
-    total_price: 
-        label: 'jaber.sewing::lang.model.stock.total_price'
-        span: auto
-        type: number
-        dependsOn: 
-            -  model
-            -  total
     selling_unit_price:
         label: 'jaber.sewing::lang.model.stock.selling_unit_price'
         span: auto

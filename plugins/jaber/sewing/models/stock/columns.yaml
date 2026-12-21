@@ -2,22 +2,15 @@ columns:
     id:
         label: 'jaber.sewing::lang.model.stock.id'
         type: number
-    model:
-        label: 'jaber.sewing::lang.model.stock.model'
-        relation: model
-        select: name
+    name:
+        label: 'jaber.sewing::lang.model.stock.name'
+        type: text
     stock_date:
         label: 'jaber.sewing::lang.model.stock.stock_date'
         type: text
-
-
     total:
         label: 'jaber.sewing::lang.model.stock.total'
         type: number
-    total_price: 
-        label: 'jaber.sewing::lang.model.stock.total_price'
-        type: number
-
     created_at:
         label: 'jaber.sewing::lang.model.stock.created_at'
         type: datetime

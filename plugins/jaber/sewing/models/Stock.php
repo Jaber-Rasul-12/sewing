@@ -1,37 +1,25 @@
 <?php namespace Jaber\Sewing\Models;
 
 use Model;
-// use Winter\Storm\Database\Builder;
-// use BackendAuth;
+use Jacob\Logbook\Traits\LogChanges;
+
 /**
  * Model
  */
-use Jacob\Logbook\Traits\LogChanges;
-
-        use \Winter\Storm\Database\Traits\Purgeable;
 class Stock extends Model
 {
     use \Winter\Storm\Database\Traits\Validation;
+    use LogChanges;
+    use \Winter\Storm\Database\Traits\Purgeable;
 
+    protected $purgeable = ['selling_unit_price'];
 
-    
+    public $logBookModelName = 'jaber.sewing::lang.plugin.stocks';
 
-        use LogChanges;
-
-    use Purgeable;
-  protected $purgeable = ['selling_unit_price'];
-  public $logBookModelName = 'jaber.sewing::lang.plugin.stocks';
-  public static function changeLogBookDisplayColumn($column)
-  {
-    return 'jaber.sewing::lang.model.stock.' . $column;
-  }
-    
-
-
-
-
-
-
+    public static function changeLogBookDisplayColumn($column)
+    {
+        return 'jaber.sewing::lang.model.stock.' . $column;
+    }
 
     /**
      * @var string The database table used by the model.
@@ -42,33 +30,17 @@ class Stock extends Model
      * @var array Validation rules
      */
     public $rules = [
-        
-        'model_id'     => 'required|integer|exists:jaber_sewing_models,id',
-        'stock_date'   => 'required|date',
-        'unit_price' => 'nullable|numeric',
-        'total'        => 'nullable|numeric',
-        'total_price' =>'nullable|numeric',
+        'name'       => 'required',
+        'stock_date' => 'required|date',
+        'total'      => 'nullable|numeric',
     ];
 
-
-
-   
-
-  public $belongsTo = [
-
-        'model' => [
-            \Jaber\Sewing\Models\SewingModel::class,
-            'key' => 'model_id',
-        ],
-    ];
-
-    
     public $hasMany = [
         'orders' => [
             \Jaber\Sewing\Models\Order::class,
             'key' => 'stock_id',
         ],
-                'prices' => [
+        'prices' => [
             \Jaber\Sewing\Models\Price::class,
             'key' => 'stock_id',
         ],
@@ -76,199 +48,144 @@ class Stock extends Model
             \Jaber\Sewing\Models\StocksPurchase::class,
             'key' => 'stock_id',
         ],
-
     ];
-/**
- * اسم كامل وصفي للمخزون:
- *   [اسم النموذج] — [تاريخ التخزين] — الكمية: [total] — المتبقي: [remaining]
- */
-public function getFullNameAttribute()
-{
-    $parts = [];
 
-    // 1) اسم النموذج (SewingModel) — مع تسلسل احتياطي آمن
-    if ($this->model) {
-        $modelName = $this->model->full_name
-            ?? $this->model->name
-            ?? null;
+    /* ============================================================
+     |  الكلفة (Cost) — تُحسب من StocksPurchase وليس من model_items
+     ============================================================ */
 
-        if ($modelName !== null && $modelName !== '') {
-            $parts[] = $modelName;
-        }
-    }
-
-    // 2) تاريخ التخزين (يتعامل مع Carbon أو نص)
-    if ($this->stock_date) {
-        $date = $this->stock_date instanceof \Carbon\Carbon
-            ? $this->stock_date->format('Y-m-d')
-            : (string) $this->stock_date;
-
-        if ($date !== '') {
-            $parts[] = $date;
-        }
-    }
-
-    // 3) الكمية الإجمالية
-    if ($this->total !== null && $this->total !== '') {
-        $parts[] = 'الكمية: ' . $this->total;
-    }
-
-    // 4) الكمية المتبقية (تُحسب من الطلبات)
-    $remaining = $this->remaining_quantity;
-    if ($remaining !== null) {
-        $parts[] = 'المتبقي: ' . $remaining;
-    }
- 
-    if ($this->model->model_items()->sum('total') !== null) {
-    $parts[] = 'سعر القطعة: ' . $this->model->model_items()->sum('total');
-}
-
-   if ($this->prices()->where('status' , true)->first()->selling_unit_price !== null) {
-    $parts[] = 'سعر البيع: ' . $this->prices()->where('status' , true)->first()->selling_unit_price  ;
-}
-
- 
-    if ($this->selling_price !== null) {
-        $parts[] = 'سعر البيع: ' . $this->selling_price;
-    }
-
-
-    
-    // 5) احتياطي إذا لم يتوفر أي جزء
-    if (empty($parts)) {
-        return 'مخزون #' . $this->id;
-    }
-
-    return implode(' — ', $parts);
-}
-
-
-    public function filterFields($fields, $context = null)
-{
-
-    if(isset($fields->total->value) && !empty($fields->total->value) && isset($fields->model->value) && !empty($fields->model->value)) {
-        $model = SewingModel::find($fields->model->value);
-        $fields->total_price->value  = (float) $model->model_items()->sum('total') * (float) $fields->total->value;
-    } else {
-        $fields->total_price->value = 0;
-    }
-
-        if(isset($fields->model->value) && !empty($fields->model->value)) {
-        $model = SewingModel::find($fields->model->value);
-        $fields->unit_price->value  = (float) $model->model_items()->sum('total') ;
-    } else {
-        $fields->unit_price->value = 0;
-    }
-
-
-}
-
-
-        public function beforeCreate()
+    /**
+     * إجمالي كلفة المخزون = مجموع total من سجلات StocksPurchase
+     * المؤكدة فقط (status = 1) والتي لها فاتورة شراء وسعر وحدة فعلي.
+     */
+    public function getTotalCostAttribute()
     {
-        if(empty($this->getOriginalPurgeValue('selling_unit_price'))){
-            throw new \ValidationException(['selling_unit_price' => trans('jaber.sewing::lang.plugin.selling_unit_price_require')]);;
+        if (!$this->exists) {
+            return 0.0;
         }
-    }
-        public function afterCreate()
-    {
-        $this->prices()->create([
-            'selling_unit_price' => $this->getOriginalPurgeValue('selling_unit_price'),
-            'status' => 1
-        ]);
-         $this->createStocksPurchasesFromModel();
+
+        return (float) $this->StocksPurchase()
+            ->where('status', 1)
+            ->whereNotNull('purchase_id')
+            ->sum('total');
     }
 
     /**
- * إنشاء سجلات StocksPurchase لكل عنصر في النموذج (model_items).
- * الكمية المطلوبة لكل عنصر = كمية العنصر في النموذج × الكمية الإجمالية للمخزون.
- * تُنشأ السجلات بحالة pending (status = 0) وبدون فاتورة (purchase_id = null)
- * ليقوم المستخدم لاحقًا باختيار الفاتورة وسعر الوحدة.
- */
-protected function createStocksPurchasesFromModel()
-{
-    if (empty($this->model_id) || empty($this->total)) {
-        return;
+     * كلفة الوحدة الواحدة من المخزون
+     *   الكلفة الإجمالية ÷ إجمالي الكمية المخزَّنة
+     */
+    public function getUnitCostAttribute()
+    {
+        $totalQty = (float) ($this->total ?? 0);
+        if ($totalQty <= 0) {
+            return 0.0;
+        }
+
+        return $this->total_cost / $totalQty;
     }
 
-    $model = \Jaber\Sewing\Models\SewingModel::with('model_items')->find($this->model_id);
-    if (!$model) {
-        return;
+    /**
+     * هل تم تسعير كل عناصر المخزون (اكتملت المشتريات)؟
+     */
+    public function getIsCostCompleteAttribute()
+    {
+        if (!$this->exists) {
+            return false;
+        }
+
+        return !$this->StocksPurchase()
+            ->where(function ($q) {
+                $q->where('status', 0)
+                  ->orWhereNull('purchase_id')
+                  ->orWhere('total', '<=', 0);
+            })
+            ->exists();
     }
 
-    // جلب سجلات StocksPurchase الحالية لتجنب التكرار
-    $existingKeys = \Jaber\Sewing\Models\StocksPurchase::where('stock_id', $this->id)
-        ->get()
-        ->map(fn($r) => $r->material_id . '|' . $r->unit_id)
-        ->toArray();
+    /* ============================================================
+     |  الاسم الكامل الوصفي للمخزون
+     ============================================================ */
 
-    foreach ($model->model_items as $item) {
-        // تخطي العناصر التي لا تحتوي على مادة أو وحدة
-        if (empty($item->material_id) || empty($item->unit_id)) {
-            continue;
+    /**
+     * اسم كامل وصفي للمخزون:
+     *   [التاريخ] — الكمية: [total] — المتبقي: [remaining]
+     *   — الكلفة: [total_cost] — كلفة الوحدة: [unit_cost] — سعر البيع: [...]
+     */
+    public function getFullNameAttribute()
+    {
+        $parts = [];
+
+        // 1) تاريخ التخزين
+        if ($this->stock_date) {
+            $date = $this->stock_date instanceof \Carbon\Carbon
+                ? $this->stock_date->format('Y-m-d')
+                : (string) $this->stock_date;
+
+            if ($date !== '') {
+                $parts[] = $date;
+            }
         }
 
-        $key = $item->material_id . '|' . $item->unit_id;
-        if (in_array($key, $existingKeys)) {
-            continue; // موجود مسبقًا
+        // 2) الكمية الإجمالية
+        if ($this->total !== null && $this->total !== '') {
+            $parts[] = 'الكمية: ' . $this->total;
         }
 
-        // الكمية المطلوبة = كمية العنصر × كمية المخزون الإجمالية
-        $neededQuantity = (float) $item->quantity * (float) $this->total;
-
-        // تخطي إن كانت الكمية صفرًا
-        if ($neededQuantity <= 0) {
-            continue;
+        // 3) الكمية المتبقية (تُحسب من الطلبات)
+        $remaining = $this->remaining_quantity;
+        if ($remaining !== null) {
+            $parts[] = 'المتبقي: ' . $remaining;
         }
 
-        \Jaber\Sewing\Models\StocksPurchase::create([
-            'stock_id'    => $this->id,
-            'material_id' => $item->material_id,
-            'unit_id'     => $item->unit_id,
-            'purchase_id' => null,   // سيُختار لاحقًا
-            'quantity'    => $neededQuantity,
-            'unit_price'  => 0,      // سيُحدَّث لاحقًا
-            'status'      => 0,      // 0 = pending (بانتظار اختيار الفاتورة)
-            'total'       => 0,
+        // 4) الكلفة من StocksPurchase (بدلاً من model_items)
+        if ($this->total_cost > 0) {
+            $parts[] = 'الكلفة: ' . number_format($this->total_cost, 2);
+            $parts[] = 'كلفة الوحدة: ' . number_format($this->unit_cost, 2);
+        } else {
+            $parts[] = 'الكلفة: غير محددة';
+        }
+
+        // 5) سعر البيع من Price النشط
+        $activePrice = $this->prices()->where('status', true)->first();
+        if ($activePrice && $activePrice->selling_unit_price !== null) {
+            $parts[] = 'سعر البيع: ' . $activePrice->selling_unit_price;
+        }
+
+        // احتياطي إذا لم يتوفر أي جزء
+        if (empty($parts)) {
+            return 'مخزون #' . $this->id;
+        }
+
+        return implode(' — ', $parts);
+    }
+
+    /* ============================================================
+     |  filterFields
+     ============================================================ */
+
+
+    /* ============================================================
+     |  أحداث النموذج (Events)
+     ============================================================ */
+
+    public function beforeCreate()
+    {
+        if (empty($this->getOriginalPurgeValue('selling_unit_price'))) {
+            throw new \ValidationException([
+                'selling_unit_price' => trans('jaber.sewing::lang.plugin.selling_unit_price_require'),
+            ]);
+        }
+    }
+
+    public function afterCreate()
+    {
+        $this->prices()->create([
+            'selling_unit_price' => $this->getOriginalPurgeValue('selling_unit_price'),
+            'status'             => 1,
         ]);
 
-        $existingKeys[] = $key;
+        // $this->createStocksPurchasesFromModel();
     }
-}
 
-
-
-
-            /**
-     * المدفوعات = مجموع amount لكل paids
-     */
-    // public function getTotalPaidAttribute()
-    // {
-    //     return  $this->paids()->sum('amount');
-    // }
-
-    //     public function getRemainingAmountAttribute()
-    // {
-    //     if (!$this->selling_price) {
-    //         return 0;
-    //     }
-    //     return max(0,  $this->selling_price - $this->total_paid);
-    // }
-
-
-
-
-                            /**
-     * Perform actions before deleting 
-     *
-     * @throws \ValidationException
-     */
-    // public function beforeDelete()
-    // {
-    //     foreach ($this->hasMany as $relation => $details) {
-    //         if ($this->{$relation}->count() > 0) {
-    //             throw new \ValidationException(['name' => trans('jaber.sewing::lang.plugin.message_delete')]);
-    //         }
-    //     }
-    // }
+    
 }

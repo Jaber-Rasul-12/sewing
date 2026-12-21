@@ -12,12 +12,13 @@ class BuilderTableCreateJaberSewingStocks extends Migration
             $table->engine = 'InnoDB';
             $table->increments('id')->unsigned();
            
-            $table->integer('model_id')->unsigned();
+            // $table->integer('model_id')->unsigned();
+            $table->string('name');
             $table->date('stock_date');
           
             $table->decimal('total' , 15, 2);
-            $table->decimal('unit_price' , 15, 2);
-            $table->decimal('total_price' , 15, 2);
+            // $table->decimal('unit_price' , 15, 2);
+            // $table->decimal('total_price' , 15, 2);
             // $table->decimal('selling_price' , 15, 2);
 
             
