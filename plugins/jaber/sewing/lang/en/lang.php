@@ -95,6 +95,7 @@ return [
             'id' => 'Id',
             'customer' => 'Customer',
             'model' => 'Model',
+            'name'=>'Name',
             'stock_date' => 'Stock date',
             'due_date' => 'Due date',
             'status' => 'Status',

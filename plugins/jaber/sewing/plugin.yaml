@@ -37,9 +37,9 @@ permissions:
     materials:
         tab: 'jaber.sewing::lang.plugin.sewing'
         label: 'jaber.sewing::lang.plugin.materials'
-    sewing_models:
-        tab: 'jaber.sewing::lang.plugin.sewing'
-        label: 'jaber.sewing::lang.plugin.sewing_models'
+    # sewing_models:
+    #     tab: 'jaber.sewing::lang.plugin.sewing'
+    #     label: 'jaber.sewing::lang.plugin.sewing_models'
     log_changes_sewing:
         tab: 'jaber.sewing::lang.plugin.sewing'
         label: 'jaber.sewing::lang.plugin.log_changes_sewing'
@@ -111,12 +111,12 @@ navigation:
                 icon: icon-shopping-cart
                 permissions:
                     - purchases
-            sewing_models:
-                label: 'jaber.sewing::lang.plugin.sewing_models'
-                url: jaber/sewing/sewingmodels
-                icon: icon-square
-                permissions:
-                    - sewing_models
+            # sewing_models:
+            #     label: 'jaber.sewing::lang.plugin.sewing_models'
+            #     url: jaber/sewing/sewingmodels
+            #     icon: icon-square
+            #     permissions:
+            #         - sewing_models
             stocks:
                 label: 'jaber.sewing::lang.plugin.stocks'
                 url: jaber/sewing/stocks

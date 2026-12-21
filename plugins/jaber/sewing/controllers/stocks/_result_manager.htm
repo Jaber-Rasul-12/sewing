@@ -1,25 +1,72 @@
-<h1 id="budget_amount" class="text-4xl font-bold text-green-600 bg-gray-100 p-4 rounded-lg shadow-md text-center price-box">
-    <?php
-    echo "<span style='color: black;'>" . "التكلفة الإجمالية" . " :  </span>";
-    echo $formModel->total_price;
-    ?>
+<?php
+    // القيم من accessors النموذج (تُحسب من StocksPurchase المؤكدة)
+    $totalCost = $formModel->exists ? (float) $formModel->total_cost : 0.0;
+    $unitCost  = $formModel->exists ? (float) $formModel->unit_cost  : 0.0;
+    $isComplete = $formModel->exists ? $formModel->is_cost_complete : false;
+?>
+
+{{-- التكلفة الإجمالية --}}
+<h1 id="budget_amount" class="price-box">
+    <span class="price-label">التكلفة الإجمالية :</span>
+    <span class="price-value <?= $totalCost > 0 ? '' : 'price-empty' ?>">
+        <?= number_format($totalCost, 2) ?>
+    </span>
 </h1>
 
+{{-- سعر / تكلفة القطعة الواحدة --}}
+<h1 id="unit_cost_amount" class="price-box">
+    <span class="price-label">تكلفة القطعة الواحدة :</span>
+    <span class="price-value <?= $unitCost > 0 ? '' : 'price-empty' ?>">
+        <?= number_format($unitCost, 2) ?>
+    </span>
+</h1>
 
-
+{{-- تنبيه إن لم تكتمل تسعيرة كل العناصر --}}
+<?php if ($formModel->exists && !$isComplete): ?>
+    <div class="cost-warning">
+        ⚠️ لم يتم تسعير جميع عناصر المخزون بعد. التكلفة المعروضة مؤقتة
+        (تعتمد فقط على سجلات المشتريات المؤكدة).
+    </div>
+<?php endif; ?>
 
 <style>
   .price-box {
-    font-size: 2.5rem;
+    font-size: 2.2rem;
     font-weight: bold;
     color: #28a745;
     background: #f8f9fa;
-    padding: 15px;
+    padding: 12px 15px;
     border-radius: 10px;
     text-align: center;
-    box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.1);
-    display: inline-block;
+    box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.08);
+    display: block;
     width: 100%;
+    margin-bottom: 10px;
+  }
+
+  .price-box .price-label {
+    color: #000;
+    font-size: 1.6rem;
+    margin-right: 8px;
+  }
+
+  .price-box .price-value {
+    font-size: 2.4rem;
+    color: #28a745;
+  }
+
+  .price-box .price-empty {
+    color: #dc3545;
+  }
+
+  .cost-warning {
+    background: #fff3cd;
+    color: #856404;
+    border: 1px solid #ffeeba;
+    padding: 10px 15px;
+    border-radius: 8px;
+    font-size: 1.4rem;
+    text-align: center;
     margin-bottom: 10px;
   }
 </style>
