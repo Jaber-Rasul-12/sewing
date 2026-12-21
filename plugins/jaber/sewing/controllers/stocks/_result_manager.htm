@@ -1,10 +1,8 @@
 <?php
-    // القيم من accessors النموذج (تُحسب من StocksPurchase المؤكدة)
-    $totalCost = $formModel->exists ? (float) $formModel->total_cost : 0.0;
-    $unitCost  = $formModel->exists ? (float) $formModel->unit_cost  : 0.0;
-    $isComplete = $formModel->exists ? $formModel->is_cost_complete : false;
+    $totalCost  = $formModel->exists ? (float) $formModel->total_cost : 0.0;
+    $unitCost   = $formModel->exists ? (float) $formModel->unit_cost  : 0.0;
+    $isComplete = $formModel->exists ? (bool) $formModel->is_cost_complete : false;
 ?>
-
 
 <h1 id="budget_amount" class="price-box">
     <span class="price-label">التكلفة الإجمالية :</span>
@@ -13,7 +11,6 @@
     </span>
 </h1>
 
-
 <h1 id="unit_cost_amount" class="price-box">
     <span class="price-label">تكلفة القطعة الواحدة :</span>
     <span class="price-value <?= $unitCost > 0 ? '' : 'price-empty' ?>">
@@ -21,13 +18,15 @@
     </span>
 </h1>
 
-
-<?php if ($formModel->exists && !$isComplete): ?>
-    <div class="cost-warning">
-        ⚠️ لم يتم تسعير جميع عناصر المخزون بعد. التكلفة المعروضة مؤقتة
-        (تعتمد فقط على سجلات المشتريات المؤكدة).
-    </div>
-<?php endif; ?>
+{{-- حاوية ثابتة لرسالة التحذير (يتم تحديثها عبر AJAX) --}}
+<div id="cost_warning">
+    <?php if ($formModel->exists && !$isComplete): ?>
+        <div class="cost-warning">
+            ⚠️ لم يتم تسعير جميع عناصر المخزون بعد. التكلفة المعروضة مؤقتة
+            (تعتمد فقط على سجلات المشتريات المؤكدة).
+        </div>
+    <?php endif; ?>
+</div>
 
 <style>
   .price-box {
@@ -43,22 +42,18 @@
     width: 100%;
     margin-bottom: 10px;
   }
-
   .price-box .price-label {
     color: #000;
     font-size: 1.6rem;
     margin-right: 8px;
   }
-
   .price-box .price-value {
     font-size: 2.4rem;
     color: #28a745;
   }
-
   .price-box .price-empty {
     color: #dc3545;
   }
-
   .cost-warning {
     background: #fff3cd;
     color: #856404;

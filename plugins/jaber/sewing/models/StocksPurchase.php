@@ -77,38 +77,101 @@ class StocksPurchase extends Model
     }
   }
 
-   public function filterFields($fields, $context = null)
-  {
+//    public function filterFields($fields, $context = null)
+//   {
 
     
   
-    if (isset($fields->material) && !empty($fields->material->value) && isset($fields->unit_id) && !empty($fields->unit_id->value) ) {
-        $fields->purchase_id->options = Purchase::where('material_id' , $fields->material->value)->where('unit_id' , $fields->unit_id->value)->get()->lists('FullQualityName' , 'id');
+//     if (isset($fields->material) && !empty($fields->material->value) && isset($fields->unit_id) && !empty($fields->unit_id->value) ) {
+//         $fields->purchase_id->options = Purchase::where('material_id' , $fields->material->value)->where('unit_id' , $fields->unit_id->value)->get()->lists('FullQualityName' , 'id');
 
 
         
-    }else{
+//     }else{
+//         $fields->purchase_id->options = [];
+//     }
+
+
+//     if (isset($fields->material) && !empty($fields->material->value) && isset($fields->unit_id) && !empty($fields->unit_id->value) && isset($fields->purchase_id) && !empty($fields->purchase_id->value)) {
+//         $fields->unit_price->value = Purchase::where('material_id' , $fields->material->value)->where('unit_id' , $fields->unit_id->value)->get()->first()->unit_price;
+
+
+        
+//     }else{
+//         $fields->unit_price->value = 0;
+//     }
+
+//     if (isset($fields->unit_price) && !empty($fields->unit_price->value) && isset($fields->quantity) && !empty($fields->quantity->value) ) {
+//         $fields->total->value = $fields->unit_price->value * $fields->quantity->value;
+
+        
+//     }else{
+//         $fields->total->value = 0;
+//     }
+//   }
+
+public function filterFields($fields, $context = null)
+{
+    $materialId = $fields->material->value ?? null;
+    $unitId     = $fields->unit_id->value  ?? null;
+    $purchaseId = $fields->purchase_id->value ?? null;
+
+    // ============================================================
+    // 1) قائمة الفواتير المتاحة — فقط التي بها رصيد متبقٍ
+    // ============================================================
+    if ($materialId && $unitId) {
+        $purchases = \Jaber\Sewing\Models\Purchase::where('material_id', $materialId)
+            ->where('unit_id', $unitId)
+            ->get();
+
+        $options = [];
+
+        foreach ($purchases as $purchase) {
+            // حساب المتبقي مع استثناء الكمية المستهلكة من هذا السجل نفسه
+            // (مهم عند التعديل حتى لا تختفي فاتورة السجل الحالي)
+            $used = \Jaber\Sewing\Models\StocksPurchase::where('purchase_id', $purchase->id)
+                ->where('status', 1)
+                ->when($this->id, function ($q) {
+                    $q->where('id', '!=', $this->id);
+                })
+                ->sum('quantity');
+
+            $remaining = max(0, (float) $purchase->quantity - (float) $used);
+
+            $isCurrent = $purchaseId && ((int) $purchaseId === (int) $purchase->id);
+
+            // ✅ اعرض الفاتورة فقط إذا كان بها رصيد متبقٍ
+            //    أو إن كانت الفاتورة المختارة حاليًا (عند التعديل)
+            if ($remaining > 0 || $isCurrent) {
+                $options[$purchase->id] = $purchase->full_quality_name;
+            }
+        }
+
+        $fields->purchase_id->options = $options;
+    } else {
         $fields->purchase_id->options = [];
     }
 
-
-    if (isset($fields->material) && !empty($fields->material->value) && isset($fields->unit_id) && !empty($fields->unit_id->value) && isset($fields->purchase_id) && !empty($fields->purchase_id->value)) {
-        $fields->unit_price->value = Purchase::where('material_id' , $fields->material->value)->where('unit_id' , $fields->unit_id->value)->get()->first()->unit_price;
-
-
-        
-    }else{
+    // ============================================================
+    // 2) سعر الوحدة من الفاتورة المختارة فعليًا
+    //    (إصلاح: كان يأخذ أول فاتورة تطابق المادة/الوحدة!)
+    // ============================================================
+    if ($purchaseId) {
+        $purchase = \Jaber\Sewing\Models\Purchase::find($purchaseId);
+        $fields->unit_price->value = $purchase ? (float) $purchase->unit_price : 0;
+    } else {
         $fields->unit_price->value = 0;
     }
 
-    if (isset($fields->unit_price) && !empty($fields->unit_price->value) && isset($fields->quantity) && !empty($fields->quantity->value) ) {
+    // ============================================================
+    // 3) الإجمالي
+    // ============================================================
+    if (!empty($fields->unit_price->value) && !empty($fields->quantity->value)) {
         $fields->total->value = $fields->unit_price->value * $fields->quantity->value;
-
-        
-    }else{
+    } else {
         $fields->total->value = 0;
     }
-  }
+}
 
      /**
      * التحقق الإضافي قبل الحفظ
