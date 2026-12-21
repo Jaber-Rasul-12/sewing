@@ -4,17 +4,12 @@ fields:
         span: auto
         type: relation
         placeholder: 'jaber.sewing::lang.plugin.select'
-    model:
-        label: 'jaber.sewing::lang.model.order.model'
-        span: auto
-        type: relation
-        nameFrom: full_name
-        placeholder: 'jaber.sewing::lang.plugin.select'
+
     stock_id:
         label: 'jaber.sewing::lang.model.order.stock'
         span: auto
         type: dropdown
-        dependsOn: model
+        select: name
         placeholder: 'jaber.sewing::lang.plugin.select'
     due_date:
         label: 'jaber.sewing::lang.model.order.due_date'
