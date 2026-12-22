@@ -1,3 +1,4 @@
+
 <?php
 /**
  * @var array  $customers
@@ -182,7 +183,7 @@
                 <span class="rpt-kpi-icon rpt-emerald"><i class="icon icon-trophy"></i></span>
             </div>
             <div class="rpt-kpi-value" id="projGrandTotalProfit">0.00 $</div>
-            <div class="rpt-kpi-hint">لو حصّلت كل الديون + بِعت كل المتبقي − المصاريف − الرواتب</div>
+            <div class="rpt-kpi-hint">لو حصّلت كل الديون + بِعت كل المتبقي</div>
         </div>
         <div class="rpt-kpi">
             <div class="rpt-kpi-top">
@@ -371,23 +372,11 @@
                         <td id="projGrandTotalCOGS"><strong>0.00 $</strong></td>
                         <td>6 + 7</td>
                     </tr>
-                    <tr>
-                        <td>8b</td>
-                        <td>🧾 المصاريف العامة (كل الفترات)</td>
-                        <td id="projTotalExpenses">0.00 $</td>
-                        <td>تُخصم من الربح المتوقع</td>
-                    </tr>
-                    <tr>
-                        <td>8c</td>
-                        <td>👥 الرواتب (كل الفترات)</td>
-                        <td id="projTotalSalaries">0.00 $</td>
-                        <td>تُخصم من الربح المتوقع</td>
-                    </tr>
                     <tr style="background:linear-gradient(90deg,#10b981,#059669);color:#fff;font-weight:800;font-size:15px;">
                         <td>9</td>
                         <td><strong>⭐ إجمالي الربح المتوقع</strong></td>
                         <td id="projGrandTotalProfit2"><strong>0.00 $</strong></td>
-                        <td>5 − 8 − 8b − 8c — الربح الصافي لو تم بيع كل شيء</td>
+                        <td>5 − 8 — الربح الإجمالي لو تم بيع كل شيء</td>
                     </tr>
                     <tr style="background:#fef3c7;">
                         <td>10</td>
@@ -704,11 +693,6 @@ window.reports = {
         $('#projTotalCOGS').text(reports.money(s.proj_total_cogs || '0'));
         $('#projRemainingCost').text(reports.money(s.proj_remaining_cost || '0'));
         $('#projGrandTotalCOGS').html('<strong>' + reports.money(s.proj_grand_total_cogs || '0') + '</strong>');
-
-        // ✅ المصاريف العامة والرواتب (كل الفترات)
-        $('#projTotalExpenses').text(reports.money(s.proj_total_expenses || '0'));
-        $('#projTotalSalaries').text(reports.money(s.proj_total_salaries || '0'));
-
         $('#projGrandTotalProfit2').html('<strong>' + reports.money(s.proj_grand_total_profit || '0') + '</strong>');
 
         // ✅ حصة رئيس الورشة (25%)
@@ -1088,9 +1072,7 @@ window.reports = {
                     '<tr><td>🏭 Mesrefa Firotanê (COGS)</td><td class="cell-neg">' + M(s.proj_total_cogs || '0') + '</td><td>Mesrefa wan</td></tr>' +
                     '<tr><td>🏭 Mesrefa Mayî</td><td class="cell-neg">' + M(s.proj_remaining_cost || '0') + '</td><td>Mesrefa wan ên mayî</td></tr>' +
                     '<tr style="background:#fef3c7;"><td><strong>🏭 Mesrefa Giştî</strong></td><td class="cell-neg"><strong>' + M(s.proj_grand_total_cogs || '0') + '</strong></td><td>6 + 7</td></tr>' +
-                    '<tr><td>🧾 Mesrefên Giştî</td><td class="cell-neg">' + M(s.proj_total_expenses || '0') + '</td><td>Mesrefên hemû deman</td></tr>' +
-                    '<tr><td>👥 Fon</td><td class="cell-neg">' + M(s.proj_total_salaries || '0') + '</td><td>Fonê hemû deman</td></tr>' +
-                    '<tr style="background:#10b981;color:#fff;"><td><strong>⭐ FEYDA DAWÎ Giştî</strong></td><td><strong>' + M(s.proj_grand_total_profit || '0') + '</strong></td><td>5 − 8 − Mesref − Fon</td></tr>' +
+                    '<tr style="background:#10b981;color:#fff;"><td><strong>⭐ FEYDA DAWÎ Giştî</strong></td><td><strong>' + M(s.proj_grand_total_profit || '0') + '</strong></td><td>5 − 8</td></tr>' +
                     '<tr style="background:#fef3c7;"><td><strong>👔 Hisseya Rêvebir (25%)</strong></td><td class="cell-neg"><strong>-' + M(s.manager_share_grand_profit || '0') + '</strong></td><td>25% ji feyda dawî</td></tr>' +
                     '<tr style="background:#dcfce7;"><td><strong>🏭 Feyda Piştî Hisseya Rêvebir</strong></td><td class="cell-pos"><strong>' + M(s.grand_profit_after_manager || '0') + '</strong></td><td>75% ji feyda dawî</td></tr>' +
                 '</tbody></table>' +
@@ -1140,6 +1122,9 @@ window.reports = {
                     '</tr>' +
                 '</tbody></table>' +
             '</section>';
+
+      
+       
 
         // Stock (raw materials)
         html +=
@@ -1343,6 +1328,7 @@ window.reports = {
 reports.init();
 });
 </script>
+
 <style>
 :root {
     --rpt-bg: #f5f7fb;
