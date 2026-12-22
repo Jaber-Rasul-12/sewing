@@ -48,7 +48,7 @@ class Reports extends Controller
 
         [$start, $end] = $this->resolvePeriod($type);
 
-        // ----- Orders (بدون علاقة model — سنجلب اسم الموديل عبر stock.model_id) -----
+        // ----- Orders -----
         $ordersQuery = Order::with(['customer', 'paids'])
             ->whereBetween('created_at', [$start, $end]);
 
@@ -58,7 +58,6 @@ class Reports extends Controller
 
         $orders = $ordersQuery->orderBy('created_at', 'desc')->get();
 
-        // Prefetch: stocks المرتبطة بالطلبات → ثم SewingModels المرتبطة بتلك المخزونات
         $orderStockIds = $orders->pluck('stock_id')->filter()->unique()->values();
         $orderStocks = $orderStockIds->isEmpty()
             ? collect()
@@ -192,8 +191,21 @@ class Reports extends Controller
         $projCashAfterCollection = $projTotalPaid + $projTotalDebt;
         $projGrandTotalRevenue   = $projTotalInvoiced + $projRemainingSelling;
         $projGrandTotalCOGS      = $projTotalCOGS + $projRemainingCost;
-        $projGrandTotalProfit    = $projGrandTotalRevenue - $projGrandTotalCOGS;
-        $projExpectedCash        = $projCashAfterCollection + $projRemainingSelling;
+
+        // ✅ خصم المصاريف العامة والرواتب (كل الفترات) من الربح المتوقع
+        $projTotalExpenses = (float) DB::table('jaber_sewing_expenses')->sum('amount');
+
+        $projTotalSalaries = 0.0;
+        if (Schema::hasTable('jaber_hr_payrolls')) {
+            $projTotalSalaries = (float) DB::table('jaber_hr_payrolls')->sum('net_salary');
+        }
+
+        $projGrandTotalProfit = $projGrandTotalRevenue
+                              - $projGrandTotalCOGS
+                              - $projTotalExpenses
+                              - $projTotalSalaries;
+
+        $projExpectedCash = $projCashAfterCollection + $projRemainingSelling;
 
         // ============================================================
         //  Orders aggregation (period)
@@ -248,7 +260,6 @@ class Reports extends Controller
                 } catch (\Throwable $e) { $orderDate = '—'; }
             }
 
-            // ✅ اسم الموديل عبر stock.model_id (العلاقة المباشرة أُزيلت من Order)
             $orderStock   = $orderStocks[$order->stock_id] ?? null;
             $sewingModel  = ($orderStock && $orderStock->model_id)
                 ? ($orderSewingModels[$orderStock->model_id] ?? null)
@@ -416,6 +427,8 @@ class Reports extends Controller
                     'proj_cash_after_collection' => number_format($projCashAfterCollection, 2),
                     'proj_grand_total_revenue'   => number_format($projGrandTotalRevenue, 2),
                     'proj_grand_total_cogs'      => number_format($projGrandTotalCOGS, 2),
+                    'proj_total_expenses'        => number_format($projTotalExpenses, 2),
+                    'proj_total_salaries'        => number_format($projTotalSalaries, 2),
                     'proj_grand_total_profit'    => number_format($projGrandTotalProfit, 2),
                     'proj_expected_cash'         => number_format($projExpectedCash, 2),
 
@@ -570,21 +583,17 @@ class Reports extends Controller
     }
 
     // ================================================================
-    //  البضاعة الجاهزة — ✅ الآن تعتمد على StocksPurchase للكلفة وعلى model_id لاسم الموديل
+    //  البضاعة الجاهزة
     // ================================================================
     protected function getFinishedGoodsData()
     {
-        // لا توجد علاقة model على Stock — نعتمد على model_id
         $stocks = Stock::with(['prices', 'orders'])->get();
 
-        // ---- Prefetch: أسماء الموديلات ----
         $modelIds = $stocks->pluck('model_id')->filter()->unique()->values();
         $sewingModels = $modelIds->isEmpty()
             ? collect()
             : SewingModel::whereIn('id', $modelIds)->get()->keyBy('id');
 
-        // ---- Prefetch: الكلفة الإجمالية لكل stock من StocksPurchase المؤكدة ----
-        // (بدل N+1 عبر accessor unit_cost)
         $stockIds = $stocks->pluck('id')->values();
         $costsByStock = $stockIds->isEmpty()
             ? collect()
@@ -616,11 +625,9 @@ class Reports extends Controller
 
             $remainingQty = max(0, $producedQty - $soldQty);
 
-            // ✅ كلفة القطعة من StocksPurchase المؤكدة (total_cost / stock.total)
             $totalStockCost = (float) ($costsByStock[$stock->id]->total_cost ?? 0);
             $costUnitPrice  = $producedQty > 0 ? $totalStockCost / $producedQty : 0;
 
-            // Fallback للحقول القديمة إذا لم تكن هناك مشتريات مؤكدة بعد
             if ($costUnitPrice == 0) {
                 $legacyUnit = (float) ($stock->unit_price ?? 0);
                 if ($legacyUnit == 0 && $producedQty > 0) {
@@ -643,7 +650,6 @@ class Reports extends Controller
             $totalSoldRevenue      += $soldRevenue;
             $totalCogs             += $soldCost;
 
-            // ✅ اسم الموديل من SewingModel (عبر stock.model_id)
             $sm = $stock->model_id ? ($sewingModels[$stock->model_id] ?? null) : null;
             $modelName = $sm
                 ? trim(($sm->name ?? '') . ' - ' . ($sm->code ?? ''), ' -')
