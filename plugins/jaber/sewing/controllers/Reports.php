@@ -184,16 +184,28 @@ class Reports extends Controller
             $projTotalDebt     += max(0, $selling - $paid);
         }
 
-        $projBookedProfit     = $projTotalInvoiced - $projTotalCOGS;
+        // ✅ الرواتب الكلية (all-time) — تُخصم من الربح
+        $projTotalSalaries = $cashOnHand['salaries_out'];
+
+        // ✅ الربح الدفتري (بعد خصم الرواتب)
+        $projBookedProfit = $projTotalInvoiced - $projTotalCOGS - $projTotalSalaries;
+
         $projRemainingSelling = (float) $finishedData['total_remaining_selling_value'];
         $projRemainingCost    = (float) $finishedData['total_remaining_cost_value'];
         $projPotentialProfit  = $projRemainingSelling - $projRemainingCost;
 
         $projCashAfterCollection = $projTotalPaid + $projTotalDebt;
-        $projGrandTotalRevenue   = $projTotalInvoiced + $projRemainingSelling;
-        $projGrandTotalCOGS      = $projTotalCOGS + $projRemainingCost;
-        $projGrandTotalProfit    = $projGrandTotalRevenue - $projGrandTotalCOGS;
-        $projExpectedCash        = $projCashAfterCollection + $projRemainingSelling;
+
+        // ✅ الإيرادات الإجمالية (مبيعات + مخزون متبقّي)
+        $projGrandTotalRevenue = $projTotalInvoiced + $projRemainingSelling;
+
+        // ✅ الكلفة الإجمالية (COGS + كلفة المخزون المتبقي + الرواتب)
+        $projGrandTotalCOGS = $projTotalCOGS + $projRemainingCost + $projTotalSalaries;
+
+        // ✅ الربح الإجمالي بعد خصم الرواتب
+        $projGrandTotalProfit = $projGrandTotalRevenue - $projGrandTotalCOGS;
+
+        $projExpectedCash = $projCashAfterCollection + $projRemainingSelling;
 
         // ============================================================
         //  Orders aggregation (period)
@@ -248,7 +260,7 @@ class Reports extends Controller
                 } catch (\Throwable $e) { $orderDate = '—'; }
             }
 
-            // ✅ اسم الموديل عبر stock.model_id (العلاقة المباشرة أُزيلت من Order)
+            // ✅ اسم الموديل عبر stock.model_id
             $orderStock   = $orderStocks[$order->stock_id] ?? null;
             $sewingModel  = ($orderStock && $orderStock->model_id)
                 ? ($orderSewingModels[$orderStock->model_id] ?? null)
@@ -403,6 +415,9 @@ class Reports extends Controller
                     'net_profit_after_manager'   => number_format($netProfit * 0.75, 2),
                     'manager_share_grand_profit' => number_format($projGrandTotalProfit * 0.25, 2),
                     'grand_profit_after_manager' => number_format($projGrandTotalProfit * 0.75, 2),
+
+                    // ✅ الرواتب الكلية (all-time)
+                    'proj_total_salaries'        => number_format($projTotalSalaries, 2),
 
                     // التوقعات المالية (all-time)
                     'proj_total_invoiced'        => number_format($projTotalInvoiced, 2),
@@ -570,11 +585,10 @@ class Reports extends Controller
     }
 
     // ================================================================
-    //  البضاعة الجاهزة — ✅ الآن تعتمد على StocksPurchase للكلفة وعلى model_id لاسم الموديل
+    //  البضاعة الجاهزة
     // ================================================================
     protected function getFinishedGoodsData()
     {
-        // لا توجد علاقة model على Stock — نعتمد على model_id
         $stocks = Stock::with(['prices', 'orders'])->get();
 
         // ---- Prefetch: أسماء الموديلات ----
@@ -584,7 +598,6 @@ class Reports extends Controller
             : SewingModel::whereIn('id', $modelIds)->get()->keyBy('id');
 
         // ---- Prefetch: الكلفة الإجمالية لكل stock من StocksPurchase المؤكدة ----
-        // (بدل N+1 عبر accessor unit_cost)
         $stockIds = $stocks->pluck('id')->values();
         $costsByStock = $stockIds->isEmpty()
             ? collect()
@@ -616,11 +629,11 @@ class Reports extends Controller
 
             $remainingQty = max(0, $producedQty - $soldQty);
 
-            // ✅ كلفة القطعة من StocksPurchase المؤكدة (total_cost / stock.total)
+            // ✅ كلفة القطعة من StocksPurchase المؤكدة
             $totalStockCost = (float) ($costsByStock[$stock->id]->total_cost ?? 0);
             $costUnitPrice  = $producedQty > 0 ? $totalStockCost / $producedQty : 0;
 
-            // Fallback للحقول القديمة إذا لم تكن هناك مشتريات مؤكدة بعد
+            // Fallback للحقول القديمة
             if ($costUnitPrice == 0) {
                 $legacyUnit = (float) ($stock->unit_price ?? 0);
                 if ($legacyUnit == 0 && $producedQty > 0) {
@@ -643,7 +656,7 @@ class Reports extends Controller
             $totalSoldRevenue      += $soldRevenue;
             $totalCogs             += $soldCost;
 
-            // ✅ اسم الموديل من SewingModel (عبر stock.model_id)
+            // ✅ اسم الموديل من SewingModel
             $sm = $stock->model_id ? ($sewingModels[$stock->model_id] ?? null) : null;
             $modelName = $sm
                 ? trim(($sm->name ?? '') . ' - ' . ($sm->code ?? ''), ' -')
@@ -692,15 +705,11 @@ class Reports extends Controller
     }
 
     // ================================================================
-    //  الرواتب
+    //  الرواتب — ✅ يدعم monthly / yearly / daily / custom
     // ================================================================
     protected function getPayrollData($type)
     {
         $result = ['total' => 0, 'rows' => []];
-
-        if (!in_array($type, ['monthly', 'yearly'])) {
-            return $result;
-        }
 
         $payrollTable = 'jaber_hr_payrolls';
         if (!Schema::hasTable($payrollTable)) {
@@ -731,13 +740,37 @@ class Reports extends Controller
 
             $query->where('year_id', $yearRow->id)
                   ->where('month_id', $monthRow->id);
-        } else {
+
+        } elseif ($type === 'yearly') {
             $year = (int) post('year', date('Y'));
             $yearRow = Schema::hasTable('jaber_hr_years')
                 ? DB::table('jaber_hr_years')->where('name', (string) $year)->first()
                 : null;
             if (!$yearRow) return $result;
             $query->where('year_id', $yearRow->id);
+
+        } elseif ($type === 'daily') {
+            if (Schema::hasColumn($payrollTable, 'created_at')) {
+                $d = post('date', date('Y-m-d'));
+                $query->whereDate('created_at', $d);
+            } else {
+                return $result;
+            }
+
+        } elseif ($type === 'custom') {
+            if (Schema::hasColumn($payrollTable, 'created_at')) {
+                $s = post('start_date', date('Y-m-01'));
+                $e = post('end_date', date('Y-m-d'));
+                $query->whereBetween('created_at', [
+                    Carbon::parse($s)->startOfDay(),
+                    Carbon::parse($e)->endOfDay(),
+                ]);
+            } else {
+                return $result;
+            }
+
+        } else {
+            return $result;
         }
 
         $payrolls = $query->get();
