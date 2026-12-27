@@ -196,7 +196,9 @@ class SewingReportApiController extends Controller
             $profitAfterDebtCollectionAfterManager = $profitAfterDebtCollection * 0.75;
 
             // ============================================================
-            //  ⭐ سيناريو (2): تحصيل الديون + بيع المخزون المتبقي
+            //  ⭐⭐⭐ سيناريو (2): الفائدة النهائية ⭐⭐⭐
+            //  بعد تحصيل جميع الديون + بيع كل الكميات المتبقية
+            //  الفائدة = (الفواتير + قيمة المتبقي) − (COGS + تكلفة المتبقي + مصاريف + رواتب)
             // ============================================================
             $projRemainingSelling = (float) $finishedData['total_remaining_selling_value'];
             $projRemainingCost    = (float) $finishedData['total_remaining_cost_value'];
@@ -320,7 +322,7 @@ class SewingReportApiController extends Controller
             $netCashFlow  = $totalCashIn - $totalCashOut;
 
             // ============================================================
-            //  Profit (ALL)
+            //  Profit (ALL) — الفائدة النهائية = expected_profit = projGrandTotalProfit
             // ============================================================
             $grossProfit  = $totalSales - $totalCosts;
             $netProfit    = $projGrandTotalProfit;
@@ -354,6 +356,38 @@ class SewingReportApiController extends Controller
                         'start' => $periodStart,
                         'end'   => Carbon::now()->toDateString(),
                     ],
+
+                    // ============================================================
+                    //  ⭐⭐⭐ الفائدة النهائية ⭐⭐⭐
+                    //  بعد تحصيل جميع الديون + بيع كل الكميات المتبقية
+                    //  هذا هو الرقم الرئيسي الذي يمثل "كم أربح في النهاية"
+                    // ============================================================
+                    'final_profit' => [
+                        'profit'                => number_format($projGrandTotalProfit, 2),
+                        'profit_after_manager'  => number_format($projGrandProfitAfterManager, 2),
+                        'manager_share_25pct'   => number_format($projManagerShareGrandProfit, 2),
+                        'profit_numeric'        => round($projGrandTotalProfit, 2),
+                        'profit_after_manager_numeric' => round($projGrandProfitAfterManager, 2),
+
+                        // المعادلة الكاملة
+                        'revenue' => [
+                            'total'               => number_format($projGrandTotalRevenue, 2),
+                            'from_invoices'       => number_format($projTotalInvoiced, 2),        // كل الفواتير (مدفوع + دين)
+                            'from_remaining_stock'=> number_format($projRemainingSelling, 2),    // قيمة المتبقي (بيع)
+                            'paid_already'        => number_format($projTotalPaid, 2),           // ما تم استلامه
+                            'debt_to_collect'     => number_format($projTotalDebt, 2),           // ما سيُحصّل
+                        ],
+                        'costs' => [
+                            'total'               => number_format($projGrandTotalCOGS, 2),
+                            'cogs_orders'         => number_format($projTotalCOGS, 2),           // تكلفة الطلبات
+                            'remaining_stock_cost'=> number_format($projRemainingCost, 2),       // تكلفة المتبقي
+                            'expenses'            => number_format($projTotalExpenses, 2),       // المصاريف
+                            'salaries'            => number_format($projTotalSalaries, 2),       // الرواتب
+                        ],
+                        'equation' => 'الفائدة = (الفواتير + قيمة المتبقي) − (COGS + تكلفة المتبقي + المصاريف + الرواتب)',
+                        'description' => 'الفائدة النهائية = بعد تحصيل جميع الديون + بيع كل الكميات المتبقية − جميع التكاليف والمصاريف والرواتب',
+                    ],
+
                     'summary' => [
                         // النقد في الورشة
                         'cash_on_hand_now'    => number_format($cashOnHand['cash_on_hand'], 2),
@@ -398,9 +432,34 @@ class SewingReportApiController extends Controller
                         'profit_margin'     => number_format($profitMargin, 1),
 
                         // ============================================================
-                        //  ⭐⭐⭐ سيناريو (1): تحصيل جميع الديون فقط ⭐⭐⭐
-                        //  (بدون بيع المخزون المتبقي)
-                        //  الربح = إجمالي الفواتير − COGS − المصاريف − الرواتب
+                        //  ⭐⭐⭐ الفائدة النهائية (الرقم الرئيسي) ⭐⭐⭐
+                        //  نفس قيمة final_profit.profit
+                        // ============================================================
+                        'final_profit'                       => number_format($projGrandTotalProfit, 2),
+                        'final_profit_after_manager'         => number_format($projGrandProfitAfterManager, 2),
+                        'expected_profit'                    => number_format($projGrandTotalProfit, 2),
+                        'expected_profit_after_manager'      => number_format($projGrandProfitAfterManager, 2),
+                        'final_expected_profit'              => number_format($projGrandTotalProfit, 2),
+                        'final_expected_profit_after_manager'=> number_format($projGrandProfitAfterManager, 2),
+                        'proj_grand_total_profit'            => number_format($projGrandTotalProfit, 2),
+
+                        // تفصيل الفائدة النهائية
+                        'final_profit_breakdown' => [
+                            'total_invoiced'                 => number_format($projTotalInvoiced, 2),
+                            'remaining_goods_selling'        => number_format($projRemainingSelling, 2),
+                            'total_expected_revenue'         => number_format($projGrandTotalRevenue, 2),
+                            'total_cogs'                     => number_format($projTotalCOGS, 2),
+                            'remaining_goods_cost'           => number_format($projRemainingCost, 2),
+                            'total_expenses'                 => number_format($projTotalExpenses, 2),
+                            'total_salaries'                 => number_format($projTotalSalaries, 2),
+                            'total_expected_costs'           => number_format($projGrandTotalCOGS, 2),
+                            'final_profit'                   => number_format($projGrandTotalProfit, 2),
+                            'manager_share_25pct'            => number_format($projManagerShareGrandProfit, 2),
+                            'final_profit_after_manager'     => number_format($projGrandProfitAfterManager, 2),
+                        ],
+
+                        // ============================================================
+                        //  سيناريو (1): تحصيل جميع الديون فقط (بدون بيع المخزون)
                         // ============================================================
                         'profit_after_debt_collection'               => number_format($profitAfterDebtCollection, 2),
                         'profit_after_debt_collection_after_manager' => number_format($profitAfterDebtCollectionAfterManager, 2),
@@ -418,29 +477,6 @@ class SewingReportApiController extends Controller
                             'total_paid_already'     => number_format($projTotalPaid, 2),
                             'total_debt_to_collect'  => number_format($projTotalDebt, 2),
                         ],
-
-                        // ============================================================
-                        //  ⭐⭐⭐ سيناريو (2): تحصيل الديون + بيع المخزون المتبقي ⭐⭐⭐
-                        // ============================================================
-                        'expected_profit'                    => number_format($projGrandTotalProfit, 2),
-                        'expected_profit_after_manager'      => number_format($projGrandProfitAfterManager, 2),
-                        'expected_profit_breakdown'          => [
-                            'total_invoiced'                 => number_format($projTotalInvoiced, 2),
-                            'remaining_goods_selling'        => number_format($projRemainingSelling, 2),
-                            'total_expected_revenue'         => number_format($projGrandTotalRevenue, 2),
-                            'total_cogs'                     => number_format($projTotalCOGS, 2),
-                            'remaining_goods_cost'           => number_format($projRemainingCost, 2),
-                            'total_expenses'                 => number_format($projTotalExpenses, 2),
-                            'total_salaries'                 => number_format($projTotalSalaries, 2),
-                            'total_expected_costs'           => number_format($projGrandTotalCOGS, 2),
-                            'expected_profit'                => number_format($projGrandTotalProfit, 2),
-                            'manager_share_25pct'            => number_format($projManagerShareGrandProfit, 2),
-                            'expected_profit_after_manager'  => number_format($projGrandProfitAfterManager, 2),
-                        ],
-
-                        // أسماء قديمة للتوافق
-                        'final_expected_profit'              => number_format($projGrandTotalProfit, 2),
-                        'final_expected_profit_after_manager'=> number_format($projGrandProfitAfterManager, 2),
 
                         // حصة رئيس الورشة 25%
                         'manager_share_net_profit'   => number_format($netProfit * 0.25, 2),
@@ -462,7 +498,6 @@ class SewingReportApiController extends Controller
                         'proj_cash_after_collection' => number_format($projCashAfterCollection, 2),
                         'proj_grand_total_revenue'   => number_format($projGrandTotalRevenue, 2),
                         'proj_grand_total_cogs'      => number_format($projGrandTotalCOGS, 2),
-                        'proj_grand_total_profit'    => number_format($projGrandTotalProfit, 2),
                         'proj_expected_cash'         => number_format($projExpectedCash, 2),
 
                         // العدادات
