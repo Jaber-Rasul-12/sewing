@@ -64,7 +64,7 @@ class SewingReportApiController extends Controller
 
         try {
             $validator = Validator::make($request->all(), [
-                'type'        => 'nullable|in:daily,monthly,yearly,custom',
+                'type'        => 'nullable|in:all,daily,monthly,yearly,custom',
                 'month'       => 'nullable|regex:/^\d{4}-\d{2}$/',
                 'year'        => 'nullable|digits:4',
                 'date'        => 'nullable|date_format:Y-m-d',
@@ -80,14 +80,16 @@ class SewingReportApiController extends Controller
                 ], 422);
             }
 
-            $type       = $request->query('type', 'monthly');
+            $type       = $request->query('type', 'all');
             $customerId = $request->query('customer_id');
 
             [$start, $end] = $this->resolvePeriod($type, $request);
 
             // ----- Orders -----
-            $ordersQuery = Order::with(['customer', 'paids'])
-                ->whereBetween('created_at', [$start, $end]);
+            $ordersQuery = Order::with(['customer', 'paids']);
+            if ($type !== 'all') {
+                $ordersQuery->whereBetween('created_at', [$start, $end]);
+            }
 
             if ($customerId) {
                 $ordersQuery->where('customer_id', $customerId);
@@ -107,16 +109,18 @@ class SewingReportApiController extends Controller
                 : SewingModel::whereIn('id', $orderModelIds)->get()->keyBy('id');
 
             // ----- Purchases -----
-            $purchases = Purchase::with(['material', 'supplier', 'unit'])
-                ->whereBetween('purchase_date', [$start->toDateString(), $end->toDateString()])
-                ->orderBy('purchase_date', 'desc')
-                ->get();
+            $purchasesQuery = Purchase::with(['material', 'supplier', 'unit']);
+            if ($type !== 'all') {
+                $purchasesQuery->whereBetween('purchase_date', [$start->toDateString(), $end->toDateString()]);
+            }
+            $purchases = $purchasesQuery->orderBy('purchase_date', 'desc')->get();
 
             // ----- Expenses -----
-            $expenses = Expense::with(['type_expense'])
-                ->whereBetween('expense_date', [$start->toDateString(), $end->toDateString()])
-                ->orderBy('expense_date', 'desc')
-                ->get();
+            $expensesQuery = Expense::with(['type_expense']);
+            if ($type !== 'all') {
+                $expensesQuery->whereBetween('expense_date', [$start->toDateString(), $end->toDateString()]);
+            }
+            $expenses = $expensesQuery->orderBy('expense_date', 'desc')->get();
 
             // ----- Payroll -----
             $salariesData = $this->getPayrollData($type, $request);
@@ -131,8 +135,10 @@ class SewingReportApiController extends Controller
             $cashOnHand = $this->getCashOnHandNow();
 
             // ----- Cash receipts in period -----
-            $paidsInPeriodQuery = Paid::with(['order.customer'])
-                ->whereBetween('created_at', [$start, $end]);
+            $paidsInPeriodQuery = Paid::with(['order.customer']);
+            if ($type !== 'all') {
+                $paidsInPeriodQuery->whereBetween('created_at', [$start, $end]);
+            }
 
             if ($customerId) {
                 $paidsInPeriodQuery->whereHas('order', function ($q) use ($customerId) {
@@ -747,7 +753,9 @@ class SewingReportApiController extends Controller
 
         $query = DB::table($payrollTable);
 
-        if ($type === 'monthly') {
+        if ($type === 'all') {
+            // تقرير عام: جميع سجلات الرواتب دون أي قيد زمني.
+        } elseif ($type === 'monthly') {
             $month = $request->query('month', date('Y-m'));
             if (strlen($month) !== 7) return $result;
 
@@ -842,6 +850,17 @@ class SewingReportApiController extends Controller
     // ================================================================
     protected function resolvePeriod($type, Request $request)
     {
+        if ($type === 'all') {
+            $dates = collect([
+                DB::table('jaber_sewing_orders')->min('created_at'),
+                DB::table('jaber_sewing_purchases')->min('purchase_date'),
+                DB::table('jaber_sewing_expenses')->min('expense_date'),
+            ])->filter();
+
+            $start = $dates->isNotEmpty() ? Carbon::parse($dates->min())->startOfDay() : Carbon::now()->startOfYear();
+            return [$start, Carbon::now()->endOfDay()];
+        }
+
         switch ($type) {
             case 'daily':
                 $d = $request->query('date', date('Y-m-d'));
