@@ -46,7 +46,7 @@ class SewingReportApiController extends Controller
      * + اختياري: customer_id
      *
      * كل الأرقام تُحسب على كامل البيانات (بدون فلترة زمنية).
-     * الربح المُعاد = الربح النهائي المتوقع (final_expected_profit).
+     * الربح المُعاد = الربح النهائي المتوقع (expected_profit).
      */
     public function report(Request $request)
     {
@@ -202,7 +202,7 @@ class SewingReportApiController extends Controller
                 + $projTotalExpenses
                 + $projTotalSalaries;
 
-            // ✅ الربح النهائي المتوقع
+            // ✅ الربح النهائي المتوقع (لو حصّلت كل الديون + بِعت كل المتبقي)
             $projGrandTotalProfit        = $projGrandTotalRevenue - $projGrandTotalCOGS;
             $projManagerShareGrandProfit = $projGrandTotalProfit * 0.25;
             $projGrandProfitAfterManager = $projGrandTotalProfit * 0.75;
@@ -316,7 +316,7 @@ class SewingReportApiController extends Controller
             //  Profit (ALL) — الربح = الربح النهائي المتوقع
             // ============================================================
             $grossProfit  = $totalSales - $totalCosts;
-            // الربح المعتمد في الاستجابة = final_expected_profit
+            // الربح المعتمد في الاستجابة = expected_profit
             $netProfit    = $projGrandTotalProfit;
             $profitMargin = $totalSales > 0
                 ? ($projGrandTotalProfit / $totalSales) * 100
@@ -390,6 +390,27 @@ class SewingReportApiController extends Controller
                         'gross_profit'      => number_format($grossProfit, 2),
                         'net_profit'        => number_format($netProfit, 2),
                         'profit_margin'     => number_format($profitMargin, 1),
+
+                        // ⭐⭐⭐ الربح المتوقع — حقول رئيسية واضحة ⭐⭐⭐
+                        'expected_profit'                    => number_format($projGrandTotalProfit, 2),
+                        'expected_profit_after_manager'      => number_format($projGrandProfitAfterManager, 2),
+
+                        // ✅ تفصيل حساب الربح المتوقع (للوضوح والشفافية)
+                        'expected_profit_breakdown'          => [
+                            'total_invoiced'                 => number_format($projTotalInvoiced, 2),
+                            'remaining_goods_selling'        => number_format($projRemainingSelling, 2),
+                            'total_expected_revenue'         => number_format($projGrandTotalRevenue, 2),
+                            'total_cogs'                     => number_format($projTotalCOGS, 2),
+                            'remaining_goods_cost'           => number_format($projRemainingCost, 2),
+                            'total_expenses'                 => number_format($projTotalExpenses, 2),
+                            'total_salaries'                 => number_format($projTotalSalaries, 2),
+                            'total_expected_costs'           => number_format($projGrandTotalCOGS, 2),
+                            'expected_profit'                => number_format($projGrandTotalProfit, 2),
+                            'manager_share_25pct'            => number_format($projManagerShareGrandProfit, 2),
+                            'expected_profit_after_manager'  => number_format($projGrandProfitAfterManager, 2),
+                        ],
+
+                        // أسماء قديمة للتوافق مع العملاء القدامى
                         'final_expected_profit'              => number_format($projGrandTotalProfit, 2),
                         'final_expected_profit_after_manager'=> number_format($projGrandProfitAfterManager, 2),
 
