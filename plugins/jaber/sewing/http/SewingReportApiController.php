@@ -213,18 +213,37 @@ class SewingReportApiController extends Controller
                 $projTotalDebt     += max(0, $selling - $paid);
             }
 
-            $projTotalSalaries = $cashOnHand['salaries_out'];
-            $projBookedProfit = $projTotalInvoiced - $projTotalCOGS - $projTotalSalaries;
+            // المصاريف والرواتب المتراكمة على مستوى المشروع بالكامل
+            $projTotalSalaries = (float) ($cashOnHand['salaries_out'] ?? 0);
+            $projTotalExpenses = (float) ($cashOnHand['expenses_out'] ?? 0);
 
+            // الربح المحقق من المبيعات الحالية بعد خصم المصاريف والرواتب
+            $projBookedProfit = $projTotalInvoiced
+                - $projTotalCOGS
+                - $projTotalExpenses
+                - $projTotalSalaries;
+
+            // قيمة وتكلفة البضاعة الجاهزة التي لم تُبع بعد
             $projRemainingSelling = (float) $finishedData['total_remaining_selling_value'];
             $projRemainingCost    = (float) $finishedData['total_remaining_cost_value'];
             $projPotentialProfit  = $projRemainingSelling - $projRemainingCost;
 
+            // إجمالي الإيرادات المتوقعة بعد بيع كل المخزون وتحصيل جميع الفواتير
             $projCashAfterCollection = $projTotalPaid + $projTotalDebt;
             $projGrandTotalRevenue   = $projTotalInvoiced + $projRemainingSelling;
-            $projGrandTotalCOGS      = $projTotalCOGS + $projRemainingCost + $projTotalSalaries;
-            $projGrandTotalProfit    = $projGrandTotalRevenue - $projGrandTotalCOGS;
-            $projExpectedCash        = $projCashAfterCollection + $projRemainingSelling;
+
+            // إجمالي التكاليف: تكلفة المبيعات + تكلفة المخزون المتبقي + المصاريف + الرواتب
+            $projGrandTotalCOGS = $projTotalCOGS
+                + $projRemainingCost
+                + $projTotalExpenses
+                + $projTotalSalaries;
+
+            // الربح النهائي المتوقع قبل وبعد حصة رئيس الورشة (25%)
+            $projGrandTotalProfit = $projGrandTotalRevenue - $projGrandTotalCOGS;
+            $projManagerShareGrandProfit = $projGrandTotalProfit * 0.25;
+            $projGrandProfitAfterManager = $projGrandTotalProfit * 0.75;
+
+            $projExpectedCash = $projCashAfterCollection + $projRemainingSelling;
 
             // ----- Orders aggregation (period) -----
             $totalSales     = 0;
@@ -424,6 +443,7 @@ class SewingReportApiController extends Controller
 
                         // التوقعات المالية
                         'proj_total_salaries'        => number_format($projTotalSalaries, 2),
+                        'proj_total_expenses'        => number_format($projTotalExpenses, 2),
                         'proj_total_invoiced'        => number_format($projTotalInvoiced, 2),
                         'proj_total_cogs'            => number_format($projTotalCOGS, 2),
                         'proj_total_paid'            => number_format($projTotalPaid, 2),
@@ -435,8 +455,13 @@ class SewingReportApiController extends Controller
                         'proj_cash_after_collection' => number_format($projCashAfterCollection, 2),
                         'proj_grand_total_revenue'   => number_format($projGrandTotalRevenue, 2),
                         'proj_grand_total_cogs'      => number_format($projGrandTotalCOGS, 2),
-                        'proj_grand_total_profit'    => number_format($projGrandTotalProfit, 2),
-                        'proj_expected_cash'         => number_format($projExpectedCash, 2),
+                        // الربح النهائي المتوقع بعد بيع المخزون وتحصيل الديون
+                        'proj_grand_total_profit'       => number_format($projGrandTotalProfit, 2),
+                        'final_expected_profit'         => number_format($projGrandTotalProfit, 2),
+                        'manager_share_grand_profit'   => number_format($projManagerShareGrandProfit, 2),
+                        'grand_profit_after_manager'   => number_format($projGrandProfitAfterManager, 2),
+                        'final_expected_profit_after_manager' => number_format($projGrandProfitAfterManager, 2),
+                        'proj_expected_cash'            => number_format($projExpectedCash, 2),
 
                         // العدادات
                         'orders_count'        => $orders->count(),
