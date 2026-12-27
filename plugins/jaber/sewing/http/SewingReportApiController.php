@@ -4,7 +4,6 @@ namespace Jaber\Sewing\Http;
 
 use Illuminate\Routing\Controller;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 use Carbon\Carbon;
@@ -12,20 +11,14 @@ use Jaber\Sewing\Models\Order;
 use Jaber\Sewing\Models\Purchase;
 use Jaber\Sewing\Models\Expense;
 use Jaber\Sewing\Models\Paid;
-use Jaber\Sewing\Models\Customer;
 use Jaber\Sewing\Models\Stock;
 use Jaber\Sewing\Models\SewingModel;
 
 class SewingReportApiController extends Controller
 {
-    /**
-     * API Key ثابت خاص بتقرير الخياطة
-     */
+    /** API Key ثابت */
     protected $apiKey = 'jaber_jindar_12122121';
 
-    /**
-     * التحقق من API Key
-     */
     private function validateApiKey(Request $request)
     {
         $apiKey = $request->header('X-API-Key') ?? $request->query('api_key');
@@ -48,56 +41,30 @@ class SewingReportApiController extends Controller
     }
 
     /**
-     * التقرير الرئيسي للخياطة
-     * GET /api/sewing-report?type=monthly&month=2026-01
-     * GET /api/sewing-report?type=yearly&year=2026
-     * GET /api/sewing-report?type=daily&date=2026-01-15
-     * GET /api/sewing-report?type=custom&start_date=...&end_date=...
+     * التقرير العام للخياطة (All-Time)
+     * GET /api/sewing-report
      * + اختياري: customer_id
+     *
+     * كل الأرقام تُحسب على كامل البيانات (بدون فلترة زمنية).
+     * الربح المُعاد = الربح النهائي المتوقع (final_expected_profit).
      */
     public function report(Request $request)
     {
         $authCheck = $this->validateApiKey($request);
-        if ($authCheck) {
-            return $authCheck;
-        }
+        if ($authCheck) return $authCheck;
 
         try {
-            $validator = Validator::make($request->all(), [
-                'type'        => 'nullable|in:all,daily,monthly,yearly,custom',
-                'month'       => 'nullable|regex:/^\d{4}-\d{2}$/',
-                'year'        => 'nullable|digits:4',
-                'date'        => 'nullable|date_format:Y-m-d',
-                'start_date'  => 'nullable|date_format:Y-m-d',
-                'end_date'    => 'nullable|date_format:Y-m-d',
-                'customer_id' => 'nullable|integer',
-            ]);
-
-            if ($validator->fails()) {
-                return response()->json([
-                    'success' => false,
-                    'errors'  => $validator->errors()
-                ], 422);
-            }
-
-            $type       = $request->query('type', 'all');
             $customerId = $request->query('customer_id');
 
-            [$start, $end] = $this->resolvePeriod($type, $request);
-
-            // ----- Orders -----
+            // ============================================================
+            //  Orders (ALL)
+            // ============================================================
             $ordersQuery = Order::with(['customer', 'paids']);
-            if ($type !== 'all') {
-                $ordersQuery->whereBetween('created_at', [$start, $end]);
-            }
-
             if ($customerId) {
                 $ordersQuery->where('customer_id', $customerId);
             }
-
             $orders = $ordersQuery->orderBy('created_at', 'desc')->get();
 
-            // Prefetch models
             $orderStockIds = $orders->pluck('stock_id')->filter()->unique()->values();
             $orderStocks = $orderStockIds->isEmpty()
                 ? collect()
@@ -108,72 +75,62 @@ class SewingReportApiController extends Controller
                 ? collect()
                 : SewingModel::whereIn('id', $orderModelIds)->get()->keyBy('id');
 
-            // ----- Purchases -----
-            $purchasesQuery = Purchase::with(['material', 'supplier', 'unit']);
-            if ($type !== 'all') {
-                $purchasesQuery->whereBetween('purchase_date', [$start->toDateString(), $end->toDateString()]);
-            }
-            $purchases = $purchasesQuery->orderBy('purchase_date', 'desc')->get();
+            // ============================================================
+            //  Purchases (ALL)
+            // ============================================================
+            $purchases = Purchase::with(['material', 'supplier', 'unit'])
+                ->orderBy('purchase_date', 'desc')
+                ->get();
 
-            // ----- Expenses -----
-            $expensesQuery = Expense::with(['type_expense']);
-            if ($type !== 'all') {
-                $expensesQuery->whereBetween('expense_date', [$start->toDateString(), $end->toDateString()]);
-            }
-            $expenses = $expensesQuery->orderBy('expense_date', 'desc')->get();
+            // ============================================================
+            //  Expenses (ALL)
+            // ============================================================
+            $expenses = Expense::with(['type_expense'])
+                ->orderBy('expense_date', 'desc')
+                ->get();
 
-            // ----- Payroll -----
-            $salariesData = $this->getPayrollData($type, $request);
+            // ============================================================
+            //  Salaries (ALL) — كل الرواتب في الجدول بدون أي قيد
+            // ============================================================
+            $salariesData = $this->getAllPayrollData();
 
-            // ----- Raw Materials -----
-            $stockData = $this->getStockData();
-
-            // ----- Finished Goods -----
+            // ============================================================
+            //  Raw Materials + Finished Goods
+            // ============================================================
+            $stockData    = $this->getStockData();
             $finishedData = $this->getFinishedGoodsData();
 
-            // ----- Cash on Hand NOW (all-time) -----
+            // ============================================================
+            //  Cash on Hand (ALL)
+            // ============================================================
             $cashOnHand = $this->getCashOnHandNow();
 
-            // ----- Cash receipts in period -----
-            $paidsInPeriodQuery = Paid::with(['order.customer']);
-            if ($type !== 'all') {
-                $paidsInPeriodQuery->whereBetween('created_at', [$start, $end]);
-            }
-
+            // ============================================================
+            //  Cash Receipts (ALL)
+            // ============================================================
+            $paidsQuery = Paid::with(['order.customer']);
             if ($customerId) {
-                $paidsInPeriodQuery->whereHas('order', function ($q) use ($customerId) {
-                    $q->where('customer_id', $customerId);
-                });
+                $paidsQuery->whereHas('order', fn($q) => $q->where('customer_id', $customerId));
             }
+            $allPaids = $paidsQuery->orderBy('created_at', 'desc')->get();
 
-            $paidsInPeriod = $paidsInPeriodQuery->orderBy('created_at', 'desc')->get();
-
-            $totalCashInPeriod = 0;
+            $totalCashIn = 0;
             $cashReceiptsDetails = [];
-
-            foreach ($paidsInPeriod as $p) {
+            foreach ($allPaids as $p) {
                 $amount = (float) $p->amount;
-                $totalCashInPeriod += $amount;
-
-                $paidDate = '—';
-                if ($p->created_at) {
-                    try {
-                        $paidDate = ($p->created_at instanceof Carbon
-                            ? $p->created_at
-                            : Carbon::parse($p->created_at))->format('Y-m-d');
-                    } catch (\Throwable $e) { $paidDate = '—'; }
-                }
-
+                $totalCashIn += $amount;
                 $cashReceiptsDetails[] = [
                     'order_id'   => $p->order_id,
                     'order_name' => $p->order_id ? ('#'.$p->order_id) : '—',
                     'customer'   => $p->order->customer->name ?? '—',
                     'amount'     => number_format($amount, 2),
-                    'date'       => $paidDate,
+                    'date'       => $this->fmtDate($p->created_at),
                 ];
             }
 
-            // ----- Outstanding debt (all-time) -----
+            // ============================================================
+            //  Outstanding Debt (ALL)
+            // ============================================================
             $allOrdersQuery = Order::with(['paids']);
             if ($customerId) {
                 $allOrdersQuery->where('customer_id', $customerId);
@@ -182,7 +139,6 @@ class SewingReportApiController extends Controller
 
             $totalOutstandingDebt = 0;
             $ordersWithDebtCount  = 0;
-
             foreach ($allOrders as $o) {
                 $paid = (float) $o->paids->sum('amount');
                 $rem  = max(0, (float) $o->selling_price - $paid);
@@ -192,7 +148,9 @@ class SewingReportApiController extends Controller
                 }
             }
 
-            // ----- Financial Projections (all-time) -----
+            // ============================================================
+            //  Financial Projections (ALL)
+            // ============================================================
             $projOrderRows = DB::table('jaber_sewing_orders as o')
                 ->leftJoin('jaber_sewing_paids as p', 'p.order_id', '=', 'o.id')
                 ->select(
@@ -219,9 +177,9 @@ class SewingReportApiController extends Controller
                 $projTotalDebt     += max(0, $selling - $paid);
             }
 
-            // المصاريف والرواتب المتراكمة على مستوى المشروع بالكامل
+            // المصاريف والرواتب الكلية (كل التاريخ)
             $projTotalSalaries = (float) ($cashOnHand['salaries_out'] ?? 0);
-            $projTotalExpenses = (float) ($cashOnHand['expenses_out'] ?? 0);
+            $projTotalExpenses = (float) ($cashOnHand['expenses_out']  ?? 0);
 
             // الربح المحقق من المبيعات الحالية بعد خصم المصاريف والرواتب
             $projBookedProfit = $projTotalInvoiced
@@ -229,29 +187,31 @@ class SewingReportApiController extends Controller
                 - $projTotalExpenses
                 - $projTotalSalaries;
 
-            // قيمة وتكلفة البضاعة الجاهزة التي لم تُبع بعد
+            // قيمة وتكلفة البضاعة الجاهزة غير المباعة
             $projRemainingSelling = (float) $finishedData['total_remaining_selling_value'];
             $projRemainingCost    = (float) $finishedData['total_remaining_cost_value'];
             $projPotentialProfit  = $projRemainingSelling - $projRemainingCost;
 
-            // إجمالي الإيرادات المتوقعة بعد بيع كل المخزون وتحصيل جميع الفواتير
+            // الإيرادات المتوقعة عند بيع كل المخزون وتحصيل كل الديون
             $projCashAfterCollection = $projTotalPaid + $projTotalDebt;
             $projGrandTotalRevenue   = $projTotalInvoiced + $projRemainingSelling;
 
-            // إجمالي التكاليف: تكلفة المبيعات + تكلفة المخزون المتبقي + المصاريف + الرواتب
+            // التكاليف الكلية: COGS + كلفة المخزون المتبقي + المصاريف + الرواتب
             $projGrandTotalCOGS = $projTotalCOGS
                 + $projRemainingCost
                 + $projTotalExpenses
                 + $projTotalSalaries;
 
-            // الربح النهائي المتوقع قبل وبعد حصة رئيس الورشة (25%)
-            $projGrandTotalProfit = $projGrandTotalRevenue - $projGrandTotalCOGS;
+            // ✅ الربح النهائي المتوقع
+            $projGrandTotalProfit        = $projGrandTotalRevenue - $projGrandTotalCOGS;
             $projManagerShareGrandProfit = $projGrandTotalProfit * 0.25;
             $projGrandProfitAfterManager = $projGrandTotalProfit * 0.75;
 
             $projExpectedCash = $projCashAfterCollection + $projRemainingSelling;
 
-            // ----- Orders aggregation (period) -----
+            // ============================================================
+            //  Orders aggregation (ALL)
+            // ============================================================
             $totalSales     = 0;
             $totalCosts     = 0;
             $totalPaids     = 0;
@@ -272,72 +232,45 @@ class SewingReportApiController extends Controller
                     $orderPaid  += (float) $paid->amount;
                     $totalPaids += (float) $paid->amount;
 
-                    $paidDate = '—';
-                    if ($paid->created_at) {
-                        try {
-                            $paidDate = ($paid->created_at instanceof Carbon
-                                ? $paid->created_at
-                                : Carbon::parse($paid->created_at))->format('Y-m-d');
-                        } catch (\Throwable $e) { $paidDate = '—'; }
-                    }
-
                     $paidsDetails[] = [
                         'order_id'   => $order->id,
                         'order_name' => '#'.$order->id,
                         'customer'   => $order->customer->name ?? '—',
                         'amount'     => number_format((float) $paid->amount, 2),
-                        'date'       => $paidDate,
+                        'date'       => $this->fmtDate($paid->created_at),
                     ];
                 }
 
                 $remaining = max(0, $sellingPrice - $orderPaid);
                 $totalRemaining += $remaining;
 
-                $orderDate = '—';
-                if ($order->created_at) {
-                    try {
-                        $orderDate = ($order->created_at instanceof Carbon
-                            ? $order->created_at
-                            : Carbon::parse($order->created_at))->format('Y-m-d');
-                    } catch (\Throwable $e) { $orderDate = '—'; }
-                }
-
                 $orderStock  = $orderStocks[$order->stock_id] ?? null;
                 $sewingModel = ($orderStock && $orderStock->model_id)
                     ? ($orderSewingModels[$orderStock->model_id] ?? null)
                     : null;
-                $modelName = $sewingModel ? $sewingModel->name : '—';
 
                 $ordersDetails[] = [
                     'id'            => $order->id,
                     'name'          => '#'.$order->id,
                     'customer'      => $order->customer->name ?? '—',
-                    'model'         => $modelName,
+                    'model'         => $sewingModel ? $sewingModel->name : '—',
                     'quantity'      => $order->total ?? 0,
                     'selling_price' => number_format($sellingPrice, 2),
                     'cost_price'    => number_format($costPrice, 2),
                     'total_paid'    => number_format($orderPaid, 2),
                     'remaining'     => number_format($remaining, 2),
-                    'date'          => $orderDate,
+                    'date'          => $this->fmtDate($order->created_at),
                 ];
             }
 
-            // ----- Purchases -----
+            // ============================================================
+            //  Purchases details
+            // ============================================================
             $purchasesDetails = [];
             $totalPurchases   = 0;
 
             foreach ($purchases as $p) {
                 $totalPurchases += (float) $p->total_price;
-
-                $purchaseDate = '—';
-                if ($p->purchase_date) {
-                    try {
-                        $purchaseDate = ($p->purchase_date instanceof Carbon
-                            ? $p->purchase_date
-                            : Carbon::parse($p->purchase_date))->format('Y-m-d');
-                    } catch (\Throwable $e) { $purchaseDate = (string) $p->purchase_date; }
-                }
-
                 $purchasesDetails[] = [
                     'id'          => $p->id,
                     'material'    => $p->material->name ?? '—',
@@ -346,60 +279,77 @@ class SewingReportApiController extends Controller
                     'quantity'    => $p->quantity,
                     'unit_price'  => number_format((float) $p->unit_price, 2),
                     'total_price' => number_format((float) $p->total_price, 2),
-                    'date'        => $purchaseDate,
+                    'date'        => $this->fmtDate($p->purchase_date),
                 ];
             }
 
-            // ----- Expenses -----
+            // ============================================================
+            //  Expenses details
+            // ============================================================
             $expensesDetails = [];
             $totalExpenses   = 0;
 
             foreach ($expenses as $e) {
                 $totalExpenses += (float) $e->amount;
-
-                $expenseDate = '—';
-                if ($e->expense_date) {
-                    try {
-                        $expenseDate = ($e->expense_date instanceof Carbon
-                            ? $e->expense_date
-                            : Carbon::parse($e->expense_date))->format('Y-m-d');
-                    } catch (\Throwable $ex) { $expenseDate = (string) $e->expense_date; }
-                }
-
                 $expensesDetails[] = [
                     'id'     => $e->id,
                     'type'   => $e->type_expense->name ?? '—',
                     'amount' => number_format((float) $e->amount, 2),
-                    'date'   => $expenseDate,
+                    'date'   => $this->fmtDate($e->expense_date),
                     'notes'  => $e->notes ?? '',
                 ];
             }
 
-            // ----- Salaries -----
+            // ============================================================
+            //  Salaries
+            // ============================================================
             $totalSalaries = $salariesData['total'];
             $salariesList  = $salariesData['rows'];
 
-            // ----- Cash Flow (period) -----
+            // ============================================================
+            //  Cash Flow (ALL)
+            // ============================================================
             $totalCashOut = $totalPurchases + $totalExpenses + $totalSalaries;
-            $netCashFlow  = $totalCashInPeriod - $totalCashOut;
+            $netCashFlow  = $totalCashIn - $totalCashOut;
 
-            // ----- Profit (period) -----
+            // ============================================================
+            //  Profit (ALL) — الربح = الربح النهائي المتوقع
+            // ============================================================
             $grossProfit  = $totalSales - $totalCosts;
-            $netProfit    = $grossProfit - $totalExpenses - $totalSalaries;
-            $profitMargin = $totalSales > 0 ? ($netProfit / $totalSales) * 100 : 0;
+            // الربح المعتمد في الاستجابة = final_expected_profit
+            $netProfit    = $projGrandTotalProfit;
+            $profitMargin = $totalSales > 0
+                ? ($projGrandTotalProfit / $totalSales) * 100
+                : 0;
 
-            $chart = $this->buildChart($orders, $purchases, $expenses, $start, $end);
+            // ============================================================
+            //  Period info (actual data range)
+            // ============================================================
+            $periodDates = collect([
+                DB::table('jaber_sewing_orders')->min('created_at'),
+                DB::table('jaber_sewing_purchases')->min('purchase_date'),
+                DB::table('jaber_sewing_expenses')->min('expense_date'),
+            ])->filter();
+
+            $periodStart = $periodDates->isNotEmpty()
+                ? Carbon::parse($periodDates->min())->toDateString()
+                : null;
+
+            // ============================================================
+            //  Chart (ALL)
+            // ============================================================
+            $chart = $this->buildChartAll($orders, $purchases, $expenses);
 
             return response()->json([
                 'success' => true,
                 'data' => [
                     'period' => [
-                        'type'  => $type,
-                        'start' => $start->toDateString(),
-                        'end'   => $end->toDateString(),
+                        'type'  => 'all',
+                        'start' => $periodStart,
+                        'end'   => Carbon::now()->toDateString(),
                     ],
                     'summary' => [
-                        // النقد في الورشة
+                        // النقد في الورشة (كل التاريخ)
                         'cash_on_hand_now'    => number_format($cashOnHand['cash_on_hand'], 2),
                         'cash_in_all_time'    => number_format($cashOnHand['cash_in'], 2),
                         'cash_out_all_time'   => number_format($cashOnHand['cash_out'], 2),
@@ -407,19 +357,19 @@ class SewingReportApiController extends Controller
                         'cash_out_expenses'   => number_format($cashOnHand['expenses_out'], 2),
                         'cash_out_salaries'   => number_format($cashOnHand['salaries_out'], 2),
 
-                        // المبيعات
+                        // المبيعات (كل التاريخ)
                         'total_sales'       => number_format($totalSales, 2),
                         'total_costs'       => number_format($totalCosts, 2),
                         'total_paids'       => number_format($totalPaids, 2),
                         'total_remaining'   => number_format($totalRemaining, 2),
 
-                        // المصروفات
+                        // المصروفات (كل التاريخ)
                         'total_purchases'   => number_format($totalPurchases, 2),
                         'total_expenses'    => number_format($totalExpenses, 2),
                         'total_salaries'    => number_format($totalSalaries, 2),
 
-                        // النقدية
-                        'total_cash_in_period'   => number_format($totalCashInPeriod, 2),
+                        // النقدية (كل التاريخ)
+                        'total_cash_in_period'   => number_format($totalCashIn, 2),
                         'total_cash_out'         => number_format($totalCashOut, 2),
                         'net_cash_flow'          => number_format($netCashFlow, 2),
                         'total_outstanding_debt' => number_format($totalOutstandingDebt, 2),
@@ -436,18 +386,20 @@ class SewingReportApiController extends Controller
                         'finished_remaining_selling_value' => number_format($finishedData['total_remaining_selling_value'], 2),
                         'finished_remaining_cost_value'    => number_format($finishedData['total_remaining_cost_value'], 2),
 
-                        // الربح
+                        // ✅ الربح = الربح النهائي المتوقع
                         'gross_profit'      => number_format($grossProfit, 2),
                         'net_profit'        => number_format($netProfit, 2),
                         'profit_margin'     => number_format($profitMargin, 1),
+                        'final_expected_profit'              => number_format($projGrandTotalProfit, 2),
+                        'final_expected_profit_after_manager'=> number_format($projGrandProfitAfterManager, 2),
 
                         // حصة رئيس الورشة 25%
                         'manager_share_net_profit'   => number_format($netProfit * 0.25, 2),
                         'net_profit_after_manager'   => number_format($netProfit * 0.75, 2),
-                        'manager_share_grand_profit' => number_format($projGrandTotalProfit * 0.25, 2),
-                        'grand_profit_after_manager' => number_format($projGrandTotalProfit * 0.75, 2),
+                        'manager_share_grand_profit' => number_format($projManagerShareGrandProfit, 2),
+                        'grand_profit_after_manager' => number_format($projGrandProfitAfterManager, 2),
 
-                        // التوقعات المالية
+                        // التوقعات المالية (كل التاريخ)
                         'proj_total_salaries'        => number_format($projTotalSalaries, 2),
                         'proj_total_expenses'        => number_format($projTotalExpenses, 2),
                         'proj_total_invoiced'        => number_format($projTotalInvoiced, 2),
@@ -461,20 +413,15 @@ class SewingReportApiController extends Controller
                         'proj_cash_after_collection' => number_format($projCashAfterCollection, 2),
                         'proj_grand_total_revenue'   => number_format($projGrandTotalRevenue, 2),
                         'proj_grand_total_cogs'      => number_format($projGrandTotalCOGS, 2),
-                        // الربح النهائي المتوقع بعد بيع المخزون وتحصيل الديون
-                        'proj_grand_total_profit'       => number_format($projGrandTotalProfit, 2),
-                        'final_expected_profit'         => number_format($projGrandTotalProfit, 2),
-                        'manager_share_grand_profit'   => number_format($projManagerShareGrandProfit, 2),
-                        'grand_profit_after_manager'   => number_format($projGrandProfitAfterManager, 2),
-                        'final_expected_profit_after_manager' => number_format($projGrandProfitAfterManager, 2),
-                        'proj_expected_cash'            => number_format($projExpectedCash, 2),
+                        'proj_grand_total_profit'    => number_format($projGrandTotalProfit, 2),
+                        'proj_expected_cash'         => number_format($projExpectedCash, 2),
 
                         // العدادات
                         'orders_count'        => $orders->count(),
                         'purchases_count'     => $purchases->count(),
                         'expenses_count'      => $expenses->count(),
                         'salaries_count'      => count($salariesList),
-                        'cash_receipts_count' => $paidsInPeriod->count(),
+                        'cash_receipts_count' => $allPaids->count(),
                     ],
                     'orders'         => $ordersDetails,
                     'paids'          => $paidsDetails,
@@ -497,13 +444,27 @@ class SewingReportApiController extends Controller
     }
 
     // ================================================================
-    //  النقد المتوفر الآن (all-time)
+    //  Helpers
+    // ================================================================
+    private function fmtDate($date, string $fallback = '—'): string
+    {
+        if (!$date) return $fallback;
+        try {
+            $c = $date instanceof Carbon ? $date : Carbon::parse($date);
+            return $c->format('Y-m-d');
+        } catch (\Throwable $e) {
+            return (string) $date;
+        }
+    }
+
+    // ================================================================
+    //  Cash on Hand (ALL)
     // ================================================================
     protected function getCashOnHandNow()
     {
-        $cashIn = (float) DB::table('jaber_sewing_paids')->sum('amount');
+        $cashIn       = (float) DB::table('jaber_sewing_paids')->sum('amount');
         $purchasesOut = (float) DB::table('jaber_sewing_purchases')->sum('total_price');
-        $expensesOut = (float) DB::table('jaber_sewing_expenses')->sum('amount');
+        $expensesOut  = (float) DB::table('jaber_sewing_expenses')->sum('amount');
 
         $salariesOut = 0.0;
         if (Schema::hasTable('jaber_hr_payrolls')) {
@@ -523,7 +484,7 @@ class SewingReportApiController extends Controller
     }
 
     // ================================================================
-    //  المواد الخام
+    //  Raw Materials
     // ================================================================
     protected function getStockData()
     {
@@ -612,10 +573,10 @@ class SewingReportApiController extends Controller
             ];
         }
 
-        usort($rows, function ($a, $b) {
-            return (float) str_replace(',', '', $b['remaining_value'])
-                 - (float) str_replace(',', '', $a['remaining_value']);
-        });
+        usort($rows, fn($a, $b) =>
+            (float) str_replace(',', '', $b['remaining_value'])
+            - (float) str_replace(',', '', $a['remaining_value'])
+        );
 
         return [
             'rows'        => $rows,
@@ -625,7 +586,7 @@ class SewingReportApiController extends Controller
     }
 
     // ================================================================
-    //  البضاعة الجاهزة
+    //  Finished Goods
     // ================================================================
     protected function getFinishedGoodsData()
     {
@@ -648,13 +609,13 @@ class SewingReportApiController extends Controller
                 ->get()
                 ->keyBy('stock_id');
 
-        $totalProducedQty       = 0;
-        $totalSoldQty           = 0;
-        $totalRemainingQty      = 0;
-        $totalRemainingCost     = 0.0;
-        $totalRemainingSelling  = 0.0;
-        $totalSoldRevenue       = 0.0;
-        $totalCogs              = 0.0;
+        $totalProducedQty      = 0;
+        $totalSoldQty          = 0;
+        $totalRemainingQty     = 0;
+        $totalRemainingCost    = 0.0;
+        $totalRemainingSelling = 0.0;
+        $totalSoldRevenue      = 0.0;
+        $totalCogs             = 0.0;
 
         $rows = [];
 
@@ -697,19 +658,10 @@ class SewingReportApiController extends Controller
                 ? trim(($sm->name ?? '') . ' - ' . ($sm->code ?? ''), ' -')
                 : ('#' . $stock->id);
 
-            $stockDate = '—';
-            if ($stock->stock_date) {
-                try {
-                    $stockDate = ($stock->stock_date instanceof Carbon
-                        ? $stock->stock_date
-                        : Carbon::parse($stock->stock_date))->format('Y-m-d');
-                } catch (\Throwable $e) { $stockDate = (string) $stock->stock_date; }
-            }
-
             $rows[] = [
                 'id'                      => $stock->id,
                 'model'                   => $modelName,
-                'date'                    => $stockDate,
+                'date'                    => $this->fmtDate($stock->stock_date),
                 'produced_qty'            => number_format($producedQty, 0),
                 'sold_qty'                => number_format($soldQty, 0),
                 'remaining_qty'           => number_format($remainingQty, 0),
@@ -722,10 +674,10 @@ class SewingReportApiController extends Controller
             ];
         }
 
-        usort($rows, function ($a, $b) {
-            return (float) str_replace(',', '', $b['remaining_selling_value'])
-                 - (float) str_replace(',', '', $a['remaining_selling_value']);
-        });
+        usort($rows, fn($a, $b) =>
+            (float) str_replace(',', '', $b['remaining_selling_value'])
+            - (float) str_replace(',', '', $a['remaining_selling_value'])
+        );
 
         return [
             'rows'                          => $rows,
@@ -740,9 +692,9 @@ class SewingReportApiController extends Controller
     }
 
     // ================================================================
-    //  الرواتب
+    //  كل الرواتب (ALL) — بدون أي قيد زمني
     // ================================================================
-    protected function getPayrollData($type, Request $request)
+    protected function getAllPayrollData(): array
     {
         $result = ['total' => 0, 'rows' => []];
 
@@ -751,66 +703,7 @@ class SewingReportApiController extends Controller
             return $result;
         }
 
-        $query = DB::table($payrollTable);
-
-        if ($type === 'all') {
-            // تقرير عام: جميع سجلات الرواتب دون أي قيد زمني.
-        } elseif ($type === 'monthly') {
-            $month = $request->query('month', date('Y-m'));
-            if (strlen($month) !== 7) return $result;
-
-            $year = (int) substr($month, 0, 4);
-            $mon  = (int) substr($month, 5, 2);
-
-            $yearRow = Schema::hasTable('jaber_hr_years')
-                ? DB::table('jaber_hr_years')->where('name', (string) $year)->first()
-                : null;
-            if (!$yearRow) return $result;
-
-            $monthRow = Schema::hasTable('jaber_hr_months')
-                ? DB::table('jaber_hr_months')
-                    ->where('name', (string) $mon)
-                    ->where('year_id', $yearRow->id)
-                    ->first()
-                : null;
-            if (!$monthRow) return $result;
-
-            $query->where('year_id', $yearRow->id)
-                  ->where('month_id', $monthRow->id);
-
-        } elseif ($type === 'yearly') {
-            $year = (int) $request->query('year', date('Y'));
-            $yearRow = Schema::hasTable('jaber_hr_years')
-                ? DB::table('jaber_hr_years')->where('name', (string) $year)->first()
-                : null;
-            if (!$yearRow) return $result;
-            $query->where('year_id', $yearRow->id);
-
-        } elseif ($type === 'daily') {
-            if (Schema::hasColumn($payrollTable, 'created_at')) {
-                $d = $request->query('date', date('Y-m-d'));
-                $query->whereDate('created_at', $d);
-            } else {
-                return $result;
-            }
-
-        } elseif ($type === 'custom') {
-            if (Schema::hasColumn($payrollTable, 'created_at')) {
-                $s = $request->query('start_date', date('Y-m-01'));
-                $e = $request->query('end_date', date('Y-m-d'));
-                $query->whereBetween('created_at', [
-                    Carbon::parse($s)->startOfDay(),
-                    Carbon::parse($e)->endOfDay(),
-                ]);
-            } else {
-                return $result;
-            }
-
-        } else {
-            return $result;
-        }
-
-        $payrolls = $query->get();
+        $payrolls = DB::table($payrollTable)->get();
 
         foreach ($payrolls as $payroll) {
             $net = (float) ($payroll->net_salary ?? 0);
@@ -846,118 +739,64 @@ class SewingReportApiController extends Controller
     }
 
     // ================================================================
-    //  تحديد الفترة
+    //  Chart (ALL) — تجميع شهري عبر كامل التاريخ
     // ================================================================
-    protected function resolvePeriod($type, Request $request)
+    protected function buildChartAll($orders, $purchases, $expenses): array
     {
-        if ($type === 'all') {
-            $dates = collect([
-                DB::table('jaber_sewing_orders')->min('created_at'),
-                DB::table('jaber_sewing_purchases')->min('purchase_date'),
-                DB::table('jaber_sewing_expenses')->min('expense_date'),
-            ])->filter();
+        $keys = collect();
 
-            $start = $dates->isNotEmpty() ? Carbon::parse($dates->min())->startOfDay() : Carbon::now()->startOfYear();
-            return [$start, Carbon::now()->endOfDay()];
+        foreach ($orders as $o) {
+            if ($o->created_at) $keys->push(Carbon::parse($o->created_at)->format('Y-m'));
+        }
+        foreach ($purchases as $p) {
+            if ($p->purchase_date) $keys->push(Carbon::parse($p->purchase_date)->format('Y-m'));
+        }
+        foreach ($expenses as $e) {
+            if ($e->expense_date) $keys->push(Carbon::parse($e->expense_date)->format('Y-m'));
         }
 
-        switch ($type) {
-            case 'daily':
-                $d = $request->query('date', date('Y-m-d'));
-                return [Carbon::parse($d)->startOfDay(), Carbon::parse($d)->endOfDay()];
+        $keys = $keys->unique()->sort()->values();
 
-            case 'monthly':
-                $m = $request->query('month', date('Y-m'));
-                $c = Carbon::parse($m . '-01');
-                return [$c->copy()->startOfMonth(), $c->copy()->endOfMonth()];
-
-            case 'yearly':
-                $y = $request->query('year', date('Y'));
-                $c = Carbon::createFromDate((int) $y, 1, 1);
-                return [$c->copy()->startOfYear(), $c->copy()->endOfYear()];
-
-            case 'custom':
-            default:
-                $s = $request->query('start_date', date('Y-m-01'));
-                $e = $request->query('end_date', date('Y-m-d'));
-                return [Carbon::parse($s)->startOfDay(), Carbon::parse($e)->endOfDay()];
+        if ($keys->isEmpty()) {
+            return ['labels' => [], 'sales' => [], 'costs' => [], 'paids' => [], 'purchases' => [], 'expenses' => []];
         }
-    }
-
-    // ================================================================
-    //  الرسم البياني
-    // ================================================================
-    protected function buildChart($orders, $purchases, $expenses, $start, $end)
-    {
-        $days = $start->diffInDays($end);
-
-        $byYear  = $days > 365;
-        $byMonth = !$byYear && $days > 62;
 
         $labels = $sales = $costs = $paids = $purchasesData = $expensesData = [];
-
-        if ($byYear) {
-            $cursor   = $start->copy()->startOfYear();
-            $lastYear = (int) $end->format('Y');
-            while ((int) $cursor->format('Y') <= $lastYear) {
-                $key = $cursor->format('Y');
-                $labels[$key] = $key;
-                $sales[$key] = $costs[$key] = $paids[$key] = $purchasesData[$key] = $expensesData[$key] = 0;
-                $cursor->addYear();
-            }
-            $keyFormat = 'Y';
-        } elseif ($byMonth) {
-            $cursor = $start->copy()->startOfMonth();
-            while ($cursor <= $end) {
-                $key = $cursor->format('Y-m');
-                $labels[$key] = $cursor->format('M Y');
-                $sales[$key] = $costs[$key] = $paids[$key] = $purchasesData[$key] = $expensesData[$key] = 0;
-                $cursor->addMonth();
-            }
-            $keyFormat = 'Y-m';
-        } else {
-            $cursor = $start->copy();
-            while ($cursor <= $end) {
-                $key = $cursor->format('Y-m-d');
-                $labels[$key] = $cursor->format('d/m');
-                $sales[$key] = $costs[$key] = $paids[$key] = $purchasesData[$key] = $expensesData[$key] = 0;
-                $cursor->addDay();
-            }
-            $keyFormat = 'Y-m-d';
+        foreach ($keys as $k) {
+            $labels[$k]        = Carbon::parse($k . '-01')->format('M Y');
+            $sales[$k]         = 0;
+            $costs[$k]         = 0;
+            $paids[$k]         = 0;
+            $purchasesData[$k] = 0;
+            $expensesData[$k]  = 0;
         }
 
-        $toKey = function ($date) use ($keyFormat) {
-            if (!$date) return null;
-            try {
-                $c = $date instanceof Carbon ? $date : Carbon::parse($date);
-                return $c->format($keyFormat);
-            } catch (\Throwable $e) { return null; }
-        };
-
         foreach ($orders as $order) {
-            $key = $toKey($order->created_at);
-            if (!$key || !isset($sales[$key])) continue;
-
-            $sales[$key] += (float) ($order->selling_price ?? 0);
-            $costs[$key] += (float) ($order->total_price   ?? 0);
-
+            $k = $order->created_at ? Carbon::parse($order->created_at)->format('Y-m') : null;
+            if ($k && isset($sales[$k])) {
+                $sales[$k] += (float) ($order->selling_price ?? 0);
+                $costs[$k] += (float) ($order->total_price   ?? 0);
+            }
             foreach ($order->paids as $paid) {
-                $k = $toKey($paid->created_at);
-                if (!$k || !isset($paids[$k])) continue;
-                $paids[$k] += (float) $paid->amount;
+                $pk = $paid->created_at ? Carbon::parse($paid->created_at)->format('Y-m') : null;
+                if ($pk && isset($paids[$pk])) {
+                    $paids[$pk] += (float) $paid->amount;
+                }
             }
         }
 
         foreach ($purchases as $p) {
-            $k = $toKey($p->purchase_date);
-            if (!$k || !isset($purchasesData[$k])) continue;
-            $purchasesData[$k] += (float) $p->total_price;
+            $k = $p->purchase_date ? Carbon::parse($p->purchase_date)->format('Y-m') : null;
+            if ($k && isset($purchasesData[$k])) {
+                $purchasesData[$k] += (float) $p->total_price;
+            }
         }
 
         foreach ($expenses as $e) {
-            $k = $toKey($e->expense_date);
-            if (!$k || !isset($expensesData[$k])) continue;
-            $expensesData[$k] += (float) $e->amount;
+            $k = $e->expense_date ? Carbon::parse($e->expense_date)->format('Y-m') : null;
+            if ($k && isset($expensesData[$k])) {
+                $expensesData[$k] += (float) $e->amount;
+            }
         }
 
         return [
